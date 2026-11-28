@@ -68,4 +68,4 @@ if 'F' in jobs:
         (7.1, 8.1, 'CLOSE-UP'), (8.1, 9.6, 'REACTION'), (9.6, 11, 'MEDIUM')])
 if 'G' in jobs:
     audio('testG', 8)
-    finish('testG', 'TEST G - environment & lighting (school hallway kit)', [(0, 8, 'procedural set: lockers, notes, clock, trophy case, doors, window light, tiles, ceiling panels, contact shadows')])
+    finish('testG', 'TEST G - environment & lighting (school hallway kit)', [(0, 2.7, 'procedural set: lockers, notes, posters, clock'), (2.7, 5.4, 'trophy case, doors, exit sign, window light'), (5.4, 8, 'tiles, ceiling lights, contact shadows')])
