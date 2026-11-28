@@ -19,3 +19,5 @@ test/*.wav
 test/test/
 test/ws_*.jpg
 test/walkstrip.jpg
+test/crop_*.png
+test/out_clean.png

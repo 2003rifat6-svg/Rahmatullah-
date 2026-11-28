@@ -118,6 +118,8 @@ export function makeRig(o = {}) {
     black: new THREE.MeshStandardMaterial({ color: '#030202', roughness: .7, envMapIntensity: .08 }),
     white: new THREE.MeshPhysicalMaterial({ color: '#f7f7f5', roughness: .45, clearcoat: .3 }),
   };
+  // gloves: soft satin, not glassy (less clearcoat/sheen than the head)
+  mat.glove = new THREE.MeshPhysicalMaterial({ color: '#f6f4f2', roughness: .55, clearcoat: .08, clearcoatRoughness: .6, sheen: .2, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: .8 });
   mat.rib = mat.hood.clone(); mat.rib.normalMap = T.rib; mat.rib.normalScale = new THREE.Vector2(1.4, 1.4);
   const OL = o.outline === false ? null : outlineMat(o.outlineColor, o.outlineW ?? .006);
   const add = (geo, m, p, parent, ol = true) => { const x = new THREE.Mesh(geo, m); if (p) x.position.copy(p); x.castShadow = x.receiveShadow = true; parent.add(x);
@@ -167,13 +169,13 @@ export function makeRig(o = {}) {
   // glove hand: model is a LEFT hand (+y fingers, +x thumb, +z back); right side mirrored
   function makeHand(s) {
     const g = new THREE.Group(), v = new THREE.Group(); g.add(v); v.scale.set(s > 0 ? 1.25 : -1.25, 1.25, 1.25);
-    add(new THREE.CylinderGeometry(.03, .034, .06, 16), mat.skin, V(0, -.004, 0), v, false); // wrist: glove runs into the cuff (no gap)
-    add(new THREE.SphereGeometry(1, 24, 18), mat.skin, V(0, .05, 0), v).scale.set(.052, .058, .03);
+    add(new THREE.CylinderGeometry(.03, .034, .06, 16), mat.glove, V(0, -.004, 0), v, false); // wrist: glove runs into the cuff (no gap)
+    add(new THREE.SphereGeometry(1, 24, 18), mat.glove, V(0, .05, 0), v).scale.set(.052, .058, .03);
     const fingers = [.03, .01, -.01, -.029].map((x, i) => { const f1 = new THREE.Group(); f1.position.set(x, .095, 0); v.add(f1); const l1 = [.036, .04, .038, .03][i];
-      add(new THREE.CapsuleGeometry(.0155, l1, 4, 10), mat.skin, V(0, l1 / 2, 0), f1);
-      const f2 = new THREE.Group(); f2.position.y = l1; f1.add(f2); add(new THREE.CapsuleGeometry(.0145, l1 * .8, 4, 10), mat.skin, V(0, l1 * .4, 0), f2); return { f1, f2, x }; });
-    const t1 = new THREE.Group(); t1.position.set(.042, .03, -.008); v.add(t1); add(new THREE.CapsuleGeometry(.018, .035, 4, 10), mat.skin, V(0, .028, 0), t1);
-    const t2 = new THREE.Group(); t2.position.y = .05; t1.add(t2); add(new THREE.CapsuleGeometry(.017, .028, 4, 10), mat.skin, V(0, .02, 0), t2);
+      add(new THREE.CapsuleGeometry(.0155, l1, 4, 10), mat.glove, V(0, l1 / 2, 0), f1);
+      const f2 = new THREE.Group(); f2.position.y = l1; f1.add(f2); add(new THREE.CapsuleGeometry(.0145, l1 * .8, 4, 10), mat.glove, V(0, l1 * .4, 0), f2); return { f1, f2, x }; });
+    const t1 = new THREE.Group(); t1.position.set(.042, .03, -.008); v.add(t1); add(new THREE.CapsuleGeometry(.018, .035, 4, 10), mat.glove, V(0, .028, 0), t1);
+    const t2 = new THREE.Group(); t2.position.y = .05; t1.add(t2); add(new THREE.CapsuleGeometry(.017, .028, 4, 10), mat.glove, V(0, .02, 0), t2);
     return { g, fingers, t1, t2 };
   }
   const HAND = { // finger curls [base, tip], spread, thumb [rx, rz, tip]
