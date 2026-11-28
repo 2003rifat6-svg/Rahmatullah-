@@ -1,0 +1,7 @@
+{
+  "name": "brevane-engine-two",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brevane Engine Two — upgraded engine (rigged characters, lip-sync, acting). Never imports from Engine One.",
+  "dependencies": { "three": "0.169.0" }
+}

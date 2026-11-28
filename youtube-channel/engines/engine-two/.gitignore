@@ -1,0 +1,11 @@
+node_modules/
+*.mp4
+*.wav
+*.log
+parts.txt
+vo/
+lines/
+pv/
+qa*/
+stills/
+test/
