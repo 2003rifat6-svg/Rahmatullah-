@@ -171,18 +171,18 @@ export function makeRig(o = {}) {
     const g = new THREE.Group(), v = new THREE.Group(); g.add(v); v.scale.set(s > 0 ? 1.25 : -1.25, 1.25, 1.25);
     add(new THREE.CylinderGeometry(.03, .034, .06, 16), mat.glove, V(0, -.004, 0), v, false); // wrist: glove runs into the cuff (no gap)
     add(new THREE.SphereGeometry(1, 24, 18), mat.glove, V(0, .05, 0), v).scale.set(.052, .058, .03);
-    const fingers = [.03, .01, -.01, -.029].map((x, i) => { const f1 = new THREE.Group(); f1.position.set(x, .095, 0); v.add(f1); const l1 = [.036, .04, .038, .03][i];
+    const sk = s > 0 ? 'L' : 'R'; const fingers = [.03, .01, -.01, -.029].map((x, i) => { const f1 = new THREE.Group(); f1.name = `${sk}_f${i}_1`; f1.position.set(x, .095, 0); v.add(f1); const l1 = [.036, .04, .038, .03][i];
       add(new THREE.CapsuleGeometry(.0155, l1, 4, 10), mat.glove, V(0, l1 / 2, 0), f1);
-      const f2 = new THREE.Group(); f2.position.y = l1; f1.add(f2); add(new THREE.CapsuleGeometry(.0145, l1 * .8, 4, 10), mat.glove, V(0, l1 * .4, 0), f2); return { f1, f2, x }; });
-    const t1 = new THREE.Group(); t1.position.set(.042, .03, -.008); v.add(t1); add(new THREE.CapsuleGeometry(.018, .035, 4, 10), mat.glove, V(0, .028, 0), t1);
-    const t2 = new THREE.Group(); t2.position.y = .05; t1.add(t2); add(new THREE.CapsuleGeometry(.017, .028, 4, 10), mat.glove, V(0, .02, 0), t2);
+      const f2 = new THREE.Group(); f2.name = `${sk}_f${i}_2`; f2.position.y = l1; f1.add(f2); add(new THREE.CapsuleGeometry(.0145, l1 * .8, 4, 10), mat.glove, V(0, l1 * .4, 0), f2); return { f1, f2, x }; });
+    const t1 = new THREE.Group(); t1.name = `${sk}_t1`; t1.position.set(.042, .03, -.008); v.add(t1); add(new THREE.CapsuleGeometry(.018, .035, 4, 10), mat.glove, V(0, .028, 0), t1);
+    const t2 = new THREE.Group(); t2.name = `${sk}_t2`; t2.position.y = .05; t1.add(t2); add(new THREE.CapsuleGeometry(.017, .028, 4, 10), mat.glove, V(0, .02, 0), t2);
     return { g, fingers, t1, t2 };
   }
   const HAND = { // finger curls [base, tip], spread, thumb [rx, rz, tip]
     relax: { c: [[.45, .35], [.55, .45], [.6, .5], [.65, .55]], spread: .2, th: [-.25, -.55, -.25] },
     open: { c: [[.08, .05], [.06, .04], [.08, .05], [.1, .06]], spread: .8, th: [-.15, -.8, 0] },
-    fist: { c: [[1.6, 1.7], [1.6, 1.7], [1.6, 1.7], [1.6, 1.7]], spread: 0, th: [-.9, -.5, -.4] },
-    point: { c: [[.05, .05], [1.6, 1.7], [1.6, 1.7], [1.6, 1.7]], spread: 0, th: [-.9, -.5, -.4] },
+    fist: { c: [[1.6, 1.7], [1.6, 1.7], [1.6, 1.7], [1.6, 1.7]], spread: 0, th: [-1.35, .05, -.55] },
+    point: { c: [[.05, .05], [1.6, 1.7], [1.6, 1.7], [1.6, 1.7]], spread: 0, th: [-1.35, .05, -.55] },
     thumb: { c: [[1.6, 1.7], [1.6, 1.7], [1.6, 1.7], [1.6, 1.7]], spread: 0, th: [.15, -1.45, .05] },
     wave: { c: [[.02, .02], [0, 0], [.02, .02], [.05, .03]], spread: .5, th: [-.1, -.7, 0] },
     hold: { c: [[1.0, .9], [1.1, 1.0], [1.15, 1.0], [1.2, 1.05]], spread: 0, th: [-.6, -.4, -.3] },

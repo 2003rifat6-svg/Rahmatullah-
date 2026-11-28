@@ -21,3 +21,7 @@ test/ws_*.jpg
 test/walkstrip.jpg
 test/crop_*.png
 test/out_clean.png
+test/out*.jpg
+test/outA*.jpg
+test/*.ass
+test/tests.done

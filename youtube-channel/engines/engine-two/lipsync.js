@@ -6,9 +6,9 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const KEYS = ['w', 'h', 'round', 'teeth'];
 
 // lines: [{ start (s, absolute), phones: [[name, s0, s1], ...] (relative to line start), gain }]
-export function makeLipSync(lines) {
+export function makeLipSync(lines, lead = 0) {
   const ev = [];
-  for (const L of lines) for (const [ph, a, b] of L.phones) ev.push({ v: VISEME[PHONE2VIS[ph] || 'B'], t0: L.start + a, t1: L.start + b, gain: L.gain ?? 1 });
+  for (const L of lines) for (const [ph, a, b] of L.phones) ev.push({ v: VISEME[PHONE2VIS[ph] || 'B'], t0: L.start + a - lead, t1: L.start + b - lead, gain: L.gain ?? 1 });
   ev.sort((x, y) => x.t0 - y.t0);
   return t => { // returns mouth params at time t
     const out = { w: 0, h: 0, round: 0, teeth: 0 }; let wsum = 0;
@@ -31,3 +31,11 @@ export function makeBlink(seed = 1, dur = 600) {
 // small eye saccades around a base gaze (looks alive in close-ups)
 export function saccade(t, seed = 0) { const i = Math.floor(t / .9 + seed), h = x => { const q = Math.sin(x * 78.233) * 43758.5453; return q - Math.floor(q); };
   return [(h(i) - .5) * .25, (h(i + 17) - .5) * .18]; }
+
+// Rhubarb Lip Sync (MIT, offline, CPU) mouth cues -> same viseme letters A..H, X; smoothed with the same kernel.
+// cueLines: [{ start, cues: [{start, end, value}] }]
+export function makeLipSyncRhubarb(cueLines, lead = 0) {
+  const lines = cueLines.map(L => ({ start: L.start - lead, phones: L.cues.map(c => ['RB_' + c.value, c.start, c.end]) }));
+  for (const v of 'ABCDEFGHX') PHONE2VIS['RB_' + v] = v;
+  return makeLipSync(lines);
+}
