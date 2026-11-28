@@ -11,3 +11,9 @@ stills/
 test/out_*.jpg
 node_modules
 __pycache__/
+test/*.done
+test/*parts.txt
+test/*_sheet.jpg
+test/*.log
+test/*.wav
+test/test/
