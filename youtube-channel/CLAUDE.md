@@ -17,6 +17,17 @@ This folder is the complete plan for the owner's US-targeted animated YouTube ch
 - The owner gave full responsibility: make decisions, don't ask about things with a sensible default. Ask only when the answer truly changes the work.
 - Be honest: Claude cannot create the channel or upload videos; give exact click-by-click steps instead.
 
+## Owner rule (2026-11-28) — opinion first, then work
+- Before starting any new work, tell the owner your opinion/plan and wait for approval. Do only what was asked; no extra side-work (the owner was angry when a render was restarted while only a picture had been requested). This overrides "full responsibility" above for starting new tasks.
+
+## ENGINE ONE / ENGINE TWO (permanent owner rule, 2026-11-28)
+- **Engine One** = `engines/engine-one/` — the tested engine used for Ep1–3 (Ep3 final code). Rollback tag: `engine-one-v1`. Check integrity with `engines/engine-one/verify.sh`.
+  - NEVER modify, overwrite, move or delete anything in `engines/engine-one/` without the owner's explicit permission. Render from a copy (e.g. scratchpad), never inside the folder.
+- **Engine Two** = `engines/engine-two/` (to be built AFTER Ep3 is finished, only when the owner says so). It must never import from or write into Engine One; copy what it needs.
+- When the owner says "Engine One", use only Engine One. "Engine Two" → only Engine Two. If Engine Two has problems and the owner says so, go back to Engine One.
+- Never delete either engine. The owner decides which engine makes each video; record the engine used in each episode package.
+- Old folders (`engine-episode*`, `engine-ep02`, `engine-ep03`, ...) are history; leave them as they are.
+
 ## Channel rules (do not change without the owner's approval)
 - Format, character (Nev), colors, voice (Charon), title formats and script structure are defined in `nevermode-studio-command.txt` and `02-brand-and-character.md`. New episodes must follow them.
 - Script length 550–900 words. No real brands, no gore, content OK for 13+.
