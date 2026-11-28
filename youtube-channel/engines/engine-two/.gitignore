@@ -9,3 +9,5 @@ pv/
 qa*/
 stills/
 test/
+node_modules
+__pycache__/
