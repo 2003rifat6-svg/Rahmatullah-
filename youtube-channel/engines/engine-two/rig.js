@@ -158,15 +158,16 @@ export function makeRig(o = {}) {
   // ---- arms (skinned sleeves) + cuffs + hands ----
   const hands = {};
   for (const s of [1, -1]) { const k = s > 0 ? 'L' : 'R';
-    const J = [V(s * .17, 1.07, 0), restPos('upperArm', s), restPos('foreArm', s), restPos('hand', s).add(V(0, .035, 0))];
+    const J = [V(s * .17, 1.07, 0), restPos('upperArm', s), restPos('foreArm', s), restPos('hand', s).add(V(0, .012, 0))];
     skinned(skinnedTube(J, [bi('clav' + k), bi('upperArm' + k), bi('foreArm' + k)], t => lerp(.088, .066, t) * (t < .15 ? 1 : 1), { puff: .04 }), mat.hood);
-    const cuff = add(new THREE.CylinderGeometry(.058, .062, .06, 24), mat.rib, restPos('hand', s).add(V(0, .06, 0)).sub(restPos('foreArm', s)), B['foreArm' + k]);
+    const cuff = add(new THREE.CylinderGeometry(.056, .06, .06, 24), mat.rib, restPos('hand', s).add(V(0, .036, 0)).sub(restPos('foreArm', s)), B['foreArm' + k]);
     hands[k] = makeHand(s);
     B['hand' + k].add(hands[k].g);
   }
   // glove hand: model is a LEFT hand (+y fingers, +x thumb, +z back); right side mirrored
   function makeHand(s) {
-    const g = new THREE.Group(), v = new THREE.Group(); g.add(v); v.scale.set(s > 0 ? 1.4 : -1.4, 1.4, 1.4);
+    const g = new THREE.Group(), v = new THREE.Group(); g.add(v); v.scale.set(s > 0 ? 1.25 : -1.25, 1.25, 1.25);
+    add(new THREE.CylinderGeometry(.03, .034, .06, 16), mat.skin, V(0, -.004, 0), v, false); // wrist: glove runs into the cuff (no gap)
     add(new THREE.SphereGeometry(1, 24, 18), mat.skin, V(0, .05, 0), v).scale.set(.052, .058, .03);
     const fingers = [.03, .01, -.01, -.029].map((x, i) => { const f1 = new THREE.Group(); f1.position.set(x, .095, 0); v.add(f1); const l1 = [.036, .04, .038, .03][i];
       add(new THREE.CapsuleGeometry(.0155, l1, 4, 10), mat.skin, V(0, l1 / 2, 0), f1);
@@ -186,7 +187,7 @@ export function makeRig(o = {}) {
     flat: { c: [[0, 0], [0, 0], [0, 0], [0, 0]], spread: .05, th: [-.05, -.35, 0] },
   };
   const lerpHand = (a, b, k) => ({ c: a.c.map((f, i) => f.map((v, j) => lerp(v, b.c[i][j], k))), spread: lerp(a.spread, b.spread, k), th: a.th.map((v, i) => lerp(v, b.th[i], k)) });
-  function setHandShape(k, shape) { const h = hands[k], S = typeof shape === 'string' ? HAND[shape] : shape;
+  function setHandShape(k, shape) { const h = hands[k]; h.g.visible = shape !== 'pocket'; if (shape === 'pocket') return; const S = typeof shape === 'string' ? HAND[shape] : shape;
     h.fingers.forEach((f, i) => { f.f1.rotation.set(-S.c[i][0], 0, -f.x * S.spread * 2.2); f.f2.rotation.set(-S.c[i][1], 0, 0); });
     h.t1.rotation.set(S.th[0], 0, S.th[1]); h.t2.rotation.set(S.th[2], 0, 0); }
 
@@ -333,6 +334,9 @@ export function makeRig(o = {}) {
       const g = f.gaze || [0, 0]; E.pupilG.position.set(clamp(g[0], -1, 1) * .022, clamp(g[1], -1, 1) * .026, 0); });
     setMouth({ ...m, smile: (m.smile ?? 0) + (e.smile ?? 0) * (1 - clamp((m.h || 0) * 1.5)) * .9 + (e.smile ?? 0) * .1 }); }
   pose(); setFace({ expr: EXPR.neutral });
-  return { root, B, bones, skeleton, pose, setFace, setHandShape, eyes, head, R, HAND, lerpHand,
+  // eye direction toward a world point, in the head's frame -> gaze params for setFace (eyes lead, head follows)
+  function gazeAt(pt) { const hc = head.getWorldPosition(new THREE.Vector3()), q = head.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const d = pt.clone().sub(hc).applyQuaternion(q).normalize(); return [clamp(Math.atan2(d.x, d.z) * 2.2, -1, 1), clamp(Math.asin(clamp(d.y, -1, 1)) * 2.6, -1, 1)]; }
+  return { root, B, bones, skeleton, pose, setFace, setHandShape, eyes, head, R, HAND, lerpHand, gazeAt,
     headCenter: () => head.getWorldPosition(new THREE.Vector3()) };
 }

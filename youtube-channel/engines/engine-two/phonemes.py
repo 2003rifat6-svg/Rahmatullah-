@@ -48,4 +48,9 @@ def align(wav, text):
 
 if __name__ == '__main__':
     ph, words = align(sys.argv[1], sys.argv[2])
-    print(json.dumps({'phones': ph, 'words': words}))
+    # loudness envelope, 50 frames/s, normalised 0..1 (drives laughing / emphasis)
+    import numpy as np
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+    env = [float(np.sqrt((x[i:i + 320] ** 2).mean())) for i in range(0, len(x) - 320, 320)]
+    m = max(env) or 1
+    print(json.dumps({'phones': ph, 'words': words, 'env': [round(e / m, 3) for e in env]}))

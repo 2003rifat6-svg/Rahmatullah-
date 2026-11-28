@@ -17,3 +17,5 @@ test/*_sheet.jpg
 test/*.log
 test/*.wav
 test/test/
+test/ws_*.jpg
+test/walkstrip.jpg
