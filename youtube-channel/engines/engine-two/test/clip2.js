@@ -94,3 +94,4 @@ window.ready = true;
 window.dbg = t => { const r = jakeRaw(t), s = jakePose(t); return JSON.stringify({ raw: r.arms.R.t, rawShape: r.arms.R.shape, sm: s.arms.R.t, smShape: s.arms.R.shape, hs: s.arms.R.handState && s.arms.R.handState.c[0] }); };
 window.side = t => { frameNev(t); frameJake(t); look(V(-1.6, .55, 3.2), V(-1.6, .45, 0), 40); composer.render(); return renderer.domElement.toDataURL('image/jpeg', .85); };
 window.nev = nev; window.jake = jake;
+window.walk = walk;
