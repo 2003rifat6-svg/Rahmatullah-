@@ -8,6 +8,6 @@ lines/
 pv/
 qa*/
 stills/
-test/
+test/out_*.jpg
 node_modules
 __pycache__/
