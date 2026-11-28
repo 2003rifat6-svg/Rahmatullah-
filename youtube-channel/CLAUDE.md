@@ -21,7 +21,7 @@ This folder is the complete plan for the owner's US-targeted animated YouTube ch
 - Before starting any new work, tell the owner your opinion/plan and wait for approval. Do only what was asked; no extra side-work (the owner was angry when a render was restarted while only a picture had been requested). This overrides "full responsibility" above for starting new tasks.
 
 ## ENGINE ONE / ENGINE TWO (permanent owner rule, 2026-11-28)
-- **Engine One** = `engines/engine-one/` — the tested engine used for Ep1–3 (Ep3 final code). Rollback tag: `engine-one-v1`. Check integrity with `engines/engine-one/verify.sh`.
+- **Engine One** = `engines/engine-one/` — the tested engine used for Ep1–3 (Ep3 final code). Rollback point: commit `a3f7170` (local tag `engine-one-v1`; pushing tags is blocked by the git proxy). Check integrity with `engines/engine-one/verify.sh`.
   - NEVER modify, overwrite, move or delete anything in `engines/engine-one/` without the owner's explicit permission. Render from a copy (e.g. scratchpad), never inside the folder.
 - **Engine Two** = `engines/engine-two/` (to be built AFTER Ep3 is finished, only when the owner says so). It must never import from or write into Engine One; copy what it needs.
 - When the owner says "Engine One", use only Engine One. "Engine Two" → only Engine Two. If Engine Two has problems and the owner says so, go back to Engine One.
