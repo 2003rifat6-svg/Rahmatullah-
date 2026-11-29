@@ -18,7 +18,8 @@ Rhubarb Lip Sync (MIT, ঐচ্ছিক), Gemini TTS ফ্রি টিয়
 | `camera.js` | শট: wide, two, medium, closeup, ots, reaction, tracking, blendShot; `frameCheck` (মাথা কাটা/ঢাকা/কিনারায় আধখানা মাথা মাপে) |
 | `studio.js` | রেন্ডারার, আলো, MSAA, ছায়া (ঝাপসা DOF নেই) |
 | `env_hallway.js`, `env_classroom.js`, `env_kitchen.js` | লোকেশন কিট + আলো প্রিসেট (`lightSchoolDay`, `lightClassroomDay`, `lightKitchen`) |
-| `cast.js` | **চরিত্রের তালিকা** (একবার সংজ্ঞা, সব গল্পে একই চেহারা): nev, jake, rex, mom, teacher, judge — নতুন চরিত্র এখানেই যোগ হয় |
+| `cast.js` | **চরিত্রের তালিকা** (একবার সংজ্ঞা, সব গল্পে একই চেহারা): nev, jake, rex, ty, mom, teacher, judge, gus — নতুন চরিত্র এখানেই যোগ হয় |
+| `props.js` | গল্পের জিনিস (সব এপিসোডে ব্যবহারযোগ্য): `ghostMask`, `echoBox` (লাল LED), `flashlight` (আসল স্পটলাইট + আলোর রেখা), `awardStage`, `trophy`, আর `nightMode` (যেকোনো জায়গাকে রাত বানায়) |
 | `locations.js` | **জায়গার তালিকা**: hallway, classroom, kitchen, cafeteria, schoolyard (স্কুলের সামনে, মাঠ+ট্র্যাক+গ্যালারি, খেলার মাঠ, বাস্কেটবল কোর্ট) — আলো, নামওয়ালা জায়গা (zone), তৈরি ভিড় |
 | `scene.js` | **এক লাইনে দৃশ্য**: `setupScene({ loc: 'cafeteria', cast: ['nev','jake','rex'], crowd: 'lunch' })` |
 | `crowd.js` | ভিড় (হালকা ছাত্রছাত্রী): প্রত্যেকে আলাদা চেহারা; হাঁটা, গল্প, হাসি, ফোন, বসা, খাওয়া, হাততালি, উল্লাস, হেলান |

@@ -18,6 +18,12 @@ const ACC = {
     part(h, new THREE.CapsuleGeometry(.3, .32, 8, 20), m, V(0, -.16, -.16), [1.2, 1, .62]);                                                   // hair falling down the back to the shoulders
     for (const sd of [-1, 1]) part(h, new THREE.CapsuleGeometry(.08, .32, 6, 12), m, V(sd * .33, -.1, -.02), [1, 1, .9], [0, 0, sd * .12]);   // side strands framing the face
     part(h, new THREE.SphereGeometry(1, 24, 12), m, V(-.1, .27, .25), [.22, .07, .12], [.5, 0, .35]); },                                     // side-swept fringe
+  janitorCap: (h, c) => { const m = M(c, .75); part(h, new THREE.SphereGeometry(.395, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.7), m, V(0, .02, 0));
+    part(h, new THREE.BoxGeometry(.34, .025, .16), m, V(0, .17, .38), null, [.25, 0, 0]); },                                                  // flat work cap
+  headphones: (h, c) => { const m = M(c, .4); const band = part(h, new THREE.TorusGeometry(.4, .025, 8, 32, Math.PI), m, V(0, .02, -.02)); band.rotation.y = Math.PI / 2;
+    for (const sd of [-1, 1]) part(h, new THREE.CylinderGeometry(.09, .09, .06, 20), m, V(sd * .39, .0, -.02), null, [0, 0, Math.PI / 2]); },          // around the neck/head
+  spiky: (h, c) => { const m = M(c, .6); part(h, new THREE.SphereGeometry(.398, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.8), m, V(0, .02, -.01));
+    for (let i = 0; i < 7; i++) { const a = (i - 3) * .22; part(h, new THREE.ConeGeometry(.06, .16, 8), m, V(Math.sin(a) * .25, .36 - Math.abs(i - 3) * .02, Math.cos(a) * .1 + .05), null, [.5, 0, -a * .8]); } },
   glasses: (h, c = '#2b2b33') => { const m = M(c, .4); for (const s of [-1, 1]) part(h, new THREE.TorusGeometry(.085, .011, 8, 24), m, V(s * .125, .06, .37)); part(h, new THREE.BoxGeometry(.07, .012, .012), m, V(0, .07, .385)); },
   mustache: (h, c) => { const m = M(c, .6); for (const s of [-1, 1]) part(h, new THREE.CapsuleGeometry(.025, .08, 4, 8), m, V(s * .05, -.1, .375), null, [0, 0, Math.PI / 2 + s * .25]).userData.noOutline = true; },
 };
@@ -28,6 +34,8 @@ export const CAST = {
   mom: { rig: { hoodie: '#c46a8a', shoe: '#7a4a5a', iris: '#5a3a2a', curl: false, pants: '#3b4a6b' }, scale: 1.16, acc: [['long', '#6b3f22']], desc: "Nev's mom, warm, pink cardigan, long brown hair" },
   teacher: { rig: { hoodie: '#5f7f5f', shoe: '#3a2a1a', iris: '#2a2a2a', curl: false, pants: '#4a4036' }, scale: 1.2, acc: [['glasses'], ['mustache', '#5a4030']], desc: 'Mr. Park, science teacher, green sweater, glasses, mustache' },
   judge: { rig: { hoodie: '#6a5a8a', shoe: '#2a2a2a', iris: '#2a2a3a', curl: false, pants: '#2f2f38' }, scale: 1.18, acc: [['bun', '#9a9a9a'], ['glasses', '#7a3a3a']], desc: 'science-fair judge, purple blazer, grey bun, red glasses' },
+  ty: { rig: { hoodie: '#e8a33c', shoe: '#2b2b33', iris: '#3a2a1a', curl: false, pants: '#3f5a8a' }, acc: [['spiky', '#c9852f'], ['headphones', '#2b2b33']], desc: "Rex's friend, gossip, mustard hoodie, spiky ginger hair, headphones" },
+  gus: { rig: { hoodie: '#5f7a8c', shoe: '#2a2a2a', iris: '#2a2a2a', curl: false, pants: '#3a4450', sleeveShade: .9 }, scale: 1.18, acc: [['janitorCap', '#3f5566'], ['mustache', '#8a8a8a']], desc: 'Gus, night janitor, blue-grey work shirt, flat cap, grey mustache' },
 };
 export function makeCast(scene, names) {
   const out = {};
