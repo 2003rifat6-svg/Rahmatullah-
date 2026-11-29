@@ -7,7 +7,7 @@ import { kitchen, lightKitchen } from '../../env_kitchen.js';
 import { makeRig, EXPR, mixFace } from '../../rig.js';
 import { STAND, idle, lerpPose, smooth } from '../../anim.js';
 import { makeLipSync, makeBlink, saccade } from '../../lipsync.js';
-import { speakerPlan, speakerAccent, listenerAccent, phraseEnds, beats } from '../../acting.js';
+import { speakerPlan, speakerAccent, listenerAccent, phraseEnds, beats, fidgets, bodyLife } from '../../acting.js';
 export { EXPR };
 
 export async function setupInt(loc) {
@@ -31,17 +31,25 @@ export async function setupInt(loc) {
 export const windowed = (base, wins) => t => { let p = base(t); for (const [a, b, fn, fi = .3, fo = .3] of wins) { const k = Math.min(smooth((t - a) / fi), smooth((b - t) / fo)); if (k > 0) p = lerpPose(p, fn(t), k); } return p; };
 
 // all the automatic acting for one character, built from the timeline: who = 'NEV' | 'JAKE'
-export function actor(S, who, { seed = 1, scriptWins = [], moods = {}, lines, skipBeats = [] }) {
+export function actor(S, who, opts) { const { seed = 1, scriptWins = [], moods = {}, lines, skipBeats = [] } = opts;
   const mine = lines.filter(([k]) => S.LN[k].who === who), other = lines.filter(([k]) => S.LN[k].who !== who);
-  const lip = makeLipSync(mine.map(([k]) => ({ start: S.TL.lines[k].start, phones: S.LN[k].phones })), .04);
+  const lip = makeLipSync(mine.map(([k]) => ({ start: S.TL.lines[k].start, phones: S.LN[k].phones, env: S.LN[k].env })), .02);
   const bs = mine.flatMap(([k]) => beats(S.LN[k].env).map(b => ({ ...b, t: b.t + S.TL.lines[k].start })));
   const plan = mine.filter(([k]) => !skipBeats.includes(k)).flatMap(([k], i) => speakerPlan(S.LN[k], S.TL.lines[k].start, { mood: moods[k] || 'calm', seed: seed + i, hand: i % 2 ? 'L' : 'R' }));
   const ends = other.flatMap(([k]) => phraseEnds(S.LN[k].words).map(x => x + S.TL.lines[k].start));
   const base = t => idle(STAND(), t, seed, 1);
-  const raw = windowed(windowed(base, plan.map(([a, b, fn]) => [a, b, fn, .25, .3])), scriptWins);
-  const pose = t => { const p = raw(t), a = speakerAccent(bs, 0, t), l = listenerAccent(ends, 0, t, { strength: .9 }); p.nod = (p.nod || 0) + a.nod + l.nod; p.tilt = (p.tilt || 0) + l.tilt * .6; return p; };
+  // fidgets fill the time when this character is neither gesturing on a beat nor doing a scripted action
+  const busy = [...plan.map(([a, b]) => [a - .1, b + .1]), ...scriptWins.map(([a, b]) => [a - .2, b + .2]), ...(opts.busy || [])];
+  const life = bodyLife(seed, opts.t0 ?? 0, opts.t1 ?? 120);
+  const fid = fidgets(seed, opts.t0 ?? 0, opts.t1 ?? 120, { busy });
+  const alive = fn => tt => idle(fn(tt), tt, seed, .8);    // keep breathing / sway under every fidget and gesture
+  const raw = windowed(windowed(windowed(base, fid.map(([a, b, fn, fi, fo]) => [a, b, alive(fn), fi, fo])), plan.map(([a, b, fn]) => [a, b, alive(fn), .25, .3])), scriptWins.map(([a, b, fn, fi, fo]) => [a, b, alive(fn), fi, fo]));
+  const pose = t => { const p = raw(t), a = speakerAccent(bs, 0, t), l = listenerAccent(ends, 0, t, { strength: .9 }); p.nod = (p.nod || 0) + a.nod + l.nod; p.tilt = (p.tilt || 0) + l.tilt * .6;
+    const d = life(t); p.headYaw = (p.headYaw || 0) + d.headYaw; p.lean = (p.lean || 0) + d.lean; p.nod += d.nod; p.tilt += d.tilt; p.breath = (p.breath || 0) + d.breath;
+    if (d.stepZ || d.stepLift) { const L = p.legs[d.foot]; if (L && L.t) { p.legs = { ...p.legs, [d.foot]: { ...L, t: L.t.clone().add(new S.THREE.Vector3(0, d.stepLift, d.stepZ)) } }; p.hipsOff = p.hipsOff.clone().add(new S.THREE.Vector3(0, 0, d.hipZ)); } }
+    return p; };
   const blink = makeBlink(seed + 3);
-  return { lip, bs, ends, pose, blink, brow: t => speakerAccent(bs, 0, t).brow, sac: t => saccade(t, seed + 5) };
+  return { fid, lip, bs, ends, pose, blink, brow: t => speakerAccent(bs, 0, t).brow, sac: t => saccade(t, seed + 5) };
 }
 export const exprTrack = (track, t, dur = .35) => { let cur = track[0][1]; for (let i = 1; i < track.length; i++) { const [ti, e] = track[i]; if (t >= ti) { const k = Math.min(1, (t - ti) / dur); cur = mixFace(cur, e, k * k * (3 - 2 * k)); } } return cur; };
 export const browUp = (e, d) => ({ ...e, brow: e.brow.map(([a, b, c]) => [a + d, b + d * .7, c]) });

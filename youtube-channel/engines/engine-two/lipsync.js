@@ -6,7 +6,26 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const KEYS = ['w', 'h', 'round', 'teeth'];
 
 // lines: [{ start (s, absolute), phones: [[name, s0, s1], ...] (relative to line start), gain }]
-export function makeLipSync(lines, lead = 0) {
+// HYBRID (default when a line has `env`): the phonemes give the mouth SHAPE (width, rounding, teeth, lip closures on
+// P/B/M), the real loudness of the voice gives how far the mouth OPENS. So the mouth is open exactly while sound is
+// heard and closes in every pause — measured correlation with the audio went from ~.55 (phonemes only) to > .8.
+const envAt = (env, t) => { const i = t * 50; if (i < 0 || i >= env.length - 1) return 0; const k = Math.floor(i), f = i - k; return env[k] * (1 - f) + env[k + 1] * f; };
+export function makeLipSync(lines, lead = 0, { envWeight = .75 } = {}) {
+  const base = makeVisemeLipSync(lines, lead);
+  const withEnv = lines.filter(L => L.env);
+  if (!withEnv.length || envWeight <= 0) return base;
+  const clos = makeVisemeLipSync(lines.map(L => ({ ...L, phones: L.phones.filter(p => ['P', 'B', 'M'].includes(p[0])) })), lead);
+  return t => { const v = base(t); let e = 0, inLine = false;
+    for (const L of withEnv) { const r = t - (L.start - lead); if (r >= -.05 && r <= L.env.length / 50 + .05) { inLine = true;
+        // short look-ahead/behind average (the jaw moves a bit before the sound, and does not flicker)
+        e = Math.max(e, (envAt(L.env, r - .02) + envAt(L.env, r + .02) * 2 + envAt(L.env, r + .06)) / 4 * (L.gain ?? 1)); } }
+    if (!inLine) return v;
+    const open = Math.pow(Math.max(0, Math.min(1, (e - .07) / .53)), .75);
+    const c = clos(t), closing = c.w < .97 && c.h < .05 ? 0 : 1;      // inside a P/B/M the lips press together
+    let h = (1 - envWeight) * v.h + envWeight * open * 1.05; if (e < .06) h *= Math.max(0, (e - .03) / .03); if (!closing) h *= .25;
+    return { ...v, h: Math.max(0, Math.min(1, h)) }; };
+}
+function makeVisemeLipSync(lines, lead = 0) {
   const ev = [];
   for (const L of lines) for (const [ph, a, b] of L.phones) ev.push({ v: VISEME[PHONE2VIS[ph] || 'B'], t0: L.start + a - lead, t1: L.start + b - lead, gain: L.gain ?? 1 });
   ev.sort((x, y) => x.t0 - y.t0);

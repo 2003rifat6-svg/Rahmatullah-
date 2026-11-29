@@ -23,8 +23,8 @@ const label = (() => { const c = document.createElement('canvas'); c.width = 256
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(.26, .065), new THREE.MeshStandardMaterial({ map: t, roughness: .8 })); m.position.set(0, .12, .16); m.rotation.x = -.42; return m; })(); vol.add(label);
 const batterM = std('#f3d98f', .45);
 const rnd = (() => { let s = 77; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
-const blobs = []; for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.045 + rnd() * .045, 12, 8), batterM); m.castShadow = true; scene.add(m);
-  const a = rnd() * Math.PI * 2, sp = .9 + rnd() * 1.6, up = 3.6 + rnd() * 1.4; blobs.push({ m, v: V(Math.cos(a) * sp * .7, up, Math.sin(a) * sp * .55 + .35), d: rnd() * .12 }); }
+const blobs = []; for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.045 + rnd() * .045, 12, 8), batterM); m.castShadow = true; scene.add(m);
+  const a = rnd() * Math.PI * 2, sp = .9 + rnd() * 1.6, up = 2.3 + rnd() * 1.3; blobs.push({ m, v: V(Math.cos(a) * sp * .55, up, Math.sin(a) * sp * .4 + .45), d: rnd() * .35 }); }
 // blob 0 is scripted to land on Jake's cap (comedy beat): solved for its flight time
 const capHit = { m: blobs[0].m, t1: .62 };
 const splats = blobs.map(() => { const s = new THREE.Mesh(new THREE.CircleGeometry(.08 + rnd() * .06, 16), batterM); s.rotation.x = -Math.PI / 2; s.visible = false; scene.add(s); return s; });
@@ -37,7 +37,7 @@ const G0 = 9.8;
 function props(t) {
   // shake: from "wait" to the eruption, growing
   const sk = clamp((t - SHAKE) / (ERUPT - SHAKE)), sh = t > SHAKE && t < ERUPT + .4 ? (t < ERUPT ? sk * sk : 1 - (t - ERUPT) / .4) : 0;
-  vol.rotation.set(Math.sin(t * 61) * .05 * sh, 0, Math.cos(t * 53) * .05 * sh); vol.position.x = VX + Math.sin(t * 71) * .012 * sh; vol.scale.y = 1 + (t > ERUPT && t < ERUPT + .3 ? Math.sin((t - ERUPT) / .3 * Math.PI) * .12 : 0);
+  vol.rotation.set(Math.sin(t * 61) * .09 * sh, 0, Math.cos(t * 53) * .09 * sh); vol.position.x = VX + Math.sin(t * 71) * .02 * sh; vol.position.y = CH + .05 + Math.abs(Math.sin(t * 37)) * .015 * sh; vol.scale.y = 1 + (t > ERUPT && t < ERUPT + .3 ? Math.sin((t - ERUPT) / .3 * Math.PI) * .12 : 0);
   const top = V(VX, VTOP, VZ);
   blobs.forEach((b, i) => { const dt = t - ERUPT - b.d; let p = null, landed = false;
     if (i === 0) { const tgt = jake.head.localToWorld(V(.02, .4, .03)), T1 = capHit.t1, v = tgt.clone().sub(top).add(V(0, .5 * G0 * T1 * T1, 0)).divideScalar(T1);
@@ -54,23 +54,26 @@ function props(t) {
 }
 // ---- acting ----
 const laughK = springTrack(t => [t > LAUGH && t < LAUGH + 1.5 ? Math.min(1, envelopeAt(LN.L17.env, LAUGH - LAUGH_SRC, t) * 2.4 + .25) : (t > LAUGH + 1.5 && t < LAUGH + 2.4 ? .35 : 0)], 3, .9);
+const SURPRISE = s => ({ t: V(s * .36, 1.22, .3), pole: V(s, .4, -.3), f: V(s * .15, 1, .2), b: V(0, 0, -1), shape: 'open' });
+const BELLY = s => ({ t: V(s * .14, .86, .34), pole: V(s * .6, .8, .7), f: V(-s, -.1, .15), b: V(0, 0, 1), shape: 'open' });
 const pointVolcano = s => ({ t: V(s * .3, 1.0, .5), pole: V(s, .3, -.3), f: V(s * -.35, -.35, .9), b: V(0, 1, 0), shape: 'point' });
 const holdPlate = () => ({ ...withArms(STAND(), { t: V(.12, .98, .36), pole: V(1, .1, -.4), f: V(-.2, .1, 1), b: V(0, 1, 0), shape: 'hold' }, { t: V(-.12, .98, .36), pole: V(-1, .1, -.4), f: V(.2, .1, 1), b: V(0, 1, 0), shape: 'hold' }) });
 const jakeWins = [
   [L('D07').start + .4, L('D07').speechEnd + .2, () => withArms(STAND(), null, pointVolcano(-1)), .35, .35],              // "the batter goes in the top?"
   [W('D09', 'wait') - .1, ERUPT, () => ({ ...withArms(STAND(), G.cheek(1), G.cheek(-1)), lean: -.05 }), .25, .15],           // "wait... why is it shaking?"
-  [ERUPT, LAUGH, () => ({ ...withArms(STAND(), G.head(1), G.head(-1)), lean: -.1, hipsOff: V(0, -.03, -.05) }), .12, .3],    // flinch: hands on head
-  [LAUGH, END, () => ({ ...withArms(STAND(), G.hold(1), G.hold(-1)), lean: .04 }), .3, .3],                                  // laughing, hands on belly
+  [ERUPT, LAUGH, () => ({ ...withArms(STAND(), SURPRISE(1), SURPRISE(-1)), lean: -.1, hipsOff: V(0, -.03, -.05) }), .12, .3],    // flinch: hands up, palms out
+  [LAUGH, END, () => ({ ...withArms(STAND(), BELLY(1), BELLY(-1)), lean: .04 }), .3, .3],                                  // laughing, open hands on the belly
 ];
 const nevWins = [
   [W('D08', 'erupts') - .2, L('D08').speechEnd + .3, () => ({ ...withArms(STAND(), G.talkHigh(1), null), twist: .1 }), .3, .35], // erupts!
   [W('D08', 'pan') - .35, L('D08').speechEnd + .6, () => withArms(STAND(), null, pointVolcano(-1)), .3, .35],
-  [ERUPT, LAUGH + .3, () => ({ ...withArms(STAND(), G.head(1), G.head(-1)), lean: -.1, hipsOff: V(0, -.03, -.06) }), .12, .3],
+  [ERUPT, LAUGH + .3, () => ({ ...withArms(STAND(), SURPRISE(1), SURPRISE(-1)), lean: -.1, hipsOff: V(0, -.03, -.06) }), .12, .3],
   [CATCH - 1.4, END, holdPlate, .4, .3],
 ];
-const nA = actor(S, 'NEV', { seed: 2, lines, moods: { D08: 'excited' }, scriptWins: nevWins, skipBeats: [] });
-const jA = actor(S, 'JAKE', { seed: 6, lines, moods: { D07: 'calm', D09: 'excited' }, scriptWins: jakeWins, skipBeats: ['D07'] });
+const nA = actor(S, 'NEV', { t0: B0, t1: TL.SHAKE - .3, seed: 2, lines, moods: { D08: 'excited' }, scriptWins: nevWins, skipBeats: [] });
+const jA = actor(S, 'JAKE', { t0: B0, t1: TL.SHAKE - .3, seed: 6, lines, moods: { D07: 'calm', D09: 'excited' }, scriptWins: jakeWins, skipBeats: ['D07'] });
 const jakeRaw = t => { const p = jA.pose(t), Lk = laughK(t)[0]; if (Lk > .01) { p.nod = (p.nod || 0) - .07 * Lk + Math.abs(Math.sin(t * 15)) * .07 * Lk; p.lean = (p.lean || 0) + .05 * Lk; } return p; };
+window.fid = [nA.fid, jA.fid].map(l => l.map(x => [+x[0].toFixed(1), +x[1].toFixed(1), x[5]]));
 const nevRaw = t => { const p = nA.pose(t), Lk = laughK(t)[0]; if (Lk > .01 && t < CATCH - 1.2) p.nod = (p.nod || 0) + Math.abs(Math.sin(t * 13 + 1)) * .05 * Lk; return p; };
 const jakePose = smoothPose(jake, jakeRaw), nevPose = smoothPose(nev, nevRaw);
 const nevExpr = [[0, EXPR.happy], [L('D07').start, EXPR.smug], [L('D08').start, EXPR.happy], [W('D09', 'wait'), EXPR.worried], [ERUPT, EXPR.shock], [LAUGH + .3, EXPR.happy], [CATCH - 1.2, EXPR.shock], [CATCH + .2, EXPR.smug]];
@@ -86,7 +89,7 @@ const camRaw = t => { const [a, b, name] = shotAt(t), k = ease((t - a) / (b - a)
     case 'TWO': return push('two', jake, nev, .3, { height: .12 });
     case 'MED_NEV': return push('medium', nev, jake, .25);
     case 'CU_JAKE': return push('closeup', jake, nev, .15);
-    case 'INSERT': { const s = sk => ({ pos: VOLC.clone().add(V(.25, .28, 1.05)), tgt: VOLC.clone().add(V(0, .02, 0)), fov: 30 - sk * 5 }); return s(k); }
+    case 'INSERT': return { pos: VOLC.clone().add(V(-.05, .24, .95 - .2 * k)), tgt: VOLC.clone().add(V(0, -.05, 0)), fov: 38 - 6 * k };   // between the two boys, whole volcano in frame, slow push-in   // whole volcano in frame, slow push-in
     case 'TWO_WIDE': return push('two', jake, nev, .25, { push: -.7, height: .35 });
     case 'REACT_JAKE': return push('reaction', jake, nev, .15);
     case 'TWO_CATCH': return push('two', jake, nev, .35, { push: -.2, height: .15 });

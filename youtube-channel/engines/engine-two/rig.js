@@ -121,6 +121,9 @@ export function makeRig(o = {}) {
   // gloves: soft satin, not glassy (less clearcoat/sheen than the head)
   mat.glove = new THREE.MeshPhysicalMaterial({ color: '#f6f4f2', roughness: .55, clearcoat: .08, clearcoatRoughness: .6, sheen: .2, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: .8 });
   mat.rib = mat.hood.clone(); mat.rib.normalMap = T.rib; mat.rib.normalScale = new THREE.Vector2(1.4, 1.4);
+  // sleeves: ~14% darker than the body (same hue) so an arm in front of the chest never melts into it
+  mat.sleeve = mat.hood.clone(); mat.sleeve.color = new THREE.Color(col).multiplyScalar(o.sleeveShade ?? .86); mat.sleeve.sheenColor = new THREE.Color(col).lerp(new THREE.Color('#fff'), .15);
+  mat.cuff = mat.rib.clone(); mat.cuff.color = new THREE.Color(col).multiplyScalar(.72);
   const OL = o.outline === false ? null : outlineMat(o.outlineColor, o.outlineW ?? .006);
   const add = (geo, m, p, parent, ol = true) => { const x = new THREE.Mesh(geo, m); if (p) x.position.copy(p); x.castShadow = x.receiveShadow = true; parent.add(x);
     if (OL && ol) { const q = new THREE.Mesh(geo, OL); q.raycast = () => {}; x.add(q); } return x; };
@@ -134,8 +137,9 @@ export function makeRig(o = {}) {
   for (const s of [1, -1]) ['clav', 'upperArm', 'foreArm', 'hand', 'upLeg', 'lowLeg', 'foot'].forEach(n => mk(n, s));
   root.updateMatrixWorld(true);
   const skeleton = new THREE.Skeleton(bones), bi = n => bones.indexOf(B[n]);
-  const skinned = (geo, m) => { const x = new THREE.SkinnedMesh(geo, m); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; root.add(x); x.bind(skeleton);
-    if (OL) { const q = new THREE.SkinnedMesh(geo, OL); q.frustumCulled = false; root.add(q); q.bind(skeleton); } return x; };
+  const OLarm = o.outline === false ? null : outlineMat(o.outlineColor, o.armOutlineW ?? .011);   // thicker ink around sleeves
+  const skinned = (geo, m, ol = OL) => { const x = new THREE.SkinnedMesh(geo, m); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; root.add(x); x.bind(skeleton);
+    if (ol) { const q = new THREE.SkinnedMesh(geo, ol); q.frustumCulled = false; root.add(q); q.bind(skeleton); } return x; };
 
   // ---- torso (skinned lathe: hips / spine / chest) ----
   { const prof = [[.255, .64], [.285, .72], [.3, .84], [.3, .97], [.285, 1.05], [.24, 1.11], [.14, 1.16], [.001, 1.17]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -161,8 +165,8 @@ export function makeRig(o = {}) {
   const hands = {};
   for (const s of [1, -1]) { const k = s > 0 ? 'L' : 'R';
     const J = [V(s * .17, 1.07, 0), restPos('upperArm', s), restPos('foreArm', s), restPos('hand', s).add(V(0, .012, 0))];
-    skinned(skinnedTube(J, [bi('clav' + k), bi('upperArm' + k), bi('foreArm' + k)], t => lerp(.088, .066, t) * (t < .15 ? 1 : 1), { puff: .04 }), mat.hood);
-    const cuff = add(new THREE.CylinderGeometry(.056, .06, .06, 24), mat.rib, restPos('hand', s).add(V(0, .036, 0)).sub(restPos('foreArm', s)), B['foreArm' + k]);
+    skinned(skinnedTube(J, [bi('clav' + k), bi('upperArm' + k), bi('foreArm' + k)], t => lerp(.088, .066, t) * (t < .15 ? 1 : 1), { puff: .04 }), mat.sleeve, OLarm);
+    const cuff = add(new THREE.CylinderGeometry(.056, .06, .06, 24), mat.cuff, restPos('hand', s).add(V(0, .036, 0)).sub(restPos('foreArm', s)), B['foreArm' + k]);
     hands[k] = makeHand(s);
     B['hand' + k].add(hands[k].g);
   }

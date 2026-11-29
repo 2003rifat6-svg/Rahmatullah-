@@ -22,7 +22,7 @@ export const G = {
   relax: s => arm(s, [.36, .64, .04]),
   hip: s => arm(s, [.3, .74, -.02], { pole: [1.2, .9, -.2], f: [-.3, -1, .2], b: [1, 0, 0], shape: 'flat' }),         // hand on hip
   pocket: s => arm(s, [.17, .75, .22], { pole: [.9, .6, -.5], shape: 'fist' }),                                          // hand in hoodie pocket
-  talkLow: s => arm(s, [.3, .86, .32], { pole: [.9, .3, -.3], f: [-.2, .2, 1], b: [0, 1, 0], shape: 'open' }),          // open palm, explaining
+  talkLow: s => arm(s, [.3, .88, .37], { pole: [.9, .3, -.3], f: [-.2, .2, 1], b: [0, 1, 0], shape: 'open' }),          // open palm, explaining
   talkHigh: s => arm(s, [.34, 1.0, .34], { pole: [1, .2, -.2], f: [.1, .5, 1], b: [0, .3, -1], shape: 'open' }),
   point: s => arm(s, [.32, 1.12, .58], { pole: [1, .4, -.2], f: [0, .05, 1], b: [0, 1, 0], shape: 'point' }),             // point forward
   pointSelf: s => arm(s, [.08, .98, .26], { pole: [.9, .4, .2], f: [-1, .1, -.3], b: [0, 1, 0], shape: 'point' }),
@@ -31,9 +31,9 @@ export const G = {
   chin: s => arm(s, [.06, 1.0, .27], { pole: [.6, .2, .6], f: [-.12, 1, .05], b: [1, 0, 0], shape: 'point' }),
   cheek: s => arm(s, [.31, 1.23, .2], { pole: [1, .3, .3], f: [-.22, 1, .05], b: [1, 0, 0], shape: 'open' }),
   head: s => arm(s, [.26, 1.62, .12], { pole: [1, 1.2, -.2], f: [-.6, .3, .3], b: [.2, 1, 0], shape: 'open' }),          // hand on head (oh no)
-  cross: s => arm(s, [-.16, .9, .26], { pole: [.8, .3, .6], f: [-1, s > 0 ? -.05 : .05, .1], b: [0, 1, 0], shape: 'fist' }), // arms crossed (pair L+R)
+  cross: s => arm(s, [.03, .95, .33], { pole: [.8, .3, .6], f: [-1, s > 0 ? -.05 : .05, .1], b: [0, 1, 0], shape: 'fist' }), // arms crossed (pair L+R)
   shrug: s => arm(s, [.4, .9, .28], { pole: [1, .1, -.2], f: [.4, .3, 1], b: [0, -1, 0], shape: 'open' }),
-  hold: s => arm(s, [.2, .95, .32], { pole: [.9, .2, -.3], f: [-.3, .2, 1], b: [s, 0, 0], shape: 'hold' }),              // holding phone/object in front
+  hold: s => arm(s, [.17, .95, .38], { pole: [.9, .2, -.3], f: [-.3, .2, 1], b: [s, 0, 0], shape: 'hold' }),              // holding phone/object in front
   reach: s => arm(s, [.25, 1.0, .62], { pole: [1, .3, -.3], f: [0, 0, 1], b: [0, 1, 0], shape: 'open' }),
 };
 
@@ -56,12 +56,15 @@ export const withArms = (p, L, R) => ({ ...p, arms: { L: L || p.arms.L, R: R || 
 export function idle(p, t, seed = 0, energy = 1, { weightShift = true } = {}) {
   const q = { ...p, hipsOff: p.hipsOff.clone(), arms: { ...p.arms }, legs: { ...p.legs } };
   q.breath = (p.breath || 0) + Math.sin(t * 1.6 + seed) * .018 * energy;
-  q.nod = (p.nod || 0) + noise1(t * .4 + seed * 3) * .03 * energy; q.tilt = (p.tilt || 0) + noise1(t * .3 + seed * 5) * .04 * energy;
+  q.nod = (p.nod || 0) + noise1(t * .4 + seed * 3) * .035 * energy; q.tilt = (p.tilt || 0) + noise1(t * .3 + seed * 5) * .05 * energy;
+  // upper body never fully still: slow torso twist + lean drift (owner review: characters looked frozen)
+  q.twist = (p.twist || 0) + noise1(t * .21 + seed * 13) * .07 * energy; q.lean = (p.lean || 0) + noise1(t * .18 + seed * 17) * .03 * energy;
+  q.headYaw = (p.headYaw || 0) + noise1(t * .35 + seed * 19) * .06 * energy;
   // contrapposto: weight rests on one leg (hip shifts over it, pelvis tilts, the free knee bends a little),
   // and the weight moves to the other leg every few seconds
   if (weightShift && p.legs.L.t && p.legs.R.t) {
-    const w = Math.tanh(noise1(t * .17 + seed * 11) * 3);           // -1 = on right leg, +1 = on left leg
-    q.hipsOff.x += w * .028 * energy; q.hipsRoll = (p.hipsRoll || 0) - w * .05 * energy; q.side = (p.side || 0) + w * .035 * energy;
+    const w = Math.tanh(noise1(t * .22 + seed * 11) * 3);           // -1 = on right leg, +1 = on left leg
+    q.hipsOff.x += w * .036 * energy; q.hipsRoll = (p.hipsRoll || 0) - w * .05 * energy; q.side = (p.side || 0) + w * .035 * energy;
     q.hipsOff.y -= Math.abs(w) * .01 * energy;
     const free = w > 0 ? 'R' : 'L', fs = free === 'L' ? 1 : -1, k = Math.abs(w);
     q.legs[free] = { ...p.legs[free], t: p.legs[free].t.clone().add(V(fs * .015 * k, 0, .035 * k)), toe: (p.legs[free].toe || 0) + .06 * k };
@@ -127,7 +130,11 @@ export const SIT = (h = .45) => ({ ...STAND(), hipsOff: V(0, h - .68 + .23 - .02
 // ---------- apply to a rig ----------
 export function applyPose(c, p, { pos = V(0, 0, 0), yaw = 0, look = null, headYaw = 0 } = {}) {
   const q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw), W = v => v.clone().applyQuaternion(q).add(pos), D = v => v.clone().applyQuaternion(q);
-  const arms = {}; for (const k of ['L', 'R']) { const a = p.arms[k];
+  const arms = {}; for (const k of ['L', 'R']) { const a0 = p.arms[k];
+    // hands in front of the chest/belly: bring the ELBOW forward and out, so the forearm stays in front of the body
+    // (otherwise it passes inside the torso and only the glove is visible — owner review)
+    const sd = k === 'L' ? 1 : -1, front = smooth((a0.t.z - .16) / .12) * smooth((.36 - Math.abs(a0.t.x - sd * .05)) / .16) * smooth((1.25 - a0.t.y) / .1);
+    const a = front > 0 ? { ...a0, pole: a0.pole.clone().lerp(V(sd * .55, a0.t.y - .05, .75), front) } : a0;
     const pk = a.shapeA === 'pocket' || a.shapeB === 'pocket';
     const sh = a.handState ? a.handState : (a.shapeK != null && a.shapeA !== a.shapeB && !pk ? c.lerpHand(c.HAND[a.shapeA], c.HAND[a.shapeB], smooth(a.shapeK)) : a.shape);
     arms[k] = { target: W(a.t), pole: W(a.pole), fingers: a.f ? D(a.f) : null, back: a.b && a.b.lengthSq() > 0 ? D(a.b) : null, shape: sh }; }

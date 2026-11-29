@@ -12,7 +12,7 @@ const lines = ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06'].map(k => [k]);
 const JP = V(-.8, 0, -1.25), JY = Math.PI / 2 - .55, N0 = V(3.3, 0, -.85), N1 = V(.85, 0, -1.2), NY = -Math.PI / 2 + .55;
 const walk = makeWalk(N0, N1, .3, 3.0, { stride: .44 }), WY = Math.atan2(N1.x - N0.x, N1.z - N0.z);
 // story gestures (body-local; right arm = -x). Board is behind Nev's right shoulder.
-const pointBoard = () => ({ ...withArms(STAND(), null, { t: V(-.36, 1.26, -.12), pole: V(-1, .2, -.3), f: V(-.55, .35, -.85), b: V(0, 1, 0), shape: 'point' }), twist: -.22 });
+const pointBoard = () => ({ ...withArms(STAND(), null, { t: V(-.34, 1.46, .02), pole: V(-1, .6, -.4), f: V(-.25, .95, -.3), b: V(0, 0, 1), shape: 'point' }), twist: -.15, lean: -.03 });   // points UP-back at the doodle on the board
 const nevWins = [
   [L('D01').start - .1, L('D01').speechEnd + .2, () => withArms(STAND(), G.talkLow(1), G.talkLow(-1)), .35, .4],            // "relax, I have a plan"
   [W('D03', 'volcano') - .45, L('D03').speechEnd + .9, pointBoard, .4, .45],                                                 // points at the volcano doodle
@@ -25,9 +25,10 @@ const jakeWins = [
   [L('D06').start - .5, TL.A_END, () => withArms(STAND(), null, G.chin(-1)), .45, .3],                                        // "okay... I'm listening"
   [W('D03', 'volcano') - .2, L('D03').speechEnd + .7, () => withArms(STAND(), G.pocket(1), null), .4, .4],
 ];
-const nA = actor(S, 'NEV', { seed: 1, lines, moods: { D01: 'calm', D03: 'excited', D05: 'calm' }, scriptWins: nevWins, skipBeats: ['D01'] });
-const jA = actor(S, 'JAKE', { seed: 5, lines, moods: { D00: 'excited', D04: 'unsure', D06: 'calm' }, scriptWins: jakeWins, skipBeats: ['D02', 'D06'] });
+const nA = actor(S, 'NEV', { t0: 3.8, t1: TL.A_END, seed: 1, lines, moods: { D01: 'calm', D03: 'excited', D05: 'calm' }, scriptWins: nevWins, skipBeats: ['D01', 'D03'] });
+const jA = actor(S, 'JAKE', { t0: 1.6, t1: TL.A_END, seed: 5, lines, moods: { D00: 'excited', D04: 'unsure', D06: 'calm' }, scriptWins: jakeWins, skipBeats: ['D02', 'D06'] });
 // Nev's legs / walk-in overrides the acting until he has arrived and turned
+window.fid = [nA.fid, jA.fid].map(l => l.map(x => [+x[0].toFixed(1), +x[1].toFixed(1), x[5]]));
 const nevRaw = t => { if (t < 3.0) { const w = walk(t); let p = w.k > 0 && w.k < 1 ? walkPose(STAND(), w.ph, { stride: w.stride }) : STAND(); const b = smooth((t - 2.75) / .25); if (b > 0) p = { ...lerpPose(p, STAND(), b), legs: p.legs }; return p; }
   return nA.pose(t); };
 const nevPose = smoothPose(nev, nevRaw), jakePose = smoothPose(jake, jA.pose);
@@ -58,8 +59,8 @@ window.checks = [];
 window.frame = (t, q) => {
   const pl = place(t); let p = nevPose(t); if (pl.legs) p = { ...p, legs: pl.legs };
   const cheat = c => c.headCenter().lerp(lastCam, .28);
-  const nevAway = t < 2.6 ? V(-2, 1.5, -1.2) : (t > W('D03', 'volcano') - .4 && t < L('D03').speechEnd + .5) ? V(-.9, 1.9, -3.2) : null, nevLook = nevAway || cheat(jake);
-  const jakeAway = t < 1.4 ? V(-.6, 1.7, -3.2) : (t > W('D03', 'volcano') - .2 && t < L('D03').speechEnd + .4) ? V(-.9, 1.9, -3.2) : null, jakeLook = jakeAway || cheat(nev);
+  const nevAway = t < 2.6 ? V(-2, 1.5, -1.2) : (t > W('D03', 'volcano') - .4 && t < L('D03').speechEnd + .5) ? V(-.9, 1.9, -3.2) : null, nevLook = nevAway ? nevAway.clone().lerp(lastCam, .5) : cheat(jake);
+  const jakeAway = t < 1.4 ? V(-.6, 1.7, -3.2) : (t > W('D03', 'volcano') - .2 && t < L('D03').speechEnd + .4) ? V(-.9, 1.9, -3.2) : null, jakeLook = jakeAway ? jakeAway.clone().lerp(lastCam, .45) : cheat(nev);   // glance at the board but keep the face to camera
   applyPose(nev, p, { pos: pl.pos, yaw: pl.yaw, look: nevLook }); applyPose(jake, jakePose(t), { pos: JP, yaw: JY, look: jakeLook });
   const [, , name] = shotAt(t), c0 = camRaw(t), cam = name === 'WIDE' ? { pos: camWide.p(t), tgt: camWide.q(t), fov: c0.fov } : c0; S.lookShot(cam); lastCam = cam.pos.clone();
   const sn = nA.sac(t), gn = nev.gazeAt(nevAway || jake.headCenter()), sj = jA.sac(t), gj = jake.gazeAt(jakeAway || nev.headCenter());
