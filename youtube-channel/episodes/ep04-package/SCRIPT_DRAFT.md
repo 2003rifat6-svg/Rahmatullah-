@@ -71,7 +71,9 @@ DR. LANE: Nonsense. Let's hear it.
 REX (recording): Nobody will ever know. Everyone thinks Nev moved away.
 (Silence. A thousand heads turn.)
 NEV: Actually… I didn't go anywhere.
-DR. LANE: Well. It seems this box tells the truth.
+MR. PARK: Rex. Is that your voice?
+REX: I… I can explain. Okay, I can't explain.
+DR. LANE: Well. It seems this box tells the truth. The trip to State goes to Nev.
 
 ## 8. Ending — schoolyard, sunset
 REX: Why didn't you tell everyone what I did? You could have.
