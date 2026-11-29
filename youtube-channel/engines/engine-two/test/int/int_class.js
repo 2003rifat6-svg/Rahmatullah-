@@ -68,5 +68,5 @@ window.frame = (t, q) => {
   jake.setFace({ expr: browUp(exprTrack(jakeExpr, t), jA.brow(t)), mouth: jm, blink: jA.blink(t, nA.ends), gaze: [gj[0] + sj[0] * .35, gj[1] + sj[1] * .35] });
   const subj = name.includes('JAKE') ? [jake, nev] : [nev, jake]; window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, ...subj) });
   return S.render(q); };
-window.shot = v => window.frame(+v); window.rigs = { nev, jake }; window.ready = true;
+window.shot = v => window.frame(+v); window.rigs = { nev, jake }; window.mouthAt = t => [nA.lip(t).h, jA.lip(t).h]; window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .15, .2); const c1 = window.checks.at(-1); window.frame(a + (b - a) * .85, .2); const c2 = window.checks.at(-1); return [n, c1, c2]; }));

@@ -23,14 +23,20 @@ tl = {'lines': {k: {'start': T[k], 'who': L[k]['who'], 'speechStart': round(T[k]
 json.dump(tl, open('timeline.json', 'w'), indent=1); print(json.dumps(tl, indent=1))
 
 rng = np.random.default_rng(3)
-def load(f, ss=0): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(np.float64)
+import os
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+def load(f, ss=0):
+    f = f if os.path.isabs(f) else os.path.join(ROOT, f)
+    assert os.path.exists(f), 'missing audio ' + f      # never mix silently without a voice line again
+    x = _load(f, ss); assert len(x) > SR * .3, 'empty audio ' + f; return x
+def _load(f, ss=0): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(np.float64)
 N = int(END * SR); out = np.zeros(N)
 def put(x, at, g=1.):
     i = int(at * SR); n = min(len(x), N - i); out[i:i + n] += x[:n] * g
 def lp(x, k): return np.convolve(x, np.ones(k) / k, 'same')
 # room tones: classroom (air + faint distant kids), kitchen (fridge hum + faint birds)
 a = int(A_END * SR); t_ = np.arange(N) / SR
-room = lp(rng.normal(0, 1, N), 40) * .018
+room = lp(rng.normal(0, 1, N), 40) * .009
 room[:a] += np.sin(2 * np.pi * 210 * t_[:a]) * .0015 * (1 + np.sin(2 * np.pi * .23 * t_[:a]))
 room[a:] += np.sin(2 * np.pi * 60 * t_[a:]) * .004 + np.sin(2 * np.pi * 120 * t_[a:]) * .002
 for bt in np.arange(B0 + .5, END, 2.7): put(np.sin(2 * np.pi * (3200 + 400 * np.sin(np.arange(int(.12 * SR)) / SR * 60)) * np.arange(int(.12 * SR)) / SR) * np.hanning(int(.12 * SR)) * .006, bt + rng.random())
@@ -57,5 +63,11 @@ m = int(.15 * SR); q = np.arange(m) / SR; put(np.sin(2 * np.pi * (220 - 400 * q)
 for k, v in tl['lines'].items(): put(load(L[k]['file']), v['start'])
 put(load(L['L17']['file'], LAUGH_SRC), LAUGH)
 out = out / np.abs(out).max() * .9
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'int_audio.wav'], input=out.tobytes(), check=True)
+# LINEAR loudness normalisation (one fixed gain + peak limiter). The old one-pass loudnorm was dynamic: it pumped the
+# room tone up to speech level in every pause, so the dialogue sounded buried.
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', 'pre.wav'], input=out.tobytes(), check=True)
+import re
+m = subprocess.run(['ffmpeg', '-i', 'pre.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]); g = -14 - I
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'pre.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:level=false', '-ar', '48000', 'int_audio.wav'], check=True); print('gain', round(g, 2))
 print('audio ok', END)

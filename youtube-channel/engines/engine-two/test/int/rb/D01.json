@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Rahmatullah-/youtube-channel/engines/engine-two/test/int/lines/D01.wav",
+    "duration": 3.13
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.08, "value": "X" },
+    { "start": 0.08, "end": 0.13, "value": "C" },
+    { "start": 0.13, "end": 0.17, "value": "B" },
+    { "start": 0.17, "end": 0.31, "value": "C" },
+    { "start": 0.31, "end": 0.52, "value": "E" },
+    { "start": 0.52, "end": 0.66, "value": "F" },
+    { "start": 0.66, "end": 0.73, "value": "C" },
+    { "start": 0.73, "end": 0.80, "value": "B" },
+    { "start": 0.80, "end": 0.87, "value": "C" },
+    { "start": 0.87, "end": 1.22, "value": "E" },
+    { "start": 1.22, "end": 1.29, "value": "B" },
+    { "start": 1.29, "end": 1.43, "value": "H" },
+    { "start": 1.43, "end": 1.64, "value": "C" },
+    { "start": 1.64, "end": 2.13, "value": "B" },
+    { "start": 2.13, "end": 2.27, "value": "C" },
+    { "start": 2.27, "end": 2.35, "value": "A" },
+    { "start": 2.35, "end": 2.51, "value": "H" },
+    { "start": 2.51, "end": 2.86, "value": "C" },
+    { "start": 2.86, "end": 3.13, "value": "X" }
+  ]
+}
