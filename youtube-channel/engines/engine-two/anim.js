@@ -129,7 +129,7 @@ export const SIT = (h = .45) => ({ ...STAND(), hipsOff: V(0, h - .68 + .23 - .02
 
 // ---------- apply to a rig ----------
 export function applyPose(c, p, { pos = V(0, 0, 0), yaw = 0, look = null, headYaw = 0 } = {}) {
-  const q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw), W = v => v.clone().applyQuaternion(q).add(pos), D = v => v.clone().applyQuaternion(q);
+  const q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw), sc = c.root.scale.x || 1, W = v => v.clone().multiplyScalar(sc).applyQuaternion(q).add(pos), D = v => v.clone().applyQuaternion(q);   // sc: taller characters (adults)
   const arms = {}; for (const k of ['L', 'R']) { const a0 = p.arms[k];
     // hands in front of the chest/belly: bring the ELBOW forward and out, so the forearm stays in front of the body
     // (otherwise it passes inside the torso and only the glove is visible — owner review)

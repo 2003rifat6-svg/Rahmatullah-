@@ -1,0 +1,39 @@
+// Engine Two — CAST registry. The same characters in every story: their look is defined ONCE here, so Nev always looks
+// like Nev, in any location and any episode. makeCast(scene, ['nev', 'jake', ...]) -> { nev: rig, jake: rig, ... }.
+// Adults are taller (root scale) and get adult details; every character keeps the channel style (white ball head,
+// big eyes, ink outline). New characters are added here, never inside an episode file.
+import * as THREE from 'three';
+import { makeRig } from './rig.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const M = (c, r = .7, x = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, ...x });
+const part = (parent, geo, mat, p, s, rot) => { const m = new THREE.Mesh(geo, mat); if (p) m.position.copy(p); if (s) m.scale.set(...s); if (rot) m.rotation.set(...rot); m.castShadow = true; parent.add(m); return m; };
+// head accessories (head radius .38, face looks +z)
+const ACC = {
+  cap: (h, c) => { const m = M(c, .7, { sheen: .4 }); part(h, new THREE.SphereGeometry(.392, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2.6), m);
+    part(h, new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), m, V(0, .24, .27), [.2, .03, .2], [.38, 0, 0]); part(h, new THREE.SphereGeometry(.025, 12, 8), m, V(0, .392, 0)); },
+  slick: (h, c) => { const m = M(c, .45, { clearcoat: .6 }); part(h, new THREE.SphereGeometry(.395, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.9), m, V(0, .01, -.02), [1, .95, 1.03], [-.18, 0, 0]);
+    part(h, new THREE.SphereGeometry(1, 20, 10), m, V(.12, .3, .2), [.16, .05, .1], [.3, 0, -.5]); },                                   // swept fringe
+  bun: (h, c) => { const m = M(c, .6); part(h, new THREE.SphereGeometry(.398, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.3), m, V(0, .01, -.01)); part(h, new THREE.SphereGeometry(.12, 20, 14), m, V(0, .36, -.2)); },
+  long: (h, c) => { const m = M(c, .55); part(h, new THREE.SphereGeometry(.4, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.2), m, V(0, .015, -.01), [1.02, 1, 1.03]);
+    part(h, new THREE.CapsuleGeometry(.3, .32, 8, 20), m, V(0, -.16, -.16), [1.2, 1, .62]);                                                   // hair falling down the back to the shoulders
+    for (const sd of [-1, 1]) part(h, new THREE.CapsuleGeometry(.08, .32, 6, 12), m, V(sd * .33, -.1, -.02), [1, 1, .9], [0, 0, sd * .12]);   // side strands framing the face
+    part(h, new THREE.SphereGeometry(1, 24, 12), m, V(-.1, .27, .25), [.22, .07, .12], [.5, 0, .35]); },                                     // side-swept fringe
+  glasses: (h, c = '#2b2b33') => { const m = M(c, .4); for (const s of [-1, 1]) part(h, new THREE.TorusGeometry(.085, .011, 8, 24), m, V(s * .125, .06, .37)); part(h, new THREE.BoxGeometry(.07, .012, .012), m, V(0, .07, .385)); },
+  mustache: (h, c) => { const m = M(c, .6); for (const s of [-1, 1]) part(h, new THREE.CapsuleGeometry(.025, .08, 4, 8), m, V(s * .05, -.1, .375), null, [0, 0, Math.PI / 2 + s * .25]).userData.noOutline = true; },
+};
+export const CAST = {
+  nev: { rig: { hoodie: '#D2512E' }, desc: 'hero, 13, curious, orange-red hoodie, curl of hair' },
+  jake: { rig: { hoodie: '#3fae6a', shoe: '#3fae6a', iris: '#2a3a20', curl: false }, acc: [['cap', '#1f6b3f']], desc: 'best friend, goofy, green hoodie + green cap' },
+  rex: { rig: { hoodie: '#2c3e66', shoe: '#1b1b22', iris: '#3a2a4a', curl: false, pants: '#3a3a44' }, acc: [['slick', '#2a1d14']], desc: 'rival, smug, navy hoodie, slicked dark hair' },
+  mom: { rig: { hoodie: '#c46a8a', shoe: '#7a4a5a', iris: '#5a3a2a', curl: false, pants: '#3b4a6b' }, scale: 1.16, acc: [['long', '#6b3f22']], desc: "Nev's mom, warm, pink cardigan, long brown hair" },
+  teacher: { rig: { hoodie: '#5f7f5f', shoe: '#3a2a1a', iris: '#2a2a2a', curl: false, pants: '#4a4036' }, scale: 1.2, acc: [['glasses'], ['mustache', '#5a4030']], desc: 'Mr. Park, science teacher, green sweater, glasses, mustache' },
+  judge: { rig: { hoodie: '#6a5a8a', shoe: '#2a2a2a', iris: '#2a2a3a', curl: false, pants: '#2f2f38' }, scale: 1.18, acc: [['bun', '#9a9a9a'], ['glasses', '#7a3a3a']], desc: 'science-fair judge, purple blazer, grey bun, red glasses' },
+};
+export function makeCast(scene, names) {
+  const out = {};
+  for (const n of names) { const C = CAST[n]; if (!C) throw new Error('unknown cast member ' + n);
+    const r = makeRig(C.rig); if (C.scale) r.root.scale.setScalar(C.scale); r.R = .38 * (C.scale || 1);
+    for (const [k, c] of C.acc || []) ACC[k](r.head, c);
+    r.name = n; scene.add(r.root); out[n] = r; }
+  return out;
+}
