@@ -80,7 +80,9 @@ export function makeExtra(seed, { scale } = {}) {
 }
 
 // pose one extra at time t. act: 'walk' | 'idle' | 'talk' | 'laugh' | 'phone' | 'clap' | 'cheer' | 'sit' | 'eat' | 'lean'
-export function poseExtra(x, { pos, yaw = 0, act = 'idle', t = 0, speed = 1.1, look = null, energy = 1 }) {
+export function poseExtra(x, { pos, yaw = 0, act: act0 = 'idle', t = 0, speed = 1.1, look = null, energy = 1 }) {
+  // seated variants: 'sit-talk', 'sit-eat', 'sit-laugh', 'sit-whisper', 'sit-phone' (legs seated + the upper-body action)
+  const seated = act0.startsWith('sit'), act = seated ? (act0.split('-')[1] || 'idle') : act0;
   const ph = x.r(20) * 10, tt = t + ph, { A, Lg, hips, torso, neck, head } = x;
   x.root.position.copy(pos); x.root.rotation.set(0, yaw, 0);
   // reset
@@ -93,10 +95,11 @@ export function poseExtra(x, { pos, yaw = 0, act = 'idle', t = 0, speed = 1.1, l
     for (const [k, sd] of [['L', 1], ['R', -1]]) { const p = Math.sin(w + (sd > 0 ? 0 : Math.PI)); Lg[k].hp.rotation.x = -p * st; Lg[k].kn.rotation.x = Math.max(0, Math.cos(w + (sd > 0 ? 0 : Math.PI))) * .7; Lg[k].ft.rotation.x = p * .15;
       A[k].sh.rotation.x = p * .4; A[k].el.rotation.x = -.25 - Math.max(0, p) * .25; }
     hips.position.y = .66 + Math.abs(Math.cos(w)) * .025 - .01; torso.rotation.y += Math.sin(w) * .08; torso.rotation.x += .05; }
-  else if (act === 'sit') { hips.position.set(0, .47, -.02); for (const k of ['L', 'R']) { Lg[k].hp.rotation.x = -1.5; Lg[k].kn.rotation.x = 1.5; } }
+  if (seated) { hips.position.set(0, .47, -.02); for (const k of ['L', 'R']) { Lg[k].hp.rotation.x = -1.5; Lg[k].kn.rotation.x = 1.5; } }
   if (act === 'talk' || act === 'laugh' || act === 'eat') { const g = Math.max(0, noise(tt * .8)) ; A.R.sh.rotation.x = -.35 - g * .5; A.R.el.rotation.x = -.9 - g * .3; A.R.sh.rotation.z = -.15;
     if (noise(tt * .5 + 2) > .2) { A.L.sh.rotation.x = -.3; A.L.el.rotation.x = -.8; }
     mouthOpen = act === 'eat' ? (Math.sin(tt * 6) > .3 ? .5 : 0) : Math.max(0, Math.sin(tt * 9) * noise(tt * 1.3)) * 1.2; }
+  if (act === 'whisper') { const sd = x.r(41) < .5 ? -1 : 1; torso.rotation.z += sd * .18; torso.rotation.x += .1; head.rotation.z += sd * .15; A.R.sh.rotation.set(-.9, 0, -.3); A.R.el.rotation.set(-1.6, 0, .2); mouthOpen = Math.max(0, Math.sin(tt * 11)) * .5; }
   if (act === 'laugh') { const L = .5 + .5 * Math.abs(Math.sin(tt * 7)); torso.rotation.x -= .08 * L; head.rotation.x -= .15 * L; mouthOpen = .6 + .4 * L; }
   if (act === 'eat') { A.R.sh.rotation.x = -.55 - Math.max(0, Math.sin(tt * 1.3)) * .5; A.R.el.rotation.x = -1.5; }
   if (act === 'phone') { x.prop.visible = true; A.R.sh.rotation.set(-.4, 0, -.2); A.R.el.rotation.set(-1.45, 0, .3); A.L.sh.rotation.set(-.35, 0, .2); A.L.el.rotation.set(-1.3, 0, -.4);
@@ -127,7 +130,7 @@ export function makeCrowd(scene, layout, { seed = 1, avoid = [] } = {}) {
     if (L.kind === 'group') { const m = L.n ?? 3; for (let i = 0; i < m; i++) { const x = mk(), a = i / m * Math.PI * 2 + (L.rot ?? 0), p = L.at.clone().add(V(Math.cos(a) * .55, 0, Math.sin(a) * .55));
         agents.push({ x, f: t => { const turn = Math.floor((t + i * 1.7) / 3.2) % m === i, act = L.act === 'laugh' && turn ? 'laugh' : turn ? 'talk' : (x.r(40) < .3 ? 'phone' : 'idle');
           return { pos: p, yaw: Math.atan2(L.at.x - p.x, L.at.z - p.z), act, look: L.at.clone().add(V(0, 1.4, 0)) }; } }); } }
-    if (L.kind === 'spot') { const x = mk(); agents.push({ x, f: () => ({ pos: L.pos, yaw: L.yaw ?? 0, act: L.act ?? 'idle', look: L.look }) }); }
+    if (L.kind === 'spot') { const x = mk(); agents.push({ x, f: t => ({ pos: L.pos, yaw: L.yaw ?? 0, act: typeof L.act === 'function' ? L.act(t, x) : (L.act ?? 'idle'), look: typeof L.look === 'function' ? L.look(t) : L.look }) }); }   // act/look may change over time
   }
   // heroes: [{ pos: Vector3 }...] — walkers bow around them (clearance `clear` m) so no extra brushes right behind or
   // in front of a hero. The side is fixed per hero/lane (no jumps); the detour fades in and out smoothly.
@@ -136,5 +139,5 @@ export function makeCrowd(scene, layout, { seed = 1, avoid = [] } = {}) {
     for (const h of heroes) { const rel = h.clone().sub(s.pos).setY(0), along = rel.dot(dir), side = h.clone().sub(a).setY(0).dot(nrm), sd = side >= 0 ? -1 : 1;
       const need = clear - Math.abs(side), w = Math.exp(-Math.pow(along / (clear * 1.4), 2)); if (need > 0) off += sd * need * w; }
     return { ...s, pos: s.pos.clone().add(nrm.multiplyScalar(off)) }; };
-  return { agents, update: (t, { heroes = null, clear = 1.3 } = {}) => { for (const a of agents) { const s = detour(a.f(t), heroes, clear); poseExtra(a.x, { ...s, t }); a.x.blob.position.set(s.pos.x, .005, s.pos.z); a.x.blob.visible = s.act !== 'sit'; } } };
+  return { agents, update: (t, { heroes = null, clear = 1.3 } = {}) => { for (const a of agents) { const s = detour(a.f(t), heroes, clear); poseExtra(a.x, { ...s, t }); a.x.blob.position.set(s.pos.x, .005, s.pos.z); a.x.blob.visible = !String(s.act).startsWith('sit'); } } };
 }
