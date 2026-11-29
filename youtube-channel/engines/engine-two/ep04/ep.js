@@ -39,8 +39,10 @@ export const browUp = (e, d) => ({ ...e, brow: e.brow.map(([a, b, c]) => [a + d,
 // smoothed head-look target: pure fn of t -> spring
 export const lookTrack = fn => smoothVec(fn, 1.7, .9);
 // apply everything for one cast member in one frame
-export function perform(rig, A, t, { pos, yaw, look, gaze, expr, mouthOverride }) {
-  applyPose(rig, A.pose(t), { pos, yaw, look });
+export function perform(rig, A, t, { pos, yaw, look, gaze, expr, mouthOverride, poseFn }) {
+  // springs (overlap, arcs, settle) on every upper-body channel: without them gestures snap between windows
+  const key = poseFn ? 'sm2' : 'sm'; if (!A[key]) A[key] = smoothPose(rig, poseFn || A.pose);
+  applyPose(rig, A[key](t), { pos, yaw, look });
   const s = A.sac(t), g = rig.gazeAt(gaze); const m = mouthOverride ? mouthOverride(A.lip(t)) : A.lip(t);
   rig.setFace({ expr: browUp(expr, A.brow(t)), mouth: m, blink: A.blink(t), gaze: [g[0] + s[0] * .35, g[1] + s[1] * .35] });
 }

@@ -293,5 +293,29 @@
   "dur": 5.23,
   "verified": false,
   "note": "laugh line: alignment of the laugh is not possible, checked by ear-length"
+ },
+ "0": {
+  "file": "lines/L00.wav",
+  "who": "GUS",
+  "dur": 4.26,
+  "verified": true
+ },
+ "1": {
+  "file": "lines/L01.wav",
+  "who": "GUS",
+  "dur": 3.915,
+  "verified": true
+ },
+ "2": {
+  "file": "lines/L02.wav",
+  "who": "GUS",
+  "dur": 2.265,
+  "verified": true
+ },
+ "28": {
+  "file": "lines/L28.wav",
+  "who": "GUS",
+  "dur": 2.86,
+  "verified": true
  }
 }
