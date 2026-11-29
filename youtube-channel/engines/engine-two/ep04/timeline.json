@@ -1,0 +1,133 @@
+{
+ "2": {
+  "dur": 57.27,
+  "lines": {
+   "3": {
+    "start": 2.2,
+    "who": "PARK",
+    "thought": false,
+    "speechStart": 2.2,
+    "speechEnd": 15.63
+   },
+   "4": {
+    "start": 16.33,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 16.33,
+    "speechEnd": 19.9
+   },
+   "5": {
+    "start": 20.35,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 20.35,
+    "speechEnd": 23.69
+   },
+   "6": {
+    "start": 23.13,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 24.09,
+    "speechEnd": 32.37
+   },
+   "7": {
+    "start": 32.63,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 32.82,
+    "speechEnd": 34.28
+   },
+   "8": {
+    "start": 34.11,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 34.63,
+    "speechEnd": 35.56
+   },
+   "9": {
+    "start": 35.78,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 35.96,
+    "speechEnd": 40.1
+   },
+   "10": {
+    "start": 40.25,
+    "who": "PARK",
+    "thought": false,
+    "speechStart": 40.9,
+    "speechEnd": 43.63
+   },
+   "11": {
+    "start": 43.6,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 44.23,
+    "speechEnd": 47.49
+   },
+   "12": {
+    "start": 48.39,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 48.39,
+    "speechEnd": 52.64
+   },
+   "13": {
+    "start": 52.68,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 52.99,
+    "speechEnd": 54.47
+   }
+  },
+  "room": "class"
+ },
+ "3": {
+  "dur": 27.26,
+  "lines": {
+   "14": {
+    "start": 2.4,
+    "who": "TY",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 6.83
+   },
+   "15": {
+    "start": 7.03,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 7.23,
+    "speechEnd": 10.39
+   },
+   "16": {
+    "start": 10.11,
+    "who": "TY",
+    "thought": false,
+    "speechStart": 10.79,
+    "speechEnd": 13.35
+   },
+   "17": {
+    "start": 13.48,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 13.9,
+    "speechEnd": 18.07
+   },
+   "18": {
+    "start": 18.31,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 18.57,
+    "speechEnd": 20.78
+   },
+   "19": {
+    "start": 20.84,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 21.23,
+    "speechEnd": 24.06
+   }
+  },
+  "room": "cafeteria"
+ }
+}
