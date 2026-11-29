@@ -1,0 +1,297 @@
+{
+ "4": {
+  "file": "lines/L04.wav",
+  "who": "NEV",
+  "dur": 4.325,
+  "verified": true
+ },
+ "6": {
+  "file": "lines/L06.wav",
+  "who": "NEV",
+  "dur": 9.855,
+  "verified": true
+ },
+ "8": {
+  "file": "lines/L08.wav",
+  "who": "NEV",
+  "dur": 2.335,
+  "verified": true
+ },
+ "11": {
+  "file": "lines/L11.wav",
+  "who": "NEV",
+  "dur": 4.65,
+  "verified": true
+ },
+ "21": {
+  "file": "lines/L21.wav",
+  "who": "NEV",
+  "dur": 4.995,
+  "verified": true
+ },
+ "23": {
+  "file": "lines/L23.wav",
+  "who": "NEV",
+  "dur": 8.325,
+  "verified": true
+ },
+ "24": {
+  "file": "lines/L24.wav",
+  "who": "NEV",
+  "dur": 5.175,
+  "verified": true
+ },
+ "25": {
+  "file": "lines/L25.wav",
+  "who": "NEV",
+  "dur": 5.25,
+  "verified": true
+ },
+ "26": {
+  "file": "lines/L26.wav",
+  "who": "NEV",
+  "dur": 6.075,
+  "verified": true
+ },
+ "27": {
+  "file": "lines/L27.wav",
+  "who": "NEV",
+  "dur": 6.905,
+  "verified": true
+ },
+ "29": {
+  "file": "lines/L29.wav",
+  "who": "NEV",
+  "dur": 3.01,
+  "verified": true
+ },
+ "33": {
+  "file": "lines/L33.wav",
+  "who": "NEV",
+  "dur": 2.855,
+  "verified": true
+ },
+ "35": {
+  "file": "lines/L35.wav",
+  "who": "NEV",
+  "dur": 4.775,
+  "verified": true
+ },
+ "37": {
+  "file": "lines/L37.wav",
+  "who": "NEV",
+  "dur": 3.135,
+  "verified": true
+ },
+ "44": {
+  "file": "lines/L44.wav",
+  "who": "NEV",
+  "dur": 3.44,
+  "verified": true
+ },
+ "49": {
+  "file": "lines/L49.wav",
+  "who": "NEV",
+  "dur": 8.115,
+  "verified": true
+ },
+ "51": {
+  "file": "lines/L51.wav",
+  "who": "NEV",
+  "dur": 2.15,
+  "verified": true
+ },
+ "52": {
+  "file": "lines/L52.wav",
+  "who": "NEV",
+  "dur": 4.47,
+  "verified": true
+ },
+ "12": {
+  "file": "lines/L12.wav",
+  "who": "REX",
+  "dur": 4.645,
+  "verified": true
+ },
+ "17": {
+  "file": "lines/L17.wav",
+  "who": "REX",
+  "dur": 5.175,
+  "verified": true
+ },
+ "19": {
+  "file": "lines/L19.wav",
+  "who": "REX",
+  "dur": 3.685,
+  "verified": true
+ },
+ "39": {
+  "file": "lines/L39.wav",
+  "who": "REX",
+  "dur": 4.875,
+  "verified": true
+ },
+ "41": {
+  "file": "lines/L41.wav",
+  "who": "REX",
+  "dur": 2.93,
+  "verified": true
+ },
+ "43": {
+  "file": "lines/L43.wav",
+  "who": "REX",
+  "dur": 4.615,
+  "verified": true
+ },
+ "46": {
+  "file": "lines/L46.wav",
+  "who": "REX",
+  "dur": 4.505,
+  "verified": true
+ },
+ "48": {
+  "file": "lines/L48.wav",
+  "who": "REX",
+  "dur": 3.48,
+  "verified": true
+ },
+ "14": {
+  "file": "lines/L14.wav",
+  "who": "TY",
+  "dur": 4.94,
+  "verified": true
+ },
+ "16": {
+  "file": "lines/L16.wav",
+  "who": "TY",
+  "dur": 3.75,
+  "verified": true
+ },
+ "30": {
+  "file": "lines/L30.wav",
+  "who": "TY",
+  "dur": 4.43,
+  "verified": true
+ },
+ "20": {
+  "file": "lines/L20.wav",
+  "who": "MOM",
+  "dur": 8.675,
+  "verified": true
+ },
+ "22": {
+  "file": "lines/L22.wav",
+  "who": "MOM",
+  "dur": 4.715,
+  "verified": true
+ },
+ "3": {
+  "file": "lines/L03.wav",
+  "who": "PARK",
+  "dur": 14.26,
+  "verified": true
+ },
+ "10": {
+  "file": "lines/L10.wav",
+  "who": "PARK",
+  "dur": 4.275,
+  "verified": true
+ },
+ "45": {
+  "file": "lines/L45.wav",
+  "who": "PARK",
+  "dur": 4.365,
+  "verified": true
+ },
+ "38": {
+  "file": "lines/L38.wav",
+  "who": "LANE",
+  "dur": 6.975,
+  "verified": true
+ },
+ "42": {
+  "file": "lines/L42.wav",
+  "who": "LANE",
+  "dur": 4.53,
+  "verified": true
+ },
+ "47": {
+  "file": "lines/L47.wav",
+  "who": "LANE",
+  "dur": 7.855,
+  "verified": true
+ },
+ "5": {
+  "file": "lines/L05.wav",
+  "who": "JAKE",
+  "dur": 3.35,
+  "verified": true
+ },
+ "7": {
+  "file": "lines/L07.wav",
+  "who": "JAKE",
+  "dur": 1.995,
+  "verified": true
+ },
+ "9": {
+  "file": "lines/L09.wav",
+  "who": "JAKE",
+  "dur": 4.63,
+  "verified": true
+ },
+ "13": {
+  "file": "lines/L13.wav",
+  "who": "JAKE",
+  "dur": 2.25,
+  "verified": true
+ },
+ "15": {
+  "file": "lines/L15.wav",
+  "who": "JAKE",
+  "dur": 3.79,
+  "verified": true
+ },
+ "18": {
+  "file": "lines/L18.wav",
+  "who": "JAKE",
+  "dur": 3.0,
+  "verified": true
+ },
+ "31": {
+  "file": "lines/L31.wav",
+  "who": "JAKE",
+  "dur": 5.815,
+  "verified": true
+ },
+ "32": {
+  "file": "lines/L32.wav",
+  "who": "JAKE",
+  "dur": 0.91,
+  "verified": true
+ },
+ "34": {
+  "file": "lines/L34.wav",
+  "who": "JAKE",
+  "dur": 7.555,
+  "verified": true
+ },
+ "36": {
+  "file": "lines/L36.wav",
+  "who": "JAKE",
+  "dur": 3.065,
+  "verified": true
+ },
+ "40": {
+  "file": "lines/L40.wav",
+  "who": "JAKE",
+  "dur": 3.22,
+  "verified": true
+ },
+ "50": {
+  "file": "lines/L50.wav",
+  "who": "JAKE",
+  "dur": 5.23,
+  "verified": false,
+  "note": "laugh line: alignment of the laugh is not possible, checked by ear-length"
+ }
+}
