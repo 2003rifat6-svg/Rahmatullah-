@@ -141,3 +141,16 @@ export function lightOutdoorDay(st, scene, focus = V(0, 0, 0), { size = 14 } = {
   st.lights.r2.color.set('#c9e6a8'); st.lights.r2.intensity = .45; st.lights.r2.position.copy(focus).add(V(0, -4, 6));     // green bounce from the grass
   st.lights.fl.intensity = 0; scene.environmentIntensity = .6; st.renderer.toneMappingExposure = .95;
 }
+
+// golden-hour sunset: low warm key from the side, orange sky dome + fog, cool fill — works with any focus point
+export function lightOutdoorSunset(st, scene, focus = V(0, 0, 0), { size = 14 } = {}) {
+  st.key.color.set('#ff9248'); st.key.intensity = 3.6; st.key.position.copy(focus).add(V(-20, 7, 9)); st.key.target.position.copy(focus); scene.add(st.key.target);
+  Object.assign(st.key.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 80 }); st.key.shadow.camera.updateProjectionMatrix(); st.key.shadow.bias = -.0006;
+  st.lights.r1.color.set('#6f86ff'); st.lights.r1.intensity = .55; st.lights.r1.position.copy(focus).add(V(12, 8, -8));
+  st.lights.r2.color.set('#ff9560'); st.lights.r2.intensity = .6; st.lights.r2.position.copy(focus).add(V(0, 2, 8));
+  st.lights.fl.intensity = 0; scene.environmentIntensity = .22; st.renderer.toneMappingExposure = .8;
+  scene.traverse(o => { if (o.isHemisphereLight) { o.color.set('#ffb48a'); o.groundColor.set('#6a4a5a'); o.intensity = .28; } });
+  const sky = ctex(64, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3b4a86'); gr.addColorStop(.45, '#c8708a'); gr.addColorStop(.7, '#ff9a62'); gr.addColorStop(.9, '#ffd08a'); gr.addColorStop(1, '#ffe2b0'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  scene.traverse(o => { const m = o.material; if (m && !Array.isArray(m) && m.side === THREE.BackSide && m.map) m.map = sky; });
+  scene.background = new THREE.Color('#f0b080'); scene.fog = new THREE.Fog('#f2b78e', 35, 130);
+}

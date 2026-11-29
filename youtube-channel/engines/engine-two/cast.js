@@ -35,6 +35,7 @@ export const CAST = {
   teacher: { rig: { hoodie: '#5f7f5f', shoe: '#3a2a1a', iris: '#2a2a2a', curl: false, pants: '#4a4036' }, scale: 1.2, acc: [['glasses'], ['mustache', '#5a4030']], desc: 'Mr. Park, science teacher, green sweater, glasses, mustache' },
   judge: { rig: { hoodie: '#6a5a8a', shoe: '#2a2a2a', iris: '#2a2a3a', curl: false, pants: '#2f2f38' }, scale: 1.18, acc: [['bun', '#9a9a9a'], ['glasses', '#7a3a3a']], desc: 'science-fair judge, purple blazer, grey bun, red glasses' },
   ty: { rig: { hoodie: '#e8a33c', shoe: '#2b2b33', iris: '#3a2a1a', curl: false, pants: '#3f5a8a' }, acc: [['spiky', '#c9852f'], ['headphones', '#2b2b33']], desc: "Rex's friend, gossip, mustard hoodie, spiky ginger hair, headphones" },
+  stranger: { rig: { hoodie: '#2a2a3e', shoe: '#111118', iris: '#222222', curl: false, pants: '#17171f', sleeveShade: .9 }, desc: 'unknown masked figure (second ghost), dark hoodie' },
   gus: { rig: { hoodie: '#5f7a8c', shoe: '#2a2a2a', iris: '#2a2a2a', curl: false, pants: '#3a4450', sleeveShade: .9 }, scale: 1.18, acc: [['janitorCap', '#3f5566'], ['mustache', '#8a8a8a']], desc: 'Gus, night janitor, blue-grey work shirt, flat cap, grey mustache' },
 };
 export function makeCast(scene, names) {
