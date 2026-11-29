@@ -43,7 +43,7 @@ const SH = [
   [L(4).start - .2, L(5).start, 'two', k => push(shot('two', C.nev, C.jake, { side: 1 }), shot('two', C.nev, C.jake, { side: 1, push: .3 }), k)],
   [L(5).start, L(6).start, 'otsJ', k => { const n = C.nev.headCenter(), j = C.jake.headCenter(); return push(Pd(n.clone().add(V(-.75, .08, 1.25)), j.clone().add(V(.15, -.2, 0)), 30), Pd(n.clone().add(V(-.65, .08, 1.1)), j.clone().add(V(.15, -.18, 0)), 28), k); }],
   [L(6).start, W(6, 'moves') - .1, 'medN', k => push(shot('medium', C.nev, C.jake, { side: 1 }), shot('medium', C.nev, C.jake, { side: 1, push: .2 }), k)],
-  [W(6, 'moves') - .1, W(6, 'like') + .2, 'boxWave', k => push(Pd(BOX.clone().add(V(-.55, .5, .95)), BOX.clone().add(V(.08, .15, 0)), 36), Pd(BOX.clone().add(V(-.45, .45, .8)), BOX.clone().add(V(.08, .15, 0)), 33), k)],
+  [W(6, 'moves') - .1, W(6, 'like') + .2, 'boxWave', k => push(Pd(BOX.clone().add(V(-.2, .65, 1.5)), BOX.clone().add(V(.4, .35, 0)), 40), Pd(BOX.clone().add(V(-.1, .6, 1.25)), BOX.clone().add(V(.4, .35, 0)), 37), k)],
   [W(6, 'like') + .2, L(7).start, 'two2', k => push(shot('two', C.nev, C.jake, { side: 1, push: -.2 }), shot('two', C.nev, C.jake, { side: 1, push: .1 }), k)],
   [L(7).start, L(8).start, 'cuJ', k => push(shot('closeup', C.jake, C.nev, { side: 1 }), shot('closeup', C.jake, C.nev, { side: 1, push: .1 }), k)],
   [L(8).start, L(9).start, 'cuN', k => push(shot('closeup', C.nev, C.jake, { side: 1 }), shot('closeup', C.nev, C.jake, { side: 1, push: .1 }), k)],
