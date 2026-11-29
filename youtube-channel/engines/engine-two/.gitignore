@@ -25,3 +25,5 @@ test/out*.jpg
 test/outA*.jpg
 test/*.ass
 test/tests.done
+test/int/*.done
+test/int/*.log
