@@ -27,3 +27,6 @@ test/*.ass
 test/tests.done
 test/int/*.done
 test/int/*.log
+ep*/vo/
+ep*/lines/
+ep*/*.log

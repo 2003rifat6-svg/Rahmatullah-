@@ -1,0 +1,426 @@
+[
+ {
+  "i": 0,
+  "who": "GUS",
+  "text": "Hello? \u2026Who's there? School's closed!",
+  "scene": 1,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 1,
+  "who": "GUS",
+  "text": "I've got a flashlight, and I'm not afraid to use it!",
+  "scene": 1,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 2,
+  "who": "GUS",
+  "text": "Nope. Nope, nope, nope!",
+  "scene": 1,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 3,
+  "who": "PARK",
+  "text": "Remember, everyone. Sound is just air shaking. Tiny vibrations. A microphone catches those shakes and turns them into electricity. Save the electricity\u2026 and you've saved the sound.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 4,
+  "who": "NEV",
+  "text": "Okay. Don't laugh. This is the Echo Box.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 5,
+  "who": "JAKE",
+  "text": "It's a shoebox with a phone taped inside.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 6,
+  "who": "NEV",
+  "text": "It's a shoebox that listens. When something moves in the room, it wakes up and starts recording. Like a security camera\u2026 but for ears.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 7,
+  "who": "JAKE",
+  "text": "So it's a spy box.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 8,
+  "who": "NEV",
+  "text": "It's a science box.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 9,
+  "who": "JAKE",
+  "text": "It's a science spy box. Bro, that's actually genius.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 10,
+  "who": "PARK",
+  "text": "Science fair is Friday. The winner goes to State.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 11,
+  "who": "NEV",
+  "text": "State. Nobody from our school has ever gone to State.",
+  "scene": 2,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 12,
+  "who": "REX",
+  "text": "Nice shoebox, Nev. Did your mom help you tape it?",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 13,
+  "who": "JAKE",
+  "text": "Did your mom help you be annoying?",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 14,
+  "who": "TY",
+  "text": "Did you hear? Nev moved away. Like, to another city. Last night.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 15,
+  "who": "JAKE",
+  "text": "What? No he didn't. He was literally here yesterday!",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 16,
+  "who": "TY",
+  "text": "Rex saw the moving truck. Big one. Orange.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 17,
+  "who": "REX",
+  "text": "Poor Nev. Didn't even say goodbye. Sad.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 18,
+  "who": "JAKE",
+  "text": "Then why is his backpack still in my locker?",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 19,
+  "who": "REX",
+  "text": "Maybe he forgot it. You know. In the rush.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 20,
+  "who": "MOM",
+  "text": "Honey, the school called. They said your science project was turned in today\u2026 by a boy named Rex?",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 21,
+  "who": "NEV",
+  "text": "What? That's my Echo Box! I left it in Mr. Park's room!",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 22,
+  "who": "MOM",
+  "text": "And they asked when our moving truck is coming. I told them you have the flu.",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 23,
+  "who": "NEV",
+  "text": "Rex didn't just steal my project. He erased me. If I walk in tomorrow and say \"it's mine,\" it's my word against his.",
+  "scene": 4,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 24,
+  "who": "NEV",
+  "text": "I need proof. And the only thing that heard what happened\u2026 is the box.",
+  "scene": 4,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 25,
+  "who": "NEV",
+  "text": "If everyone thinks I'm gone\u2026 then I'll be gone. A ghost.",
+  "scene": 5,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 26,
+  "who": "NEV",
+  "text": "The Echo Box records when something moves. If Rex was in that room\u2026 it heard him.",
+  "scene": 5,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 27,
+  "who": "NEV",
+  "text": "It's still on. But if I take it, Rex says I stole it back. It has to play in front of everyone.",
+  "scene": 5,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 28,
+  "who": "GUS",
+  "text": "Hello? I can hear you breathing!",
+  "scene": 5,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 29,
+  "who": "NEV",
+  "text": "Okay. Don't breathe. Don't breathe.",
+  "scene": 5,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 30,
+  "who": "TY",
+  "text": "There's a ghost in the school! Gus says it walks through walls!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 31,
+  "who": "JAKE",
+  "text": "A ghost\u2026 that only walks past Mr. Park's room? Weird ghost.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 32,
+  "who": "JAKE",
+  "text": "Got you! \u2026Nev?!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 33,
+  "who": "NEV",
+  "text": "Shh! Jake, keep your voice down!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 34,
+  "who": "JAKE",
+  "text": "You're alive! You're a ghost! You're\u2026 both? I cried, bro. A little.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 35,
+  "who": "NEV",
+  "text": "Rex has my project. And I think my project heard everything he said.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 36,
+  "who": "JAKE",
+  "text": "So we don't steal it back. We let it talk.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 37,
+  "who": "NEV",
+  "text": "Friday. In front of the whole school.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 38,
+  "who": "LANE",
+  "text": "And the winner, going to State\u2026 Rex, with the Echo Box!",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 39,
+  "who": "REX",
+  "text": "Thank you. Thank you. I worked really, really hard on this.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 40,
+  "who": "JAKE",
+  "text": "Hey Rex! Show everyone how it works! Press play!",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 41,
+  "who": "REX",
+  "text": "It's\u2026 it's not ready to play.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 42,
+  "who": "LANE",
+  "text": "Nonsense. Let's hear it.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 43,
+  "who": "REX",
+  "text": "Nobody will ever know. Everyone thinks Nev moved away.",
+  "scene": 7,
+  "thought": false,
+  "recording": true
+ },
+ {
+  "i": 44,
+  "who": "NEV",
+  "text": "Actually\u2026 I didn't go anywhere.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 45,
+  "who": "PARK",
+  "text": "Rex. Is that your voice?",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 46,
+  "who": "REX",
+  "text": "I\u2026 I can explain. Okay, I can't explain.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 47,
+  "who": "LANE",
+  "text": "Well. It seems this box tells the truth. The trip to State goes to Nev.",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 48,
+  "who": "REX",
+  "text": "Why didn't you tell everyone what I did? You could have.",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 49,
+  "who": "NEV",
+  "text": "Because the box did. And I'd rather have a rival than an enemy. Build something real next year. I'll be waiting.",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 50,
+  "who": "JAKE",
+  "text": "Plus, the ghost thing was awesome. You owe Gus an apology though. Hahaha!",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 51,
+  "who": "NEV",
+  "text": "Wait. That one's not mine.",
+  "scene": 8,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 52,
+  "who": "NEV",
+  "text": "What would you do if someone stole your idea? Tell us in the comments.",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ }
+]
