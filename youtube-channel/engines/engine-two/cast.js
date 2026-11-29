@@ -32,7 +32,7 @@ export const CAST = {
 export function makeCast(scene, names) {
   const out = {};
   for (const n of names) { const C = CAST[n]; if (!C) throw new Error('unknown cast member ' + n);
-    const r = makeRig(C.rig); if (C.scale) r.root.scale.setScalar(C.scale); r.R = .38 * (C.scale || 1);
+    const r = makeRig({ outlineW: .0085, ...C.rig });   // heroes: bolder ink than the crowd if (C.scale) r.root.scale.setScalar(C.scale); r.R = .38 * (C.scale || 1);
     for (const [k, c] of C.acc || []) ACC[k](r.head, c);
     r.name = n; scene.add(r.root); out[n] = r; }
   return out;

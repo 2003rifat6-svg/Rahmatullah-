@@ -19,7 +19,7 @@ if (LOC === 'cafeteria') { const S = cafeteria(scene); lightCafeteria(st, scene)
     { kind: 'group', at: V(5.6, 0, -1.5), n: 3, act: 'laugh' }], { seed: 3 });
   // seated extras alternate eat / talk / laugh over time
   crowd.agents.slice(0, L.length).forEach((a, i) => { const f = a.f; a.f = t => ({ ...f(t), act: 'sit' }); a.eat = i; });
-  const upd = crowd.update; crowd.update = t => { upd(t); crowd.agents.slice(0, L.length).forEach((a, i) => { const k = Math.floor((t + i * 1.3) / 2.5) % 3; const x = a.x;
+  const upd = crowd.update; crowd.update = (t, o) => { upd(t, o); crowd.agents.slice(0, L.length).forEach((a, i) => { const k = Math.floor((t + i * 1.3) / 2.5) % 3; const x = a.x;
     // sitting body + arm action on top
     x.A.R.sh.rotation.x = k === 0 ? -.55 - Math.max(0, Math.sin(t * 1.3 + i)) * .5 : -.3; x.A.R.el.rotation.x = k === 0 ? -1.5 : -.9; x.A.L.sh.rotation.x = -.35; x.A.L.el.rotation.x = -1.0;
     x.mouth.scale.y = .035 + (k === 1 ? Math.max(0, Math.sin(t * 9 + i)) * .06 : k === 2 ? .06 : 0); x.torso.rotation.x = k === 2 ? -.08 * Math.abs(Math.sin(t * 7)) : .05; }); };
@@ -37,12 +37,12 @@ if (LOC === 'cafeteria') { const S = cafeteria(scene); lightCafeteria(st, scene)
   NP = V(-.75, 0, -.3); JP = V(.65, 0, -.35);
   cams = { a: [V(.2, 1.9, 6.0), V(-.3, 1.0, -1.2)], b: [V(-6.5, 1.65, 3.2), V(2, 1.1, -.6)], c: [V(5.5, 1.7, 3.4), V(-2.5, 1.0, -.6)] };
 }
-const nev = makeRig({ hoodie: '#D2512E' }), jake = makeRig({ hoodie: '#3fae6a', shoe: '#3fae6a', curl: false }); scene.add(nev.root, jake.root);
+const nev = makeRig({ hoodie: '#D2512E', outlineW: .0085 }), jake = makeRig({ hoodie: '#3fae6a', shoe: '#3fae6a', curl: false, outlineW: .0085 }); scene.add(nev.root, jake.root);
 window.frame = (t, q = .95, view = 'a') => {
-  crowd.update(t);
+  crowd.update(t, { heroes: [NP, JP] });
   applyPose(nev, idle(STAND(), t, 1, 1), { pos: NP, yaw: .5, look: jake.headCenter().lerp(V(0, 1.5, 6), .3) }); nev.setFace({ expr: EXPR.happy, gaze: nev.gazeAt(jake.headCenter()) });
   applyPose(jake, idle(STAND(), t, 4, 1), { pos: JP, yaw: -.5, look: nev.headCenter().lerp(V(0, 1.5, 6), .3) }); jake.setFace({ expr: EXPR.neutral, gaze: jake.gazeAt(nev.headCenter()) });
   const [p, tg] = cams[window.VIEW || view]; const k = t / 6; st.look(p.clone().add(V(-.6 * k, 0, -.4 * k)), tg, 36);
   st.composer.render(); return st.renderer.domElement.toDataURL('image/jpeg', q); };
 window.shot = v => { const [view, t] = v.split('@'); return window.frame(+(t || 2), .92, view); };
-window.ready = true;
+window.crowd = crowd; window.heroes = [NP, JP]; window.ready = true;

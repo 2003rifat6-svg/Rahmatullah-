@@ -13,8 +13,8 @@ const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s
 const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return (hash(i) * (1 - u) + hash(i + 1) * u) * 2 - 1; };
 
 // palette: clearly different from the heroes (Nev orange-red #D2512E, Jake green #3fae6a) and from each other
-export const HOODIES = ['#4a78c9', '#e3b23c', '#8e5cc9', '#d9577f', '#3bb3b0', '#6d7a8c', '#8d6e63', '#78909c', '#2f4f8f', '#5c6bc0', '#e08fb0', '#5ac2e0', '#a3a83a', '#f0f0ec', '#3a3a44', '#9a6bd6'];   // no orange-red or green: those are Nev's and Jake's colours
-const PANTS = ['#1e1e24', '#2b3a5c', '#3d3d45', '#5a4a3a', '#24304a', '#6b6f78'];
+export const HOODIES = ['#4a78c9', '#e3b23c', '#8e5cc9', '#d9577f', '#3bb3b0', '#6d7a8c', '#8d6e63', '#78909c', '#2f4f8f', '#5c6bc0', '#e08fb0', '#5ac2e0', '#a3a83a', '#f0f0ec', '#c9a0dc', '#9a6bd6'];   // no orange-red or green: those are Nev's and Jake's colours
+const PANTS = ['#4a6a9a', '#5b7bb0', '#b8a07a', '#8a8f98', '#6a7a5a', '#a07a6a'];   // jeans / khaki / grey — never the heroes' black
 const SHOES = ['#f4f4f0', '#222', '#d23c3c', '#3c6ed2', '#e8c23c', '#5a5a5a'];
 const HAIR = ['#2a1d14', '#4a2f1d', '#7a4b26', '#c9a050', '#1a1a1a', '#8a3a24'];
 
@@ -30,7 +30,7 @@ let OL = null, BLOB = null;
 
 // one background student. seed -> look. Returns { root, set(state) } where state = { pos, yaw, act, t, phase, look }
 export function makeExtra(seed, { scale } = {}) {
-  const r = i => hash(seed * 13.17 + i * 7.31), G = geo(); OL = OL || outlineMat('#2a2342', .007);
+  const r = i => hash(seed * 13.17 + i * 7.31), G = geo(); OL = OL || outlineMat('#4e4862', .005);   // lighter, thinner ink than the heroes, so heroes stay on top visually
   const s = scale ?? (.86 + r(1) * .22), hoodie = HOODIES[Math.floor(r(2) * HOODIES.length)], build = .9 + r(3) * .25;
   const root = new THREE.Group(); root.userData.char = true; root.scale.setScalar(s);
   const M = { hood: mat(hoodie, .9), hood2: mat(new THREE.Color(hoodie).multiplyScalar(.85).getStyle(), .9), pants: mat(PANTS[Math.floor(r(4) * PANTS.length)], .9),
@@ -123,11 +123,18 @@ export function makeCrowd(scene, layout, { seed = 1, avoid = [] } = {}) {
   for (const L of layout) {
     if (L.kind === 'walker') { const x = mk(); agents.push({ x, f: t => { const len = L.from.distanceTo(L.to), sp = L.speed ?? (1 + x.r(30) * .35), per = len / sp, u = ((t + (L.t0 ?? 0) + x.r(31) * per * 2) % (2 * per)) / per;
         const k = u < 1 ? u : 2 - u, dir = u < 1 ? L.to.clone().sub(L.from) : L.from.clone().sub(L.to), turn = Math.min(u % 1, 1 - u % 1) < .03;
-        return { pos: L.from.clone().lerp(L.to, k), yaw: Math.atan2(dir.x, dir.z), act: turn ? 'idle' : 'walk', speed: sp }; } }); }
+        return { pos: L.from.clone().lerp(L.to, k), yaw: Math.atan2(dir.x, dir.z), act: turn ? 'idle' : 'walk', speed: sp, lane: { a: L.from, b: L.to } }; } }); }
     if (L.kind === 'group') { const m = L.n ?? 3; for (let i = 0; i < m; i++) { const x = mk(), a = i / m * Math.PI * 2 + (L.rot ?? 0), p = L.at.clone().add(V(Math.cos(a) * .55, 0, Math.sin(a) * .55));
         agents.push({ x, f: t => { const turn = Math.floor((t + i * 1.7) / 3.2) % m === i, act = L.act === 'laugh' && turn ? 'laugh' : turn ? 'talk' : (x.r(40) < .3 ? 'phone' : 'idle');
           return { pos: p, yaw: Math.atan2(L.at.x - p.x, L.at.z - p.z), act, look: L.at.clone().add(V(0, 1.4, 0)) }; } }); } }
     if (L.kind === 'spot') { const x = mk(); agents.push({ x, f: () => ({ pos: L.pos, yaw: L.yaw ?? 0, act: L.act ?? 'idle', look: L.look }) }); }
   }
-  return { agents, update: t => { for (const a of agents) { const s = a.f(t); poseExtra(a.x, { ...s, t }); a.x.blob.position.set(s.pos.x, .005, s.pos.z); a.x.blob.visible = s.act !== 'sit'; } } };
+  // heroes: [{ pos: Vector3 }...] — walkers bow around them (clearance `clear` m) so no extra brushes right behind or
+  // in front of a hero. The side is fixed per hero/lane (no jumps); the detour fades in and out smoothly.
+  const detour = (s, heroes, clear) => { if (!heroes || !heroes.length || s.act !== 'walk' && s.act !== 'idle' || !s.lane) return s;
+    const { a, b } = s.lane, dir = b.clone().sub(a).setY(0).normalize(), nrm = V(-dir.z, 0, dir.x); let off = 0;
+    for (const h of heroes) { const rel = h.clone().sub(s.pos).setY(0), along = rel.dot(dir), side = h.clone().sub(a).setY(0).dot(nrm), sd = side >= 0 ? -1 : 1;
+      const need = clear - Math.abs(side), w = Math.exp(-Math.pow(along / (clear * 1.4), 2)); if (need > 0) off += sd * need * w; }
+    return { ...s, pos: s.pos.clone().add(nrm.multiplyScalar(off)) }; };
+  return { agents, update: (t, { heroes = null, clear = 1.3 } = {}) => { for (const a of agents) { const s = detour(a.f(t), heroes, clear); poseExtra(a.x, { ...s, t }); a.x.blob.position.set(s.pos.x, .005, s.pos.z); a.x.blob.visible = s.act !== 'sit'; } } };
 }

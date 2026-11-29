@@ -17,7 +17,7 @@ export function setupScene({ loc, cast = ['nev', 'jake'], crowd = null, focus = 
   // soft contact shadow under each cast member
   const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const blobs = Object.values(C).map(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(.75, .55), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; scene.add(b); return [c, b]; });
-  const render = (q = .95, t = 0) => { cr.update(t); blobs.forEach(([c, b]) => { const p = c.B.hips.getWorldPosition(new THREE.Vector3()); b.position.set(p.x, .006, p.z); b.rotation.z = -c.root.rotation.y; b.scale.setScalar(c.root.scale.x); });
+  const render = (q = .95, t = 0) => { cr.update(t, { heroes: Object.values(C).map(c => c.root.position.clone()) }); blobs.forEach(([c, b]) => { const p = c.B.hips.getWorldPosition(new THREE.Vector3()); b.position.set(p.x, .006, p.z); b.rotation.z = -c.root.rotation.y; b.scale.setScalar(c.root.scale.x); });
     st.composer.render(); return st.renderer.domElement.toDataURL('image/jpeg', q); };
   return { st, THREE, V, scene, set, zones, cast: C, crowd: cr, render, look: st.look };
 }
