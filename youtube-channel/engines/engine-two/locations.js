@@ -10,9 +10,10 @@ import { schoolyard, lightOutdoorDay } from './env_schoolyard.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const W = (a, b, o = {}) => ({ kind: 'walker', from: a, to: b, ...o }), Gp = (at, n, o = {}) => ({ kind: 'group', at, n, ...o }), Sp = (pos, yaw, act) => ({ kind: 'spot', pos, yaw, act });
 export const LOCATIONS = {
-  hallway: { build: s => hallway(s), light: (st, s) => lightSchoolDay(st, s), zones: { center: V(0, 0, -.5), lockers: V(-3, 0, -1.6), end: V(-6.5, 0, 0) },
-    crowds: { busy: () => [W(V(-7, 0, 2.2), V(6.5, 0, 2.2)), W(V(6.5, 0, 2.6), V(-7, 0, 2.6), { t0: 5 }), W(V(-7, 0, 1.6), V(6.5, 0, 1.6), { t0: 9 }), W(V(6.5, 0, -1.2), V(2, 0, -1.2), { t0: 3 }),
-      Gp(V(-4.6, 0, -1.3), 3), Gp(V(3.6, 0, -1.4), 2, { act: 'laugh', rot: .3 }), Sp(V(-6.2, 0, -1.75), .2, 'phone'), Sp(V(1.9, 0, -1.75), -.3, 'lean'), Sp(V(5.4, 0, -1.7), 0, 'phone')],
+  hallway: { build: s => hallway(s), light: (st, s) => lightSchoolDay(st, s), zones: { center: V(0, 0, .6), lockers: V(-3, 0, -1.6), end: V(-6.5, 0, 0) },
+    // heroes stand around z +.6; walkers use only the lanes BEHIND them (z -1.4..-.9): nobody crosses in front of a hero
+    crowds: { busy: () => [W(V(-7, 0, -1.25), V(6.5, 0, -1.25)), W(V(6.5, 0, -.95), V(-7, 0, -.95), { t0: 4 }), W(V(-7, 0, -1.1), V(6.5, 0, -1.1), { t0: 9 }), W(V(6.5, 0, -1.3), V(-7, 0, -1.3), { t0: 13 }),
+      Gp(V(-4.6, 0, -1.5), 3), Gp(V(3.6, 0, -1.6), 2, { act: 'laugh', rot: .3 }), Sp(V(-6.2, 0, -1.75), .2, 'phone'), Sp(V(1.9, 0, -1.8), -.3, 'lean'), Sp(V(5.4, 0, -1.7), 0, 'phone')],
       empty: () => [] } },
   classroom: { build: s => classroom(s), light: (st, s) => lightClassroomDay(st, s), zones: { front: V(0, 0, -1.2), desks: V(0, 0, 1.8), door: V(4.2, 0, -1.9) },
     crowds: { class: set => [[-3.3, .6], [-2.15, .6], [2.15, .6], [3.3, .6], [-3.3, 1.85], [2.15, 1.85], [3.3, 1.85], [-2.15, 3.1], [3.3, 3.1]].map(([x, z]) => Sp(V(x, 0, z + .5), Math.PI, 'sit')), empty: () => [] } },

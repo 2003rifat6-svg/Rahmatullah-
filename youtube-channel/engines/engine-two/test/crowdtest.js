@@ -26,15 +26,14 @@ if (LOC === 'cafeteria') { const S = cafeteria(scene); lightCafeteria(st, scene)
   NP = V(-1.2, 0, .3); JP = V(.2, 0, .25);
   cams = { a: [V(-.5, 2.9, 4.6), V(-.6, .8, -1.6)], b: [V(6.3, 2.3, 4.5), V(-1, .8, -.3)], c: [V(-6.4, 2.1, 4.4), V(.6, .8, -.6)] };
 } else { hallway(scene); lightSchoolDay(st, scene);
+  // walkers use the lanes BEHIND the heroes (between them and the lockers); only one quick pass in front, at the frame edge
   crowd = makeCrowd(scene, [
-    { kind: 'walker', from: V(-7, 0, -.9), to: V(6.5, 0, -.9) }, { kind: 'walker', from: V(6.5, 0, -.6), to: V(-7, 0, -.6), t0: 4 },
-    { kind: 'walker', from: V(-7, 0, .9), to: V(6.5, 0, .9), t0: 2 }, { kind: 'walker', from: V(6.5, 0, 1.3), to: V(-7, 0, 1.3), t0: 7 },
-    { kind: 'walker', from: V(-7, 0, 2.2), to: V(6.5, 0, 2.2), t0: 1 }, { kind: 'walker', from: V(6.5, 0, 2.6), to: V(-7, 0, 2.6), t0: 5 },
-    { kind: 'walker', from: V(-7, 0, .2), to: V(6.5, 0, .2), t0: 9 }, { kind: 'walker', from: V(6.5, 0, 1.8), to: V(-7, 0, 1.8), t0: 11 },
-    { kind: 'group', at: V(-4.6, 0, -1.3), n: 3 }, { kind: 'group', at: V(3.3, 0, -1.4), n: 2, act: 'laugh', rot: .3 }, { kind: 'group', at: V(-2.4, 0, 2.9), n: 4, rot: .4 },
-    { kind: 'spot', pos: V(-6.2, 0, -1.75), yaw: .2, act: 'phone' }, { kind: 'spot', pos: V(1.6, 0, -1.75), yaw: -.3, act: 'lean' }, { kind: 'spot', pos: V(5.4, 0, -1.7), yaw: 0, act: 'phone' },
+    { kind: 'walker', from: V(-7, 0, -1.25), to: V(6.5, 0, -1.25) }, { kind: 'walker', from: V(6.5, 0, -.95), to: V(-7, 0, -.95), t0: 4 },
+    { kind: 'walker', from: V(-7, 0, -1.1), to: V(6.5, 0, -1.1), t0: 9 }, { kind: 'walker', from: V(6.5, 0, -1.3), to: V(-7, 0, -1.3), t0: 13 },
+    { kind: 'group', at: V(-4.6, 0, -1.5), n: 3 }, { kind: 'group', at: V(3.6, 0, -1.6), n: 2, act: 'laugh', rot: .3 },
+    { kind: 'spot', pos: V(-6.2, 0, -1.75), yaw: .2, act: 'phone' }, { kind: 'spot', pos: V(1.9, 0, -1.8), yaw: -.3, act: 'lean' }, { kind: 'spot', pos: V(5.4, 0, -1.7), yaw: 0, act: 'phone' },
     { kind: 'spot', pos: V(2.9, 0, -1.6), yaw: 0, act: 'sit' }], { seed: 1 });
-  NP = V(-.75, 0, -.3); JP = V(.65, 0, -.35);
+  NP = V(-.75, 0, .7); JP = V(.65, 0, .65);
   cams = { a: [V(.2, 1.9, 6.0), V(-.3, 1.0, -1.2)], b: [V(-6.5, 1.65, 3.2), V(2, 1.1, -.6)], c: [V(5.5, 1.7, 3.4), V(-2.5, 1.0, -.6)] };
 }
 const nev = makeRig({ hoodie: '#D2512E', outlineW: .0085 }), jake = makeRig({ hoodie: '#3fae6a', shoe: '#3fae6a', curl: false, outlineW: .0085 }); scene.add(nev.root, jake.root);
