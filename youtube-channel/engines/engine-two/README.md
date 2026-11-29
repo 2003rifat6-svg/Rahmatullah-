@@ -1,7 +1,7 @@
 # Brevane — ENGINE TWO v1 (সিনেমাটিক 3D কার্টুন ইঞ্জিন)
 
 **অবস্থা (২০২৬-১১-২৯):** মালিকের অনুমোদনে v1 হিসেবে সেভ করা। এখন থেকে নতুন ভিডিও এই ইঞ্জিনে বানানো হবে।
-বড় ভিডিওতে কোনো ভুল পাওয়া গেলে তখন ঠিক করা হবে। ফেরার বিন্দু: git commit `ENGINE_TWO_V1` (নিচে দেখো)।
+বড় ভিডিওতে কোনো ভুল পাওয়া গেলে তখন ঠিক করা হবে। ফেরার বিন্দু (ENGINE_TWO_V1): git commit `57bcd71` — `git checkout 57bcd71 -- youtube-channel/engines/engine-two`।
 Engine One (`../engine-one/`) আলাদা, অপরিবর্তিত থাকে; Engine Two কখনো সেখান থেকে import করে না।
 
 খরচ: শূন্য। শুধু CPU (headless Chromium, SwiftShader), three.js 0.169.0, ffmpeg, Python (numpy, pocketsphinx),
