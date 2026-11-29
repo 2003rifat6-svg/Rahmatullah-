@@ -94,20 +94,21 @@ const camRaw = t => { const [a, b, name] = shotAt(t), k = ease((t - a) / (b - a)
     case 'REACT_JAKE': return push('reaction', jake, nev, .15);
     case 'TWO_CATCH': return push('two', jake, nev, .35, { push: -.2, height: .15 });
     default: return { pos: V(.6, 1.75, 2.6).lerp(V(.9, 2.0, 3.3), k), tgt: V(.3, 1.05, -1.5), fov: 36 }; } };
-const camS = { p: smoothVec(t => camRaw(t).pos, 2.2, .9), q: smoothVec(t => camRaw(t).tgt, 2.2, .9) };
-let lastCam = V(0, 1.6, 4);
+// HEAD LOOK — pure + spring-smoothed (no snapping); cheat toward a fixed audience point, never the per-frame camera
+const AUD = V(.3, 1.5, 4.2), HN = NP.clone().add(V(0, 1.55, 0)), HJ = JP.clone().add(V(0, 1.55, 0)), PLATE = V(NP.x - .25, 1.0, NP.z + .3);
+const lookVolAt = t => (t > L('D07').start + .3 && t < L('D07').speechEnd) || (t > SHAKE - .2 && t < ERUPT + .5);
+const nevVolAt = t => (t > W('D08', 'pan') - .3 && t < L('D08').speechEnd + .3) || (t > SHAKE && t < ERUPT + .5) ? VOLC : t > CATCH - 1.1 && t < CATCH + .4 ? panTop.clone().lerp(PLATE, clamp((t - CATCH + .85) / .85)) : null;
+const lookN = smoothVec(t => { const v = nevVolAt(t); return v ? v.clone().lerp(AUD, .42) : HJ.clone().lerp(AUD, .28); }, 1.8, .9);
+const lookJ = smoothVec(t => lookVolAt(t) ? VOLC.clone().lerp(AUD, .42) : HN.clone().lerp(AUD, .28), 1.8, .9);
 window.checks = [];
 window.frame = (t, q) => {
-  const cheat = c => c.headCenter().lerp(lastCam, .28);
-  const lookVol = (t > L('D07').start + .3 && t < L('D07').speechEnd) || (t > SHAKE - .2 && t < ERUPT + .5);
-  const nevLookVol = (t > W('D08', 'pan') - .3 && t < L('D08').speechEnd + .3) || (t > SHAKE && t < ERUPT + .5) ? VOLC : t > CATCH - 1.1 && t < CATCH + .4 ? panTop.clone().lerp(plate.position, clamp((t - CATCH + .85) / .85)) : null;
-  const toCam = p => p.clone().lerp(lastCam, .42);   // looking at a prop behind them: keep the face readable (cheat toward the lens)
-  applyPose(nev, nevPose(t), { pos: NP, yaw: NY, look: nevLookVol ? toCam(nevLookVol) : cheat(jake) });
-  applyPose(jake, jakePose(t), { pos: JP, yaw: JY, look: lookVol ? toCam(VOLC) : cheat(nev) });
+  const lookVol = lookVolAt(t), nevLookVol = nevVolAt(t);
+  applyPose(nev, nevPose(t), { pos: NP, yaw: NY, look: lookN(t) });
+  applyPose(jake, jakePose(t), { pos: JP, yaw: JY, look: lookJ(t) });
   // plate follows Nev's hands
   const hl = nev.B.handL.getWorldPosition(V(0, 0, 0)), hr = nev.B.handR.getWorldPosition(V(0, 0, 0)); plate.position.copy(hl.lerp(hr, .5)).add(V(0, .05, 0)); plate.visible = t > CATCH - 1.3;
   props(t);
-  const [, , name] = shotAt(t), c0 = camRaw(t), cam = name === 'WIDE' || name === 'END_WIDE' ? { pos: camS.p(t), tgt: camS.q(t), fov: c0.fov } : c0; S.lookShot(cam); lastCam = cam.pos.clone();
+  const [, , name] = shotAt(t), c0 = camRaw(t), cam = c0; S.lookShot(cam);
   const Lk = laughK(t)[0], sn = nA.sac(t), gn = nev.gazeAt(nevLookVol || jake.headCenter()), sj = jA.sac(t), gj = jake.gazeAt(lookVol ? VOLC : nev.headCenter());
   let nm = nA.lip(t); if (t > ERUPT && t < LAUGH + .3) nm = { w: .75, h: .45, round: .9, teeth: 0 }; else if (Lk > .05 && t < CATCH - 1.2) nm = { w: 1.05, h: (.18 + Math.abs(Math.sin(t * 13 + 1)) * .35) * Lk, round: 0, teeth: .6 };
   nev.setFace({ expr: browUp(exprTrack(nevExpr, t), nA.brow(t)), mouth: nm, blink: nA.blink(t, jA.ends), gaze: [gn[0] + sn[0] * .35, gn[1] + sn[1] * .35] });

@@ -53,16 +53,20 @@ const camRaw = t => { const [a, b, name] = shotAt(t), k = ease((t - a) / (b - a)
     case 'CU_JAKE': return push('closeup', jake, nev, .15);
     case 'MED_NEV': return push('medium', nev, jake, .25);
     default: return push('reaction', jake, nev, .15); } };
-const camWide = { p: smoothVec(t => camRaw(t).pos, 2.5, .9), q: smoothVec(t => camRaw(t).tgt, 2.5, .9) };
-let lastCam = V(0, 1.6, 4);
+// HEAD LOOK — pure function of t and smoothed by a spring, so heads turn naturally instead of snapping
+// (owner review: heads "jerked" left/right). The staging cheat leans toward a FIXED audience point on the open side of
+// the set (not the per-frame camera), so a camera cut never makes the heads jump.
+const AUD = V(.1, 1.5, 4.5), HN = t => place(t).pos.clone().add(V(0, 1.55, 0)), HJ = JP.clone().add(V(0, 1.55, 0));
+const awayN = t => t < 2.6 ? V(-2, 1.5, -1.2) : (t > W('D03', 'volcano') - .4 && t < L('D03').speechEnd + .5) ? V(-.9, 1.9, -3.2) : null;
+const awayJ = t => t < 1.4 ? V(-.6, 1.7, -3.2) : (t > W('D03', 'volcano') - .2 && t < L('D03').speechEnd + .4) ? V(-.9, 1.9, -3.2) : null;
+const lookN = smoothVec(t => { const a = awayN(t); return a ? a.clone().lerp(AUD, .5) : HJ.clone().lerp(AUD, .28); }, 1.6, .9);
+const lookJ = smoothVec(t => { const a = awayJ(t); return a ? a.clone().lerp(AUD, .45) : HN(t).lerp(AUD, .28); }, 1.6, .9);
 window.checks = [];
 window.frame = (t, q) => {
   const pl = place(t); let p = nevPose(t); if (pl.legs) p = { ...p, legs: pl.legs };
-  const cheat = c => c.headCenter().lerp(lastCam, .28);
-  const nevAway = t < 2.6 ? V(-2, 1.5, -1.2) : (t > W('D03', 'volcano') - .4 && t < L('D03').speechEnd + .5) ? V(-.9, 1.9, -3.2) : null, nevLook = nevAway ? nevAway.clone().lerp(lastCam, .5) : cheat(jake);
-  const jakeAway = t < 1.4 ? V(-.6, 1.7, -3.2) : (t > W('D03', 'volcano') - .2 && t < L('D03').speechEnd + .4) ? V(-.9, 1.9, -3.2) : null, jakeLook = jakeAway ? jakeAway.clone().lerp(lastCam, .45) : cheat(nev);   // glance at the board but keep the face to camera
+  const nevAway = awayN(t), jakeAway = awayJ(t), nevLook = lookN(t), jakeLook = lookJ(t);
   applyPose(nev, p, { pos: pl.pos, yaw: pl.yaw, look: nevLook }); applyPose(jake, jakePose(t), { pos: JP, yaw: JY, look: jakeLook });
-  const [, , name] = shotAt(t), c0 = camRaw(t), cam = name === 'WIDE' ? { pos: camWide.p(t), tgt: camWide.q(t), fov: c0.fov } : c0; S.lookShot(cam); lastCam = cam.pos.clone();
+  const [, , name] = shotAt(t), c0 = camRaw(t), cam = c0; S.lookShot(cam);   // every shot path is already eased; no spring swing from the previous shot
   const sn = nA.sac(t), gn = nev.gazeAt(nevAway || jake.headCenter()), sj = jA.sac(t), gj = jake.gazeAt(jakeAway || nev.headCenter());
   nev.setFace({ expr: browUp(exprTrack(nevExpr, t), nA.brow(t)), mouth: nA.lip(t), blink: nA.blink(t, jA.ends.slice(0)), gaze: [gn[0] + sn[0] * .35, gn[1] + sn[1] * .35] });
   const jm = jA.lip(t); if (t > W('D05', 'pancakes') + .2 && t < L('D06').start) { jm.w = Math.max(jm.w, .7); jm.h = Math.max(jm.h, .35); jm.round = .8; }

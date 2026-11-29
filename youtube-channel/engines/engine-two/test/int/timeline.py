@@ -40,6 +40,10 @@ room = lp(rng.normal(0, 1, N), 40) * .009
 room[:a] += np.sin(2 * np.pi * 210 * t_[:a]) * .0015 * (1 + np.sin(2 * np.pi * .23 * t_[:a]))
 room[a:] += np.sin(2 * np.pi * 60 * t_[a:]) * .004 + np.sin(2 * np.pi * 120 * t_[a:]) * .002
 for bt in np.arange(B0 + .5, END, 2.7): put(np.sin(2 * np.pi * (3200 + 400 * np.sin(np.arange(int(.12 * SR)) / SR * 60)) * np.arange(int(.12 * SR)) / SR) * np.hanning(int(.12 * SR)) * .006, bt + rng.random())
+# smooth the room-tone change at the location cut (classroom -> kitchen): short crossfade, no click
+w = int(.5 * SR); xf = np.linspace(0, 1, 2 * w); seg = slice(a - w, a + w)
+roomA = lp(rng.normal(0, 1, 2 * w), 40) * .009 + np.sin(2 * np.pi * 210 * t_[seg]) * .0015; roomB = room[seg].copy()
+room[seg] = roomA * (1 - xf) + roomB * xf
 out += room
 # footsteps for the walk-in (0.4..3.0, ~0.52 s per step)
 def step():
