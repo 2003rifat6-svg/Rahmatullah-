@@ -23,7 +23,7 @@ This folder is the complete plan for the owner's US-targeted animated YouTube ch
 ## ENGINE ONE / ENGINE TWO (permanent owner rule, 2026-11-28)
 - **Engine One** = `engines/engine-one/` — the tested engine used for Ep1–3 (Ep3 final code). Rollback point: commit `a3f7170` (local tag `engine-one-v1`; pushing tags is blocked by the git proxy). Check integrity with `engines/engine-one/verify.sh`.
   - NEVER modify, overwrite, move or delete anything in `engines/engine-one/` without the owner's explicit permission. Render from a copy (e.g. scratchpad), never inside the folder.
-- **Engine Two** = `engines/engine-two/` (to be built AFTER Ep3 is finished, only when the owner says so). It must never import from or write into Engine One; copy what it needs.
+- **Engine Two** = `engines/engine-two/` — v1 approved and saved by the owner on 2026-11-29 ("save it, we make movies with it now; fix errors later if a big video shows any"). It must never import from or write into Engine One; copy what it needs. Read `engines/engine-two/README.md` (files, scene workflow, hard rules) before making any video with it. Rollback point: see "ENGINE_TWO_V1" in that README. New episodes are made with Engine Two unless the owner says "Engine One".
 - When the owner says "Engine One", use only Engine One. "Engine Two" → only Engine Two. If Engine Two has problems and the owner says so, go back to Engine One.
 - Never delete either engine. The owner decides which engine makes each video; record the engine used in each episode package.
 - Old folders (`engine-episode*`, `engine-ep02`, `engine-ep03`, ...) are history; leave them as they are.
