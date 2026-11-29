@@ -28,10 +28,12 @@ function cam(t) { const name = shotAt(t)[2];
   if (name === 'WIDE') return blendShot(shot('wide', nev, jake, { side: 1 }), shot('wide', nev, jake, { side: 1, push: .5 }), ease(t / 1.8));
   if (name === 'TRACKING') return tracking(nev, V(1, 0, 0), { dist: 4.0, lead: .45, height: .3 });
   if (name === 'TWO-SHOT') return shot('two', nev, jake, { side: 1 });
-  if (name === 'OVER-THE-SHOULDER') return shot('ots', jake, nev, { side: 1 });
-  if (name === 'CLOSE-UP') return shot('closeup', jake, nev, { side: 1 });
-  if (name === 'REACTION') return shot('reaction', nev, jake, { side: 1 });
-  return shot('medium', nev, jake, { side: 1 }); }
+  // inside each held shot: slow push-in (cinematic, never a dead static frame)
+  const [a, b] = shotAt(t), k = ease((t - a) / (b - a)), push = (type, A, B, amt) => blendShot(shot(type, A, B, { side: 1 }), shot(type, A, B, { side: 1, push: amt }), k);
+  if (name === 'OVER-THE-SHOULDER') return push('ots', jake, nev, .2);
+  if (name === 'CLOSE-UP') return push('closeup', jake, nev, .15);
+  if (name === 'REACTION') return push('reaction', nev, jake, .15);
+  return push('medium', nev, jake, .2); }
 window.checks = [];
 window.frame = (t, q) => {
   const pl = place(t); let p = nevPose(t); if (pl.legs) p = { ...p, legs: pl.legs };

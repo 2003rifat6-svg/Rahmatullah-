@@ -24,7 +24,11 @@ def labels(title, segs):  # segs: [(t0, t1, text)]
     f = [f"drawtext=fontfile={FONT}:text='{esc(title)}':x=40:y=34:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14"]
     for a, b, txt in segs: f.append(f"drawtext=fontfile={FONT}:text='{esc(txt)}':x=40:y=h-110:fontsize=46:fontcolor=#ffe14d:box=1:boxcolor=black@0.55:boxborderw=14:enable='between(t,{a},{b})'")
     return ','.join(f)
+CLEAN = {'D', 'F', 'G'}   # owner review: no debug text / labels / waveform over the picture for these
 def finish(name, title, segs, extra_inputs=(), complex_filter=None):
+    if name[-1] in CLEAN:
+        cmd = ['ffmpeg', '-y', '-v', 'error', '-i', f'test/{name}.mp4', '-i', f'{name}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'../previews/EngineTwo_{name}.mp4']
+        subprocess.run(cmd, check=True); print('ok clean', name); return
     if complex_filter is None:
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', f'test/{name}.mp4', '-i', f'{name}.wav', '-vf', labels(title, segs), '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'../previews/EngineTwo_{name}.mp4']
     else:

@@ -11,13 +11,13 @@ const lipPS = makeLipSync([{ start: ST, phones: L.phones }], LEAD), lipRB = make
 const SRC = new URLSearchParams(location.search).get('src') || window.LIPSRC || 'ps'; // measured: equal correlation, pocketsphinx closes better in silences
 const lip = t => (window.LIPSRC || SRC) === 'ps' ? lipPS(t) : lipRB(t);
 const bs = beats(L.env), blink = makeBlink(9);
-const CAM = V(.1, 1.56, 1.3);
+const CAM = V(.12, 1.52, 1.75);
 window.frame = (t, q) => {
   const a = speakerAccent(bs, ST, t), p = idle(STAND(), t, 3, .6, { weightShift: false }); p.nod = (p.nod || 0) + a.nod;
   applyPose(nev, p, { pos: V(0, 0, -.6), yaw: 0, look: CAM });
   const e = exprTrack([[0, EXPR.happy], [ST + 4.4, EXPR.smug], [ST + 6.1, EXPR.happy]], t);
   nev.setFace({ expr: browUp(e, a.brow), mouth: lip(t), blink: blink(t), gaze: nev.gazeAt(CAM) });
-  S.look(CAM, V(0, 1.45, -.6), 25); return S.render(q); };
+  S.look(CAM, V(0, 1.47, -.6), 25); return S.render(q); };
 // measurement helpers: correlation of mouth opening with loudness at several time offsets
 window.measure = () => { const r = {}; for (const [k, f] of [['pocketsphinx', lipPS], ['rhubarb', lipRB]]) { let best = [-2, 0];
   for (let lag = -8; lag <= 8; lag++) { const A = [], B = []; for (let i = 8; i < L.env.length - 8; i++) { A.push(L.env[i]); B.push(f(ST + (i + lag) / 50).h); }

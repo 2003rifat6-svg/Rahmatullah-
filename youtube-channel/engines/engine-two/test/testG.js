@@ -1,20 +1,17 @@
 // TEST G — environment & lighting: school hallway kit, daylight preset, shadows, depth; slow dolly + two characters idling.
-import { studio } from '../studio.js';
-import { hallway, lightSchoolDay } from '../env_hallway.js';
-import { makeRig, EXPR } from '../rig.js';
+import { setup, EXPR } from './common.js';
 import { STAND, idle, applyPose, ease } from '../anim.js';
 import { makeBlink } from '../lipsync.js';
-const st = studio(1920, 1080, { set: 'none' }); const { THREE, scene, composer, look, renderer } = st; const V = (x, y, z) => new THREE.Vector3(x, y, z);
-hallway(scene); lightSchoolDay(st, scene);
-// contact shadows
-const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-for (const p of [[-.75, -.8], [.75, -.85]]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(.75, .55), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.set(p[0], .004, p[1]); scene.add(b); }
-const nev = makeRig({ hoodie: '#D2512E' }), jake = makeRig({ hoodie: '#3fae6a', shoe: '#3fae6a', curl: false }); scene.add(nev.root, jake.root);
+const S = setup(); const { V, nev, jake, look } = S;
 const bN = makeBlink(2), bJ = makeBlink(7); window.DUR = 8;
+let lastCam = V(2.2, 1.7, 3.6);
 window.frame = (t, q = .95) => {
-  // staging cheated toward camera; slow crane/dolly that reveals the depth of the hallway (end wall, doors, window light)
-  applyPose(nev, idle(STAND(), t, 1, 1), { pos: V(-.75, 0, -.8), yaw: .6, look: V(.7, 1.55, -.6) }); nev.setFace({ expr: EXPR.happy, blink: bN(t), gaze: nev.gazeAt(jake.headCenter()) });
-  applyPose(jake, idle(STAND(), t, 4, 1), { pos: V(.75, 0, -.85), yaw: -.6, look: V(-.7, 1.55, -.6) }); jake.setFace({ expr: EXPR.neutral, blink: bJ(t), gaze: jake.gazeAt(nev.headCenter()) });
-  const k = ease(t / 8); look(V(3.4 - 1.6 * k, 1.9 - .45 * k, 3.4 - .4 * k), V(-2.6 + 2.4 * k, 1.15, -1.0), 36);
-  composer.render(); return renderer.domElement.toDataURL('image/jpeg', q); };
+  // staging cheated toward camera: bodies 3/4 to camera, each head looks at the other with 30% blended toward the lens,
+  // so both faces read (no back-of-head). Slow dolly from the front-right reveals hallway depth (end wall, doors, window).
+  const k = ease(t / 8), camPos = V(2.2 - 1.9 * k, 1.75 - .3 * k, 3.8 - .5 * k), camTgt = V(-1.1 + 1.25 * k, 1.1, -1.0);
+  const cheat = c => c.headCenter().lerp(lastCam, .3);
+  applyPose(nev, idle(STAND(), t, 1, 1), { pos: V(-.75, 0, -.8), yaw: .55, look: cheat(jake) }); nev.setFace({ expr: EXPR.happy, blink: bN(t), gaze: nev.gazeAt(jake.headCenter()) });
+  applyPose(jake, idle(STAND(), t, 4, 1), { pos: V(.75, 0, -.85), yaw: -.55, look: cheat(nev) }); jake.setFace({ expr: EXPR.happy, blink: bJ(t), gaze: jake.gazeAt(nev.headCenter()) });
+  look(camPos, camTgt, 36); lastCam = camPos.clone();
+  return S.render(q); };
 window.shot = v => window.frame(+v); window.ready = true;
