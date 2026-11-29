@@ -89,6 +89,7 @@ User complaint: "everything is white" — white heads vanished on white/cream wa
 - QA check: in every contact-sheet frame, the white head must clearly separate from what's behind it.
 
 ## Story variety (user request after Ep3) — read `STORY_VARIETY.md` before writing ANY new episode
+**Owner rule 2026-11-29 (permanent):** not only the story — the structure, editing rhythm, camera language, transitions, colour mood, music, on-screen graphics, what the viewer learns and the ending style must differ from video to video, so YouTube can never flag the channel as reused / repetitive / mass-produced. Fill the 12-column "fingerprint" in `STORY_VARIETY.md` for every new episode, show it to the owner with the story, and change the plan if it matches any of the last 3 episodes in more than 3 columns. Never reuse footage, shots, music tracks or voice lines between videos.
 Same cast, but rotate opening type / location / power source / structure / color mood. No bedroom-morning-phone openings for Ep4–Ep6. Avoid YouTube "generic or repetitive content" demonetization.
 
 ## Ep3 review v3 fixes (Gemini + owner review) — apply to every episode
