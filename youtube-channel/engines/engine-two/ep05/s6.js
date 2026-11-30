@@ -49,7 +49,8 @@ const hd = n => C[n].headCenter(), gridPos = n => { const g = GRID.find(x => x[0
 const TR = Object.fromEntries(GRID.map(([n, s0], i) => [n, rideTrack([[tGo, 0, 1.4], [tGo + .25 + (i % 4) * .08, 0, 1.4], [tGo + 2.4, 5.8 - (i % 3) * .4, 2.2], [TL.dur + 1, 6.4 - (i % 3) * .4, 2.6]], { s0, t0: tGo, t1: TL.dur + 1.2 })]));
 const look5 = (p, yaw) => p.clone().add(V(Math.sin(yaw) * 5, 1.2, Math.cos(yaw) * 5));
 const crowdLook = (n, t) => { const tg = t > tNev ? 'nev' : t > tJake ? 'jake' : t > tMia ? 'mia' : t > tRex ? 'rex' : null; if (t > L(34).start - .3 && t < L(34).speechEnd + .3) return n === 'nev' ? hd('jake') : n === 'jake' ? hd('nev') : null;
-  if (t > L(35).start - .2) return null; if (tg && t < L(33).speechEnd + 1 && tg !== n) return hd(tg); if (t > L(32).start - .5 && t < L(33).speechEnd) return hd('bo'); return null; };
+  if (t > L(35).start - .2) return null; if (tg && t < L(33).speechEnd + 1 && tg === n) { const g = gridPos(n); return g.p.clone().add(V(Math.sin(g.yaw) * 5, 1.5, Math.cos(g.yaw) * 5)); }
+  if (tg && t < L(33).speechEnd + 1 && tg !== n) return hd(tg); if (t > L(32).start - .5 && t < L(33).speechEnd) return hd('bo'); return null; };
 const E = { rex: [[0, EXPR.smug]], mia: [[0, EXPR.happy]], jake: [[0, EXPR.happy], [L(34).start, mixFace(EXPR.happy, EXPR.angry, .3)]], nev: [[0, EXPR.worried], [tNev + 1.2, EXPR.sad], [L(34).speechEnd - .5, EXPR.happy], [L(35).start, mixFace(EXPR.angry, EXPR.neutral, .5)]],
   bo: [[0, EXPR.happy]], judge: [[0, EXPR.happy]], mom: [[0, EXPR.happy]] };
 const exprOf = (n, t) => E[n] ? exprTrack(E[n], t) : (t > tGo ? mixFace(EXPR.angry, EXPR.neutral, .4) : EXPR.happy);
