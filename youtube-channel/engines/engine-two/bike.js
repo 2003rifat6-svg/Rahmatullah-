@@ -50,7 +50,7 @@ export function makeBike({ frame = '#2f6fd6', tyre = '#26262c', seat = '#2b2b33'
   return { root, place, wheels: W, crank };
 }
 // Pedal position (bike-local) for crank angle a; side s: 1 = left (+x), -1 = right.
-export const pedalAt = (a, s) => { const b = s > 0 ? a : a + Math.PI; return V(s * .12, BIKE.crankY - Math.cos(b) * BIKE.crankL, Math.sin(b) * BIKE.crankL); };
+export const pedalAt = (a, s) => { const b = s > 0 ? a : a + Math.PI; return V(s * .12, BIKE.crankY - Math.cos(b) * BIKE.crankL, -Math.sin(b) * BIKE.crankL); };   // same sense as the crank mesh: top moves forward
 // Riding pose in the rig's body-local frame (root placed at the bike origin with the bike's yaw).
 // stand: 0 = seated, 1 = standing on the pedals (sprint / hill); lean: extra forward lean.
 export function ridePose(a, { lean = 0, stand = 0, effort = 1, oneHand = null } = {}) {
