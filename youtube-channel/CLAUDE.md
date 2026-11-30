@@ -3,6 +3,7 @@
 This folder is the complete plan for the owner's US-targeted animated YouTube channel **Nevermode**.
 
 ## Read first
+0. `CHANNEL_PLAN_2026-11.md` — current channel plan (approved 2026-11-30): family-TV audience, 8–9 min episodes, 2 per week, English + Spanish subtitles.
 1. `CONVERSATION_SUMMARY.md` — what the owner asked for, decisions made and why, current status and the open task list.
 2. `README.md` — index and 90-day plan.
 
