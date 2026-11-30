@@ -20,10 +20,13 @@ Science bit: sound is just air shaking. A microphone turns those tiny vibrations
 Chapters:
 0:00 Cold open: the janitor and the mask
 0:17 The Echo Box (how sound is recorded)
-1:17 The rumour
-1:44 Mom gets a phone call
-2:19 Nev becomes the Ghost
-(see chapters.txt for the full list)
+1:14 The rumour
+1:42 Mom gets a phone call
+2:17 Nev becomes the Ghost
+2:58 Jake catches the Ghost
+3:24 Science fair: the box tells the truth
+4:15 A rival, not an enemy
+4:43 End card
 
 Subtitles: English captions included (CC).
 Made with 3D animation. Voices are AI-generated.
@@ -31,7 +34,7 @@ Made with 3D animation. Voices are AI-generated.
 #3DAnimation #AnimatedStory #WhatIf #Storytime #Brevane
 ```
 ▲ এখানে
-(The chapter times above are a draft — use `chapters.txt` from the final render.)
+(Chapter times above are from the final render.)
 
 ## Tags (copy, exact title phrase first)
 ▼ কপি করুন
