@@ -106,3 +106,13 @@ Same cast, but rotate opening type / location / power source / structure / color
 - **Audio:** every line gets a 60 ms fade-out and a light room tail (7 %), so voices never stop dead. Speech ducking 0.32 and frozen ducking 45 %; music never vanishes.
 - **Mood:** the realisation beat gets its own 'sad' music section (slow, low pads + long piano). Big moments get layered SFX: ticks, pitch-drop whoom and ring at the freeze; spark crackle and hum at the plug pull; louder snooze click.
 - Target loudness −14 LUFS (check after limiter; adjust gain).
+
+## YouTube AI review of Ep4 (2026-11-30) — lessons for every new video
+Kept (logical):
+- **No black/silent gaps.** Time cards ("3 DAYS EARLIER") ≤ 1 s of black, or put the text over the next shot's first second. Never ~2 s of silent black.
+- **No dead air after a scene's last line.** Cut to the next scene within ~1 s after the final word; no 3–4 s static hold + slow fade.
+- **SFX tails always fade** (applause, crowd, music stings): ≥ 1.5 s fade-out, never a hard stop.
+- **Outdoor ambience** (wind, crowd bed) must sit clearly under dialogue: measure it (keep ≥ 25 dB under voice), do not cut by a blind fixed %.
+- **Night twist → day outro:** 0.8–1 s fade (or dip) plus a soft sound, never a hard cut from a night cliffhanger to a bright day scene.
+- What worked, keep using: night-flashlight + held-breath + heartbeat tension beats; cold-open mystery in the first 12 s.
+Not taken (conflicts with rules): trimming the end card to 4–5 s — YouTube End Screen needs 5–20 s, so keep 12–15 s, but give it gentle motion and soft music so it never feels like a dead hold.
