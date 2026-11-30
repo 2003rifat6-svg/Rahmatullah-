@@ -1,0 +1,566 @@
+{
+ "1": {
+  "dur": 11.27,
+  "lines": {
+   "0": {
+    "start": 3.2,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 3.2,
+    "speechEnd": 10.27
+   }
+  },
+  "room": "race",
+  "sfx": [
+   "bikes",
+   "brake1"
+  ]
+ },
+ "2": {
+  "dur": 37.39,
+  "lines": {
+   "1": {
+    "start": 2.27,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 9.58
+   },
+   "2": {
+    "start": 9.17,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 10.18,
+    "speechEnd": 13.14
+   },
+   "3": {
+    "start": 14.44,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 14.44,
+    "speechEnd": 18.3
+   },
+   "4": {
+    "start": 18.7,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 18.7,
+    "speechEnd": 23.67
+   },
+   "5": {
+    "start": 24.27,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 24.27,
+    "speechEnd": 28.44
+   },
+   "6": {
+    "start": 28.79,
+    "who": "BROCK",
+    "thought": false,
+    "speechStart": 28.79,
+    "speechEnd": 31.21
+   },
+   "7": {
+    "start": 31.51,
+    "who": "DASH",
+    "thought": false,
+    "speechStart": 31.51,
+    "speechEnd": 32.45
+   },
+   "8": {
+    "start": 33.25,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 33.25,
+    "speechEnd": 36.39
+   }
+  },
+  "room": "yard",
+  "sfx": [
+   "reveal2"
+  ]
+ },
+ "3": {
+  "dur": 53.33,
+  "lines": {
+   "9": {
+    "start": 1.38,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 2.2,
+    "speechEnd": 4.8
+   },
+   "10": {
+    "start": 5.3,
+    "who": "MOM",
+    "thought": false,
+    "speechStart": 5.3,
+    "speechEnd": 12.0
+   },
+   "11": {
+    "start": 11.98,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 12.4,
+    "speechEnd": 13.38
+   },
+   "12": {
+    "start": 13.68,
+    "who": "MOM",
+    "thought": false,
+    "speechStart": 13.68,
+    "speechEnd": 14.64
+   },
+   "13": {
+    "start": 16.01,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 16.44,
+    "speechEnd": 18.03
+   },
+   "14": {
+    "start": 17.98,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 18.43,
+    "speechEnd": 21.35
+   },
+   "15": {
+    "start": 22.17,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 22.75,
+    "speechEnd": 33.6
+   },
+   "16": {
+    "start": 33.56,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 34.1,
+    "speechEnd": 41.24
+   },
+   "17": {
+    "start": 41.26,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 41.74,
+    "speechEnd": 45.34
+   },
+   "18": {
+    "start": 45.2,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 45.74,
+    "speechEnd": 49.34
+   },
+   "19": {
+    "start": 48.93,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 49.74,
+    "speechEnd": 52.33
+   }
+  },
+  "room": "garage",
+  "sfx": [
+   "sheet3",
+   "clank3",
+   "squeak3",
+   "oil3"
+  ]
+ },
+ "4": {
+  "dur": 25.92,
+  "lines": {
+   "20": {
+    "start": 1.97,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 2.6,
+    "speechEnd": 3.96
+   },
+   "21": {
+    "start": 6.06,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 6.56,
+    "speechEnd": 9.04
+   },
+   "22": {
+    "start": 10.24,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 11.64,
+    "speechEnd": 14.61
+   },
+   "23": {
+    "start": 16.98,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 17.41,
+    "speechEnd": 19.2
+   },
+   "24": {
+    "start": 21.3,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 22.0,
+    "speechEnd": 24.72
+   }
+  },
+  "room": "park",
+  "sfx": [
+   "bush4",
+   "bikes",
+   "click4"
+  ]
+ },
+ "4b": {
+  "dur": 14.43,
+  "lines": {
+   "25": {
+    "start": 2.02,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 2.2,
+    "speechEnd": 5.23
+   },
+   "26": {
+    "start": 5.57,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 5.83,
+    "speechEnd": 9.03
+   },
+   "27": {
+    "start": 9.0,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 9.63,
+    "speechEnd": 13.43
+   }
+  },
+  "room": "sunset",
+  "sfx": []
+ },
+ "5": {
+  "dur": 15.03,
+  "lines": {
+   "28": {
+    "start": 0.56,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 1.4,
+    "speechEnd": 6.17
+   },
+   "29": {
+    "start": 6.24,
+    "who": "BROCK",
+    "thought": false,
+    "speechStart": 6.57,
+    "speechEnd": 9.03
+   },
+   "30": {
+    "start": 8.78,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 9.43,
+    "speechEnd": 12.46
+   },
+   "31": {
+    "start": 11.86,
+    "who": "DASH",
+    "thought": false,
+    "speechStart": 12.76,
+    "speechEnd": 14.13
+   }
+  },
+  "room": "yard",
+  "sfx": []
+ },
+ "6": {
+  "dur": 36.12,
+  "lines": {
+   "32": {
+    "start": 3.22,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 4.2,
+    "speechEnd": 11.98
+   },
+   "33": {
+    "start": 12.18,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 12.48,
+    "speechEnd": 27.61
+   },
+   "34": {
+    "start": 27.92,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 28.51,
+    "speechEnd": 31.22
+   },
+   "35": {
+    "start": 31.1,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 31.92,
+    "speechEnd": 34.12
+   }
+  },
+  "room": "race",
+  "sfx": [
+   "horn6"
+  ]
+ },
+ "7": {
+  "dur": 28.15,
+  "lines": {
+   "36": {
+    "start": 2.79,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 3.6,
+    "speechEnd": 9.2
+   },
+   "37": {
+    "start": 9.36,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 10.2,
+    "speechEnd": 12.26
+   },
+   "38": {
+    "start": 13.99,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 14.46,
+    "speechEnd": 15.44
+   },
+   "39": {
+    "start": 15.43,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 15.74,
+    "speechEnd": 16.34
+   },
+   "40": {
+    "start": 19.05,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 19.54,
+    "speechEnd": 25.15
+   }
+  },
+  "room": "race",
+  "sfx": [
+   "bikes",
+   "slip7",
+   "click7"
+  ]
+ },
+ "8": {
+  "dur": 29.07,
+  "lines": {
+   "41": {
+    "start": 2.82,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 3.4,
+    "speechEnd": 8.33
+   },
+   "42": {
+    "start": 8.44,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 9.63,
+    "speechEnd": 12.56
+   },
+   "43": {
+    "start": 13.52,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 13.96,
+    "speechEnd": 15.84
+   },
+   "44": {
+    "start": 18.63,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 19.04,
+    "speechEnd": 19.66
+   },
+   "45": {
+    "start": 19.45,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 20.16,
+    "speechEnd": 22.05
+   },
+   "46": {
+    "start": 22.19,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 22.55,
+    "speechEnd": 25.57
+   },
+   "47": {
+    "start": 26.27,
+    "who": "MARSHAL",
+    "thought": false,
+    "speechStart": 26.27,
+    "speechEnd": 27.87
+   }
+  },
+  "room": "woods",
+  "sfx": [
+   "crash8",
+   "brake8",
+   "bikes"
+  ]
+ },
+ "9": {
+  "dur": 32.36,
+  "lines": {
+   "48": {
+    "start": 2.08,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 4.04
+   },
+   "49": {
+    "start": 4.54,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 4.54,
+    "speechEnd": 7.5
+   },
+   "50": {
+    "start": 8.15,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 8.9,
+    "speechEnd": 17.03
+   },
+   "51": {
+    "start": 16.73,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 17.33,
+    "speechEnd": 17.94
+   },
+   "52": {
+    "start": 18.74,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 19.34,
+    "speechEnd": 22.3
+   },
+   "53": {
+    "start": 23.97,
+    "who": "BO",
+    "thought": false,
+    "speechStart": 24.9,
+    "speechEnd": 28.76
+   }
+  },
+  "room": "race",
+  "sfx": [
+   "bikes",
+   "click9",
+   "beep9",
+   "confetti9"
+  ]
+ },
+ "10": {
+  "dur": 43.3,
+  "lines": {
+   "54": {
+    "start": 1.31,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 2.0,
+    "speechEnd": 6.78
+   },
+   "55": {
+    "start": 7.92,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 8.38,
+    "speechEnd": 15.53
+   },
+   "56": {
+    "start": 15.27,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 16.13,
+    "speechEnd": 22.55
+   },
+   "57": {
+    "start": 22.64,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 23.15,
+    "speechEnd": 24.9
+   },
+   "58": {
+    "start": 25.13,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 25.4,
+    "speechEnd": 29.39
+   },
+   "59": {
+    "start": 29.38,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 29.79,
+    "speechEnd": 32.83
+   },
+   "60": {
+    "start": 32.6,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 33.23,
+    "speechEnd": 35.08
+   },
+   "61": {
+    "start": 35.08,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 35.68,
+    "speechEnd": 38.51
+   },
+   "62": {
+    "start": 38.72,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 39.01,
+    "speechEnd": 39.7
+   }
+  },
+  "room": "sunset",
+  "sfx": [
+   "applause10",
+   "bush10"
+  ]
+ },
+ "11": {
+  "dur": 17.71,
+  "lines": {
+   "63": {
+    "start": 0.76,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 1.2,
+    "speechEnd": 4.71
+   }
+  },
+  "room": "sunset",
+  "sfx": []
+ }
+}

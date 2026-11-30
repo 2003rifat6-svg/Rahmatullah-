@@ -1,0 +1,514 @@
+[
+ {
+  "i": 0,
+  "who": "BO",
+  "text": "And here comes Nev on the oldest bike in the race\u2026 wait. Wait! Nev is going the wrong way?!",
+  "scene": 1,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 1,
+  "who": "LANE",
+  "text": "Students! This Saturday is Maple Hill Fun Day. And the main event\u2026 the Fun Day Bike Race!",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 2,
+  "who": "LANE",
+  "text": "The winner takes home the Thunderbolt X!",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 3,
+  "who": "JAKE",
+  "text": "Bro. It has lightning on it. Actual lightning.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 4,
+  "who": "MIA",
+  "text": "Twenty-one gears. Disc brakes. That's not a bike, that's a spaceship.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 5,
+  "who": "REX",
+  "text": "Save your breath, losers. That bike already has my name on it.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 6,
+  "who": "BROCK",
+  "text": "Rex never loses.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 7,
+  "who": "DASH",
+  "text": "Never ever.",
+  "scene": 2,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 8,
+  "who": "NEV",
+  "text": "I've never won anything. Not even a spelling bee.",
+  "scene": 2,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 9,
+  "who": "NEV",
+  "text": "Mom\u2026 this is the bike?",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 10,
+  "who": "MOM",
+  "text": "That was your grandpa's bike. He rode it to school every day. In the snow. Uphill.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 11,
+  "who": "JAKE",
+  "text": "Both ways?",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 12,
+  "who": "MOM",
+  "text": "Both ways.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 13,
+  "who": "JAKE",
+  "text": "It sounds like it's crying.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 14,
+  "who": "MIA",
+  "text": "It's not crying. It's thirsty. Pass me the oil.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 15,
+  "who": "MIA",
+  "text": "Okay, science time. See these gears? Big gear in front, small gear in back. Every pedal spins the wheel a lot. That's speed. For flat roads and downhill.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 16,
+  "who": "MIA",
+  "text": "Small gear in front, big gear in back. The wheel turns slower, but pedaling is easy. That's power. For hills.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 17,
+  "who": "NEV",
+  "text": "So\u2026 easy gear for climbing, fast gear for flying.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 18,
+  "who": "MIA",
+  "text": "Exactly. Most kids lose on the hill because they're in the wrong gear.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 19,
+  "who": "JAKE",
+  "text": "I lose on the hill because I have legs made of noodles.",
+  "scene": 3,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 20,
+  "who": "JAKE",
+  "text": "Ten out of ten landing!",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 21,
+  "who": "MIA",
+  "text": "Four minutes. A turtle did it in three.",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 22,
+  "who": "JAKE",
+  "text": "I'm the support team! Support is slow!",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 23,
+  "who": "MIA",
+  "text": "Gear down! Easy gear!",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 24,
+  "who": "REX",
+  "text": "Nice antique! Does it come with a museum?",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 25,
+  "who": "NEV",
+  "text": "What if I come in last? In front of the whole school?",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 26,
+  "who": "MIA",
+  "text": "Then you come in last on a bike you fixed yourself. That's still cool.",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 27,
+  "who": "JAKE",
+  "text": "And if you win, I want one ride on the spaceship. Just one.",
+  "scene": 4,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 28,
+  "who": "REX",
+  "text": "The course goes around Miller's Pond. But there's a dirt path straight through the woods.",
+  "scene": 5,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 29,
+  "who": "BROCK",
+  "text": "Isn't that\u2026 cheating?",
+  "scene": 5,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 30,
+  "who": "REX",
+  "text": "It's called being smart. Nobody watches the woods.",
+  "scene": 5,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 31,
+  "who": "DASH",
+  "text": "Smart. Super smart.",
+  "scene": 5,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 32,
+  "who": "BO",
+  "text": "Welcome to the Maple Hill Fun Day Bike Race! Twelve riders! One trophy! And one very shiny bike!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 33,
+  "who": "BO",
+  "text": "In lane one, Rex, undefeated, and he wants you to know it! Lane four, Mia. She fixes bikes and she rides them! Lane six, Jake. He\u2026 brought snacks! And lane twelve, Nev, on a bike older than me!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 34,
+  "who": "JAKE",
+  "text": "Hey. Noodle legs. We got this.",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 35,
+  "who": "LANE",
+  "text": "Riders ready\u2026 go!",
+  "scene": 6,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 36,
+  "who": "BO",
+  "text": "Oh no, Nev is off to a slow start! Very slow! Is he\u2026 moving?",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 37,
+  "who": "NEV",
+  "text": "Come on, Grandpa. Don't quit on me now.",
+  "scene": 7,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 38,
+  "who": "MIA",
+  "text": "Nev! Remember!",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 39,
+  "who": "NEV",
+  "text": "Easy gear!",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 40,
+  "who": "BO",
+  "text": "Would you look at that! Nev is climbing like a mountain goat! A mountain goat on a vintage bicycle!",
+  "scene": 7,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 41,
+  "who": "REX",
+  "text": "Ow\u2026 my ankle. Hey! Brock! Dash! Help!",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 42,
+  "who": "NEV",
+  "text": "If I stop now, I lose. But nobody else can see him.",
+  "scene": 8,
+  "thought": true,
+  "recording": false
+ },
+ {
+  "i": 43,
+  "who": "BO",
+  "text": "Nev is going the wrong way?!",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 44,
+  "who": "NEV",
+  "text": "You okay?",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 45,
+  "who": "REX",
+  "text": "Why\u2026 why did you come back?",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 46,
+  "who": "NEV",
+  "text": "Because you were stuck. That's it.",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 47,
+  "who": "MARSHAL",
+  "text": "I got him, kid. Go! Go!",
+  "scene": 8,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 48,
+  "who": "MIA",
+  "text": "Nev! Fast gear! Now!",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 49,
+  "who": "NEV",
+  "text": "Big gear front, small gear back. Let's fly.",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 50,
+  "who": "BO",
+  "text": "Unbelievable! Nev is passing riders like they're standing still! There goes Kai! There goes Zoe! There goes Jake, who is eating a sandwich!",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 51,
+  "who": "JAKE",
+  "text": "Go, go, go!",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 52,
+  "who": "BO",
+  "text": "It's Brock! It's Nev! Brock! Nev! It's\u2026",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 53,
+  "who": "BO",
+  "text": "The camera says\u2026 by half a wheel\u2026 Nev wins!",
+  "scene": 9,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 54,
+  "who": "LANE",
+  "text": "This year's champion, Nev! The Thunderbolt X is yours!",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 55,
+  "who": "REX",
+  "text": "Doctor Lane\u2026 I took the shortcut through the woods. I should be disqualified. And\u2026 he came back for me.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 56,
+  "who": "LANE",
+  "text": "Then today we have two winners. One who rode the fastest\u2026 and one who told the truth.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 57,
+  "who": "REX",
+  "text": "Thanks. For real.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 58,
+  "who": "NEV",
+  "text": "Next year, no shortcuts. Just you, me, and the hill.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 59,
+  "who": "REX",
+  "text": "Deal. And next year\u2026 I'm learning about gears.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 60,
+  "who": "MIA",
+  "text": "I give lessons. Five dollars.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 61,
+  "who": "JAKE",
+  "text": "So\u2026 about that one ride on the spaceship?",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 62,
+  "who": "NEV",
+  "text": "Go for it.",
+  "scene": 10,
+  "thought": false,
+  "recording": false
+ },
+ {
+  "i": 63,
+  "who": "NEV",
+  "text": "Would you have turned back, or kept racing? Tell us in the comments.",
+  "scene": 11,
+  "thought": false,
+  "recording": false
+ }
+]

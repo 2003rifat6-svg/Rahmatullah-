@@ -8,7 +8,14 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const M = (c, r = .7, x = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, ...x });
 const part = (parent, geo, mat, p, s, rot) => { const m = new THREE.Mesh(geo, mat); if (p) m.position.copy(p); if (s) m.scale.set(...s); if (rot) m.rotation.set(...rot); m.castShadow = true; parent.add(m); return m; };
 // head accessories (head radius .38, face looks +z)
-const ACC = {
+export const ACC = {
+  ponytail: (h, c) => { const m = M(c, .55); part(h, new THREE.SphereGeometry(.398, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.4), m, V(0, .012, -.01), [1.01, 1, 1.02]);
+    part(h, new THREE.SphereGeometry(1, 24, 12), m, V(.08, .27, .26), [.24, .07, .12], [.5, 0, -.35]); part(h, new THREE.SphereGeometry(.05, 12, 8), M('#e2483c', .5), V(0, .2, -.37));
+    const pt = part(h, new THREE.CapsuleGeometry(.085, .3, 6, 14), m, V(0, .04, -.46), null, [.55, 0, 0]); },
+  helmet: (h, c) => { const m = M(c, .3, { clearcoat: .9 }); part(h, new THREE.SphereGeometry(.415, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.25), m, V(0, .03, -.02), [1.02, 1.03, 1.05]);
+    for (let i = -1; i <= 1; i++) part(h, new THREE.BoxGeometry(.06, .03, .5), M('#2b2b33', .5), V(i * .14, .43 - Math.abs(i) * .03, -.02), null, [0, 0, -i * .3]);
+    part(h, new THREE.BoxGeometry(.5, .03, .14), m, V(0, .2, .4), null, [.3, 0, 0]); },
+  whistle: (h, c = '#c9ced6') => { part(h, new THREE.TorusGeometry(.26, .008, 6, 32), M('#e2483c', .6), V(0, -.42, .02), null, [Math.PI / 2 - .3, 0, 0]); part(h, new THREE.CylinderGeometry(.025, .025, .08, 12), M(c, .3, { metalness: .7 }), V(0, -.5, .26), null, [Math.PI / 2, 0, 0]); },
   cap: (h, c) => { const m = M(c, .7, { sheen: .4 }); part(h, new THREE.SphereGeometry(.392, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2.6), m);
     part(h, new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), m, V(0, .24, .27), [.2, .03, .2], [.38, 0, 0]); part(h, new THREE.SphereGeometry(.025, 12, 8), m, V(0, .392, 0)); },
   slick: (h, c) => { const m = M(c, .45, { clearcoat: .6 }); part(h, new THREE.SphereGeometry(.395, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2.9), m, V(0, .01, -.02), [1, .95, 1.03], [-.18, 0, 0]);
@@ -36,6 +43,16 @@ export const CAST = {
   judge: { rig: { hoodie: '#6a5a8a', shoe: '#2a2a2a', iris: '#2a2a3a', curl: false, pants: '#2f2f38' }, scale: 1.18, acc: [['bun', '#9a9a9a'], ['glasses', '#7a3a3a']], desc: 'science-fair judge, purple blazer, grey bun, red glasses' },
   ty: { rig: { hoodie: '#e8a33c', shoe: '#2b2b33', iris: '#3a2a1a', curl: false, pants: '#3f5a8a' }, acc: [['spiky', '#c9852f'], ['headphones', '#2b2b33']], desc: "Rex's friend, gossip, mustard hoodie, spiky ginger hair, headphones" },
   stranger: { rig: { hoodie: '#2a2a3e', shoe: '#111118', iris: '#222222', curl: false, pants: '#17171f', sleeveShade: .9 }, desc: 'unknown masked figure (second ghost), dark hoodie' },
+  mia: { rig: { hoodie: '#8a5cc9', shoe: '#f2d24a', iris: '#3a2a1a', curl: false, pants: '#2f4a7a' }, acc: [['ponytail', '#3a2416']], desc: "Nev's friend, smart girl who fixes bikes, purple hoodie, dark ponytail, yellow sneakers" },
+  brock: { rig: { hoodie: '#7a2e2e', shoe: '#1b1b22', iris: '#2a2a2a', curl: false, pants: '#3a3a44' }, scale: 1.1, acc: [['slick', '#c9a36a']], desc: "Rex's big sidekick, maroon hoodie, blond buzz" },
+  dash: { rig: { hoodie: '#2f8f8a', shoe: '#e9e9e9', iris: '#2a3a3a', curl: false, pants: '#1e1e24' }, scale: .96, acc: [['spiky', '#2a1d14']], desc: "Rex's skinny sidekick, teal hoodie, spiky dark hair" },
+  bo: { rig: { hoodie: '#d64545', shoe: '#f2f2f2', iris: '#2a2a2a', curl: false, pants: '#2a2a3a' }, scale: 1.2, acc: [['cap', '#1f3b5c'], ['whistle']], desc: 'Coach Bo, race announcer, red tracksuit, navy cap, whistle, megaphone' },
+  marshal: { rig: { hoodie: '#f08a24', shoe: '#3a2a1a', iris: '#2a2a2a', curl: false, pants: '#3a4450' }, scale: 1.18, acc: [['cap', '#f2d24a']], desc: 'race marshal, orange safety vest, yellow cap' },
+  zoe: { rig: { hoodie: '#e86aa0', shoe: '#ffffff', iris: '#3a2a1a', curl: false, pants: '#3f5a8a' }, acc: [['bun', '#2a1d14']], desc: 'racer, pink hoodie, bun' },
+  leo: { rig: { hoodie: '#4f7fd6', shoe: '#2b2b33', iris: '#2a2a2a', curl: false, pants: '#2a2a3a' }, acc: [['spiky', '#e0b030']], desc: 'racer, blue hoodie, spiky blond' },
+  sam: { rig: { hoodie: '#6aa84f', shoe: '#2b2b33', iris: '#2a2a2a', curl: false, pants: '#4a4036' }, acc: [['slick', '#6b3f22']], desc: 'racer, green hoodie' },
+  kai: { rig: { hoodie: '#f2d24a', shoe: '#2b2b33', iris: '#2a2a2a', curl: false, pants: '#2f4a7a' }, acc: [['slick', '#111118']], desc: 'racer, yellow hoodie, black hair' },
+  ruby: { rig: { hoodie: '#c9402e', shoe: '#ffffff', iris: '#3a2a1a', curl: false, pants: '#2a2a3a' }, acc: [['long', '#b5553f']], desc: 'racer, red hoodie, long auburn hair' },
   gus: { rig: { hoodie: '#5f7a8c', shoe: '#2a2a2a', iris: '#2a2a2a', curl: false, pants: '#3a4450', sleeveShade: .9 }, scale: 1.18, acc: [['janitorCap', '#3f5566'], ['mustache', '#8a8a8a']], desc: 'Gus, night janitor, blue-grey work shirt, flat cap, grey mustache' },
 };
 export function makeCast(scene, names) {

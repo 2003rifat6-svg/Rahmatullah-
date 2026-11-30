@@ -4,7 +4,7 @@
 //   const r = b.place(pathPoint, yaw, dist, { gear: 2 }) -> sets wheels/cranks, returns { crank, pos, yaw }
 //   applyPose(rig, ridePose(r.crank, { lean, stand }), { pos: r.pos, yaw: r.yaw, look })
 import * as THREE from 'three';
-import { STAND } from './anim.js';
+import { STAND, applyPose } from './anim.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const M = (c, r = .5, x = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, ...x });
 export const BIKE = { wheelR: .27, rearZ: -.5, frontZ: .52, axleY: .27, crankY: .22, crankL: .085, seat: V(0, .53, -.15), grip: V(.23, .9, .4) };
@@ -19,13 +19,15 @@ function wheel(mat, rim, spokeM) {
   const rr = new THREE.Mesh(new THREE.TorusGeometry(R - .03, .012, 8, 40), rim); rr.rotation.y = Math.PI / 2; g.add(rr);
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .09, 14), rim); hub.rotation.z = Math.PI / 2; g.add(hub);
   const sp = new THREE.Group(); g.add(sp); g.userData.spin = sp;
+  const blur = new THREE.Mesh(new THREE.CircleGeometry(R - .035, 32), new THREE.MeshBasicMaterial({ color: spokeM.color, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  blur.rotation.y = Math.PI / 2; g.add(blur); g.userData.blur = blur;      // speed blur disc: fades in as the spokes fade out
   for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, s = new THREE.Mesh(new THREE.BoxGeometry(.012, R - .04, .035), spokeM);   // 5 thick cartoon spokes (read as motion, few strobe artefacts)
     s.position.set(0, Math.cos(a) * (R - .04) / 2, Math.sin(a) * (R - .04) / 2); s.rotation.x = a; sp.add(s); }
   return g;
 }
 export function makeBike({ frame = '#2f6fd6', tyre = '#26262c', seat = '#2b2b33', grip = '#2b2b33', old = false } = {}) {
   const root = new THREE.Group(), fm = M(frame, old ? .75 : .35, old ? {} : { clearcoat: .7 }), tm = M(tyre, .85), rim = M(old ? '#8c7f70' : '#c9ced6', .35, { metalness: .6 });
-  const W = { rear: wheel(tm, rim, fm), front: wheel(tm, rim, fm) };
+  const spM = M(frame, .4, { transparent: true }), W = { rear: wheel(tm, rim, spM), front: wheel(tm, rim, spM) };
   W.rear.position.set(0, BIKE.axleY, BIKE.rearZ); W.front.position.set(0, BIKE.axleY, BIKE.frontZ); root.add(W.rear, W.front);
   const C = V(0, BIKE.crankY, 0), S = V(0, .49, -.12), H = V(0, .64, .37), Hl = V(0, .57, .39), RA = V(0, BIKE.axleY, BIKE.rearZ), FA = V(0, BIKE.axleY, BIKE.frontZ);
   for (const s of [-1, 1]) { root.add(tube(C.clone().setX(s * .03), RA.clone().setX(s * .045), .016, fm), tube(S.clone().setX(s * .02), RA.clone().setX(s * .045), .014, fm), tube(H.clone().add(V(s * .03, -.06, .01)), FA.clone().setX(s * .045), .017, fm)); }
@@ -41,10 +43,13 @@ export function makeBike({ frame = '#2f6fd6', tyre = '#26262c', seat = '#2b2b33'
     const p = new THREE.Mesh(new THREE.BoxGeometry(.09, .018, .05), M('#2b2b33', .7)); p.position.set(s * .045, -BIKE.crankL, 0); arm.add(p); arm.userData.pedal = p; }
   root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   // place along a path: dist (m) drives wheel spin and crank (gear = wheel turns per crank turn)
-  const place = (pos, yaw, dist, { gear = 2.2, roll = 0, coast = false, crank0 = 0 } = {}) => {
-    root.position.copy(pos); root.rotation.set(0, yaw, 0); root.rotateZ(roll);
+  // speed (m/s) only drives the motion blur; crankA overrides the crank angle (callers that change gear integrate it themselves)
+  const place = (pos, yaw, dist, { gear = 2.2, roll = 0, pitch = 0, coast = false, crank0 = 0, crankA = null, speed = 3 } = {}) => {
+    root.position.copy(pos); root.rotation.set(0, yaw, 0); root.rotateX(-pitch); root.rotateZ(roll);
     const wa = dist / BIKE.wheelR; W.rear.userData.spin.rotation.x = wa; W.front.userData.spin.rotation.x = wa;
-    const ca = coast ? crank0 : crank0 + wa / gear; crank.rotation.x = ca;
+    const bl = Math.min(1, Math.max(0, (speed - 3.5) / 4)); spM.opacity = 1 - .75 * bl; spM.depthWrite = bl < .5;
+    for (const w of [W.rear, W.front]) w.userData.blur.material.opacity = .28 * bl;
+    const ca = crankA != null ? crankA : coast ? crank0 : crank0 + wa / gear; crank.rotation.x = ca;
     return { crank: ca, pos: pos.clone(), yaw, roll };
   };
   return { root, place, wheels: W, crank };
@@ -65,4 +70,27 @@ export function ridePose(a, { lean = 0, stand = 0, effort = 1, oneHand = null } 
   }
   if (oneHand) p.arms[oneHand.k] = oneHand.arm;   // e.g. a wave or a point while riding
   return p;
+}
+
+// Speed plan -> distance + crank angle as pure functions of t. keys: [[t, speed m/s, gear], ...] (linear between keys;
+// gear = wheel turns per pedal turn: ~1.1 easy/climb, ~2.2 normal, ~3.2 fast/downhill). Integrated once at 240 Hz.
+export function rideTrack(keys, { s0 = 0, t0 = 0, t1 = null, crank0 = 0 } = {}) {
+  const T1 = t1 ?? keys[keys.length - 1][0], dt = 1 / 240, n = Math.ceil((T1 - t0) / dt) + 2, S = new Float64Array(n), C = new Float64Array(n), Vv = new Float64Array(n);
+  const at = (t, j) => { if (t <= keys[0][0]) return keys[0][j]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [a, b] = [keys[i - 1], keys[i]], k = (t - a[0]) / (b[0] - a[0] || 1), e = k * k * (3 - 2 * k); return a[j] + (b[j] - a[j]) * e; } return keys[keys.length - 1][j]; };
+  S[0] = s0; C[0] = crank0; Vv[0] = at(t0, 1);
+  for (let i = 1; i < n; i++) { const t = t0 + (i - .5) * dt, v = at(t, 1), g = at(t, 2); S[i] = S[i - 1] + v * dt; C[i] = C[i - 1] + (g > 0 ? v * dt / BIKE.wheelR / g : 0); Vv[i] = v; }
+  return t => { const u = Math.max(0, Math.min(n - 1.001, (t - t0) / dt)), i = Math.floor(u), f = u - i; return { s: S[i] + (S[i + 1] - S[i]) * f, crank: C[i] + (C[i + 1] - C[i]) * f, v: Vv[i] }; };
+}
+// Put a rider on a bike in one call. pitch > 0 = nose up (climbing). Rider and bike pitch/roll together about the bike origin.
+export function rideAlong(rig, bike, { pos, yaw, dist, speed = 3, crankA = null, pitch = 0, roll = 0, look = null, lean = 0, stand = 0, effort = 1, oneHand = null, headYaw = 0 }) {
+  const r = bike.place(pos, yaw, dist, { speed, crankA, pitch, roll });
+  applyPose(rig, ridePose(r.crank, { lean, stand, effort, oneHand }), { pos, yaw, look, headYaw });
+  rig.root.rotateX(-pitch); rig.root.rotateZ(roll); return r;
+}
+// Standing astride the bike (start line / chatting): feet on the ground either side, hands on the grips.
+export function straddlePose({ lean = .12, oneHand = null } = {}) {
+  const p = STAND(); p.hipsOff = V(0, -.02, -.16); p.lean = lean;
+  p.legs.L = { t: V(.24, .14, -.12), toe: 0 }; p.legs.R = { t: V(-.24, .14, -.12), toe: 0 };
+  for (const [k, s] of [['L', 1], ['R', -1]]) p.arms[k] = { t: V(s * BIKE.grip.x, BIKE.grip.y + .025, BIKE.grip.z - .02), pole: V(s * 1.1, .7, -.5), f: V(s * .1, 0, 1), b: V(0, 1, 0), shape: 'fist' };
+  if (oneHand) p.arms[oneHand.k] = oneHand.arm; return p;
 }

@@ -1,0 +1,15 @@
+import * as THREE from 'three';
+import { studio } from '../studio.js';
+import { garage, lightGarage } from '../env_garage.js';
+import { makeCast } from '../cast.js';
+import { makeBike, ridePose } from '../bike.js';
+import { STAND, idle, applyPose } from '../anim.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const st = studio(1920, 1080, { set: 'none' }); const { scene } = st;
+const G = garage(scene); lightGarage(st, scene); const Z = G.zones;
+const C = makeCast(scene, ['nev', 'mia', 'jake', 'mom']); const bk = makeBike({ frame: '#4f7fb0', old: true }); scene.add(bk.root); bk.place(Z.bike, Math.PI / 2, 0); G.sheet.visible = false;
+const put = (c, x, z, yaw) => applyPose(c, idle(STAND(), 1, x), { pos: V(x, 0, z), yaw, look: Z.bike.clone().add(V(0, 1, 0)) });
+put(C.nev, -.9, .4, 2.4); put(C.mia, 1.4, .3, -2.4); put(C.jake, -1.8, 1.4, 2.6); put(C.mom, .4, 1.6, 3.4);
+const VIEWS = { wide: [V(0, 1.6, 4.6), V(0, .9, -1), 50], door: [V(-2.5, 1.3, -2.4), V(1, 1, 3.4), 50], bike: [V(.3, 1.0, 1.4), Z.bike.clone().add(V(0, .5, 0)), 42] };
+window.shot = v => { const [c, t, f] = VIEWS[v]; st.look(c, t, f); st.composer.render(); return st.renderer.domElement.toDataURL('image/jpeg', .88); };
+window.ready = true;
