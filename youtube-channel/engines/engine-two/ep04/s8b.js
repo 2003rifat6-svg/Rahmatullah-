@@ -1,12 +1,12 @@
 // Ep4 scene 8b — HALLWAY, night (button). The Echo Box clicks on by itself; at the far end of the hall a second white mask appears.
 // Nev (thought): "Wait. That one's not mine."
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines, nightFace } from './ep.js';
 import { STAND, G, withArms, ease, smooth } from '../anim.js';
 import { blendShot } from '../camera.js';
 import { echoBox, ghostMask, nightMode } from '../props.js';
 const D = await loadScene('8b'), { L, TL } = D;
 const S = setupScene({ loc: 'hallway', cast: ['nev', 'stranger'], crowd: null }); const { cast: C } = S;
-nightMode(S.st, S.scene, { level: 1.4 }); const mNev = ghostMask(C.nev); mNev.setOn(false); const mStr = ghostMask(C.stranger);
+nightMode(S.st, S.scene, { level: 1.4 }); nightFace(S); const mNev = ghostMask(C.nev); mNev.setOn(false); const mStr = ghostMask(C.stranger);
 const box = echoBox(); box.position.set(2.8, .52, -1.85); box.rotation.y = .3; S.scene.add(box);
 const NP = V(2.3, 0, -.9), NY = -Math.PI / 2 + .75, SP = V(-5.4, 0, -.2), SY = Math.PI / 2 - .12, T_BOX = 1.2, T_APPEAR = 2.3;
 const A = { nev: actor(D, 'NEV', { seed: 1, t0: 0, t1: TL.dur, energy: .6, scriptWins: [[T_BOX, TL.dur + 1, () => withArms(STAND(), G.hold(1), G.hold(-1)), .4, .1]] }), str: actor(D, 'STRANGER', { seed: 21, t0: 0, t1: TL.dur, energy: .4, scriptWins: [[T_APPEAR + .8, TL.dur + 1, () => ({ ...STAND(), tilt: .3, nod: .05 }), .8, .1]] }) };
@@ -28,4 +28,4 @@ window.frame = (t, q) => {
   perform(C.nev, A.nev, t, { pos: NP, yaw: NY, look: lookN(t), gaze: lookN(t), expr: exprTrack(E.nev, t) });
   perform(C.stranger, A.str, t, { pos: SP, yaw: SY, look: lookS(t), gaze: lookS(t), expr: exprTrack(E.str, t) });
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a)))); S.look(cam.pos, cam.tgt, cam.fov); return S.render(q, t); };
-window.shot = v => window.frame(+v); window.ready = true; window.DUR = TL.dur;
+window.shot = v => window.frame(+v); window.ready = true; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

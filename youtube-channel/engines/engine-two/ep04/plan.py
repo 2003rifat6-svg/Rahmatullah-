@@ -42,11 +42,14 @@ def mix(n, T):
         for at in np.arange(a0, a1, every):
             m = int(.09 * SR); q = np.arange(m) / SR; e = np.exp(-q * (70 if soft else 55)); sc = lp(rng.normal(0, 1, m) * np.exp(-q * 80), 12)
             put((np.sin(2 * np.pi * (90 - 300 * q) * q) * e * .5 + sc * .35) * g * (0.7 if soft else 1), at)
-    def crowd(a0, a1, g=.03):
-        m = int((a1 - a0) * SR); put(lp(rng.normal(0, 1, m), 9) * g * np.minimum(1, np.arange(m) / (.3 * SR)), a0)
-    def clap(a0, a1, g=.12):
+    def crowd(a0, a1, g=.03, tail=0.):
+        m = int((a1 - a0) * SR); e = np.minimum(1, np.arange(m) / (.3 * SR))
+        if tail: e = e * np.clip((m - np.arange(m)) / (tail * SR), 0, 1)
+        put(lp(rng.normal(0, 1, m), 9) * g * e, a0)
+    def clap(a0, a1, g=.12, tail=0.):
         for at in np.arange(a0, a1, .045):
-            m = int(.012 * SR); put(rng.normal(0, 1, m) * np.exp(-np.arange(m) / (.003 * SR)) * g * rng.uniform(.3, 1), at + rng.uniform(0, .03))
+            m = int(.012 * SR); k = 1. if not tail else float(np.clip((a1 - at) / tail, 0, 1)) ** 1.5   # tail: applause thins out and dies away naturally
+            put(rng.normal(0, 1, m) * np.exp(-np.arange(m) / (.003 * SR)) * g * k * rng.uniform(.3, 1), at + rng.uniform(0, .03))
     R = T['room']
     if R == 'class': out += lp(rng.normal(0, 1, N), 40) * .007 + np.sin(2 * np.pi * 120 * t) * .0012                       # hum of the lights
     if R == 'cafeteria':                                                                                                     # lunchroom murmur + cutlery
@@ -74,13 +77,16 @@ def mix(n, T):
         if sx.startswith('applause7'):
             ln = T['lines']; end38 = ln['38']['speechEnd'] if '38' in ln else 0; end47 = ln['47']['speechEnd'] if '47' in ln else T['dur'] - 4
             if sx == 'applause7': clap(end38 + .2, end38 + 2.4, .09)
-            if sx == 'applause7b': clap(end47 + .3, T['dur'] - .3, .12); crowd(end47 + .3, T['dur'], .03)
+            if sx == 'applause7b': clap(end47 + .3, T['dur'] - .2, .12, tail=2.2); crowd(end47 + .3, T['dur'] - .2, .03, tail=2.4)
         if sx == 'gasp7':
             t43 = T['lines']['43']['speechEnd']; m = int(.6 * SR); q = np.arange(m) / SR; put(lp(rng.normal(0, 1, m), 7) * np.sin(np.pi * q / .6) * .06, t43 + .5)
     for k, v in T['lines'].items():
         x = load(L[k]['file'], 'highpass=f=450,lowpass=f=3000,acompressor=threshold=-18dB:ratio=6,volume=1.3' if L[k].get('recording') else None)
         if L[k]['thought']:   # inner voice: closer, softer, a short airy tail
             x = x * .85; tail = np.convolve(x, np.exp(-np.arange(int(.08 * SR)) / (.03 * SR)) * .12, 'full')[:len(x) + int(.08 * SR)]; x = np.pad(x, (0, len(tail) - len(x))) + tail
+        if n == '7' and not L[k].get('recording'):   # outdoor fair: Lane -13 dB vs Rex/Park -20..-24 dB -> bring every line to the same speech level
+            act = x[np.abs(x) > .02]; cur = 20 * np.log10(np.sqrt(np.mean(act ** 2)) + 1e-9); g = 10 ** ((-18.5 - cur) / 20); g = float(np.clip(g, .4, 2.2)); g = min(g, .92 / max(np.abs(x).max(), 1e-6)); x = x * g
+            print('  s7 line', k, L[k]['who'], 'level', round(cur, 1), '-> gain', round(20 * np.log10(g), 1), 'dB')
         put(x, v['start'])
     os.makedirs('audio', exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', f'audio/s{n}_raw.wav'], input=out.tobytes(), check=True)

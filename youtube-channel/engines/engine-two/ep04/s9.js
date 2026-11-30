@@ -1,6 +1,6 @@
 // Ep4 scene 9 — END CARD, schoolyard golden hour. Nev asks the question to the viewers; Nev + Jake stay on the LEFT third so the
 // right side is free for YouTube end-screen elements (video + subscribe), added at assembly. 13 s hold after the line.
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines, clearView } from './ep.js';
 import { STAND, G, withArms, ease } from '../anim.js';
 import { blendShot } from '../camera.js';
 import { lightOutdoorSunset } from '../env_schoolyard.js';
@@ -14,10 +14,11 @@ const A = { nev: actor(D, 'NEV', { seed: 1, t0: 0, t1: TL.dur, moods: { 52: 'exc
   jake: actor(D, 'JAKE', { seed: 5, t0: 0, t1: TL.dur, scriptWins: [[L(52).speechEnd + .9, L(52).speechEnd + 3.9, () => withArms(STAND(), G.wave(1), null), .4, .5]] }) };
 const lookN = lookTrack(t => t > L(52).start - .3 ? CAMP.clone().lerp(V(-3, 1.6, -3), .1) : head(JP).lerp(CAMP, .5)), lookJ = lookTrack(t => t > L(52).speechEnd + .5 ? CAMP : head(NP).lerp(CAMP, .5));
 const E = { nev: [[0, EXPR.happy], [L(52).start, EXPR.happy], [L(52).speechEnd, EXPR.smug]], jake: [[0, EXPR.happy], [L(52).speechEnd, EXPR.happy]] };
+clearView(S, [S.crowd]);
 window.frame = (t, q) => {
   perform(C.nev, A.nev, t, { pos: NP, yaw: NY, look: lookN(t), gaze: lookN(t), expr: exprTrack(E.nev, t) });
   perform(C.jake, A.jake, t, { pos: JP, yaw: JY, look: lookJ(t), gaze: lookJ(t), expr: exprTrack(E.jake, t) });
   S.crowd.update(t, { heroes: [NP, JP], clear: 3 });
   const k = ease(Math.min(1, t / TL.dur)); const cam = blendShot({ pos: V(-3.0, 1.6, -1.6), tgt: V(-1.8, 1.4, -6.3), fov: 36 }, { pos: V(-3.0, 1.6, -2.3), tgt: V(-1.7, 1.4, -6.3), fov: 35 }, k);
   S.look(cam.pos, cam.tgt, cam.fov); return S.render(q, t); };
-window.shot = v => window.frame(+v); window.ready = true; window.DUR = TL.dur;
+window.shot = v => window.frame(+v); window.ready = true; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

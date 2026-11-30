@@ -1,6 +1,6 @@
 // Ep4 scene 3 — CAFETERIA, next day. Ty spreads the rumour that Nev moved away; Jake doesn't buy it; Rex plays sad.
 // The whole lunchroom starts whispering (seated extras turn to each other / toward Jake as the rumour spreads).
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, faceDot, auditLines, clearView } from './ep.js';
 import { STAND, G, withArms, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 import { LOCATIONS } from '../locations.js';
@@ -36,15 +36,16 @@ const Pd = (p, t, f) => ({ pos: p, tgt: t, fov: f }), push = (a, b, k) => blendS
 const SH = [
   [0, 2.4, 'est', k => push(Pd(V(5.6, 2.9, 4.4), V(-.6, .9, -.4), 46), Pd(V(5.0, 2.6, 3.8), V(-.6, 1.0, -.2), 44), k)],
   [2.4, L(15).start, 'two', k => push(shot('two', C.ty, C.jake, { side: 1 }), shot('two', C.ty, C.jake, { side: 1, push: .3 }), k)],
-  [L(15).start, L(16).start, 'cuJ', k => push(shot('closeup', C.jake, C.ty, { side: 1 }), shot('closeup', C.jake, C.ty, { side: 1, push: .12 }), k)],
-  [L(16).start, L(17).start, 'cuT', k => push(shot('closeup', C.ty, C.jake, { side: 1 }), shot('closeup', C.ty, C.jake, { side: 1, push: .12 }), k)],
+  [L(15).start, L(16).start, 'cuJ', k => push(shot('closeup', C.jake, C.ty, { side: 1, push: -2.20 }), shot('closeup', C.jake, C.ty, { side: 1, push: -2.08 }), k)],
+  [L(16).start, L(17).start, 'cuT', k => push(shot('closeup', C.ty, C.jake, { side: 1, push: -2.20 }), shot('closeup', C.ty, C.jake, { side: 1, push: -2.08 }), k)],
   [L(17).start, L(18).start, 'rexMed', k => push(shot('medium', C.rex, C.jake, { side: 1 }), shot('medium', C.rex, C.jake, { side: 1, push: .2 }), k)],
-  [L(18).start, L(19).start, 'jakeOts', k => push(shot('closeup', C.jake, C.rex, { side: 1 }), shot('closeup', C.jake, C.rex, { side: 1, push: .12 }), k)],
-  [L(19).start, L(19).speechEnd + .4, 'rexCu', k => push(shot('closeup', C.rex, C.jake, { side: 1 }), shot('closeup', C.rex, C.jake, { side: 1, push: .12 }), k)],
+  [L(18).start, L(19).start, 'jakeOts', k => push(shot('closeup', C.jake, C.rex, { side: 1, push: -2.20 }), shot('closeup', C.jake, C.rex, { side: 1, push: -2.08 }), k)],
+  [L(19).start, L(19).speechEnd + .4, 'rexCu', k => push(shot('closeup', C.rex, C.jake, { side: 1, push: -2.20 }), shot('closeup', C.rex, C.jake, { side: 1, push: -2.08 }), k)],
   [L(19).speechEnd + .4, TL.dur + 1, 'whisper', k => push(Pd(V(.6, 2.2, 3.4), V(-.4, 1.0, .2), 44), Pd(V(1.6, 2.9, 4.4), V(-.4, .9, .2), 50), k)],
 ];
 const shotAt = t => SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
 window.checks = [];
+clearView(S, [S.crowd, crowd]);
 window.frame = (t, q) => {
   perform(C.ty, A.ty, t, { pos: TP, yaw: TY, look: lookT(t), gaze: lookT(t), expr: exprTrack(E.ty, t) });
   perform(C.jake, A.jake, t, { pos: JP, yaw: JY, look: lookJ(t), gaze: lookJ(t), expr: exprTrack(E.jake, t) });
@@ -52,8 +53,8 @@ window.frame = (t, q) => {
   crowd.update(t, { heroes: [TP, JP, RP] });
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a)))); S.look(cam.pos, cam.tgt, cam.fov);
   const subj = { two: [C.ty, C.jake], cuJ: [C.jake, C.ty], cuT: [C.ty, C.jake], rexMed: [C.rex, C.jake], jakeOts: [C.jake, C.rex], rexCu: [C.rex, C.jake] }[name];
-  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]) });
+  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]), fd: faceDot(subj[0], camera) });
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.__C = C; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

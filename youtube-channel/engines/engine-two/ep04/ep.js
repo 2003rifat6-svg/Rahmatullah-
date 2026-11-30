@@ -25,12 +25,16 @@ export function actor(D, voice, { seed = 1, scriptWins = [], moods = {}, skipBea
   const ends = other.flatMap(k => phraseEnds(D.LN[k].words).map(x => x + D.L(k).start));
   const busy = [...plan.map(([a, b]) => [a - .1, b + .1]), ...scriptWins.map(([a, b]) => [a - .2, b + .2])];
   const fid = fidgets(seed, t0, t1, { busy }), life = bodyLife(seed, t0, t1);
+  // listeners are never statues: while someone else speaks, extra gentle glances / leans / tilts / breaths (Ep4 correction)
+  const listenWin = other.map(k => [D.L(k).speechStart, D.L(k).speechEnd]), life2 = bodyLife(seed + 17, t0, t1), life3 = bodyLife(seed + 41, t0, t1);
+  const listening = t => !(typeof window !== 'undefined' && window.NOLISTEN) && listenWin.some(([a, b]) => t > a + .5 && t < b);
   const alive = fn => tt => idle(fn(tt), tt, seed, .8 * energy);
   const raw = windowed(windowed(windowed(t => idle(STAND(), t, seed, energy), fid.map(([a, b, fn, fi, fo]) => [a, b, alive(fn), fi, fo])), plan.map(([a, b, fn]) => [a, b, alive(fn), .25, .3])),
     scriptWins.map(([a, b, fn, fi, fo]) => [a, b, alive(fn), fi, fo]));
   const pose = t => { const p = raw(t), a = speakerAccent(bs, 0, t), l = listenerAccent(ends, 0, t, { strength: .9 }); p.nod = (p.nod || 0) + a.nod + l.nod; p.tilt = (p.tilt || 0) + l.tilt * .6;
     const d = life(t); p.headYaw = (p.headYaw || 0) + d.headYaw; p.lean = (p.lean || 0) + d.lean; p.nod += d.nod; p.tilt += d.tilt; p.breath = (p.breath || 0) + d.breath;
     if (d.stepZ || d.stepLift) { const Lg = p.legs[d.foot]; if (Lg && Lg.t) { p.legs = { ...p.legs, [d.foot]: { ...Lg, t: Lg.t.clone().add(V(0, d.stepLift, d.stepZ)) } }; p.hipsOff = p.hipsOff.clone().add(V(0, 0, d.hipZ)); } }
+    if (listening(t)) { const e = life2(t), f = life3(t); p.headYaw += (e.headYaw + f.headYaw) * 1.1; p.lean += (e.lean + f.lean) * 1.5; p.tilt += (e.tilt + f.tilt) * 1.4; p.nod += (e.nod + f.nod) * 1.5; p.breath += e.breath + f.breath; }
     return p; };
   return { lip, bs, ends, pose, blink: makeBlink(seed + 3), brow: t => speakerAccent(bs, 0, t).brow, sac: t => saccade(t, seed + 5) };
 }
@@ -45,5 +49,43 @@ export function perform(rig, A, t, { pos, yaw, look, gaze, expr, mouthOverride, 
   applyPose(rig, A[key](t), { pos, yaw, look });
   const s = A.sac(t), g = rig.gazeAt(gaze); const m = mouthOverride ? mouthOverride(A.lip(t)) : A.lip(t);
   rig.setFace({ expr: browUp(expr, A.brow(t)), mouth: m, blink: A.blink(t), gaze: [g[0] + s[0] * .35, g[1] + s[1] * .35] });
+}
+// how much the speaker's face points at the camera (1 = straight at it, < .45 = mouth hard to see)
+export const faceDot = (rig, cam) => { const q = new THREE.Quaternion(); rig.head.getWorldQuaternion(q); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(q), d = cam.position.clone().sub(rig.headCenter()).normalize(); return +f.dot(d).toFixed(2); };
+
+// per-line audit: at the middle of every spoken line, is the speaker in frame, big enough, facing the camera and not covered by another head?
+export function auditLines(D, C, camera, frame) {
+  const KEY = { NEV: 'nev', JAKE: 'jake', REX: 'rex', TY: 'ty', MOM: 'mom', PARK: 'teacher', LANE: 'judge', GUS: 'janitor' }, out = [];
+  for (const k of D.ids) { const e = D.LN[k]; if (e.thought) continue; const rig = C[KEY[e.who]]; if (!rig) { out.push({ line: +k, who: e.who, note: 'no rig' }); continue; }
+    const t = (D.TL.lines[k].speechStart + D.TL.lines[k].speechEnd) / 2; frame(t, .2); camera.updateMatrixWorld();
+    const h = rig.headCenter(), c = h.clone().project(camera), top = h.clone().add(V(0, rig.R, 0)).project(camera), bot = h.clone().add(V(0, -rig.R, 0)).project(camera);
+    let occl = 0, n = 0; const ray = new THREE.Ray();
+    for (const [nm, o] of Object.entries(C)) { if (o === rig || !o.headCenter) continue; const hb = o.headCenter(), s = new THREE.Sphere(hb, o.R);
+      for (let i = 0; i < 5; i++) { const p = h.clone().add(V(((i % 3) - 1) * rig.R * .5, (i > 2 ? -1 : 0) * rig.R * .5, 0)); ray.origin.copy(camera.position); ray.direction.copy(p.clone().sub(camera.position).normalize());
+        const hit = ray.intersectSphere(s, new THREE.Vector3()); if (hit && hit.distanceTo(camera.position) < p.distanceTo(camera.position) - rig.R * .6) occl++; if (i === 0) n++; } }
+    const hh = +(Math.abs(top.y - bot.y) / 2).toFixed(2), fd = faceDot(rig, camera), inF = Math.abs(c.x) < .85 && c.y > -.9 && c.y < .85 && c.z < 1;
+    const flags = []; if (!inF) flags.push('OUT_OF_FRAME'); if (hh < .13) flags.push('TOO_SMALL'); if (hh > .72) flags.push('TOO_BIG'); if (fd < .45) flags.push('FACE_AWAY'); if (occl > 0) flags.push('BLOCKED');
+    out.push({ line: +k, who: e.who, t: +t.toFixed(1), x: +c.x.toFixed(2), y: +c.y.toFixed(2), headH: hh, fd, flags: flags.join(',') || 'ok' }); }
+  return out;
+}
+
+// night-scene face readability (Ep4 correction): a soft cool fill that follows the camera (faces + eyes stay readable) and a warm rim
+// from behind-above (separates heads from the dark wall). Pure function of the camera, so every frame stays deterministic.
+export function nightFace(S, { fill = .3, rim = .38 } = {}) {
+  const scene = S.scene || S.st.scene, f = new THREE.DirectionalLight('#a9b8ff', fill), r = new THREE.DirectionalLight('#ffb98a', rim);
+  scene.add(f, f.target, r, r.target); const orig = S.look;
+  S.look = (pos, tgt, fov) => { orig(pos, tgt, fov); const cam = S.st.camera, fwd = cam.getWorldDirection(new THREE.Vector3()), up = V(0, 1, 0), right = new THREE.Vector3().crossVectors(fwd, up).normalize();
+    f.position.copy(cam.position).addScaledVector(up, 1.2).addScaledVector(right, -.8); f.target.position.copy(cam.position).addScaledVector(fwd, 3);
+    r.position.copy(cam.position).addScaledVector(fwd, 9).addScaledVector(up, 3.5).addScaledVector(right, 1.5); r.target.position.copy(cam.position).addScaledVector(fwd, 2); };
+}
+
+// keep close-ups clean: crowd extras that sit very near the lens, or between the lens and the subject, are hidden for that frame
+// (camera culling). Pure function of the camera.
+export function clearView(S, crowds, { near = 3.2, line = .6 } = {}) {
+  const orig = S.look, hp = new THREE.Vector3(), tmp = new THREE.Vector3();
+  S.look = (pos, tgt, fov) => { orig(pos, tgt, fov); const seg = new THREE.Line3(pos.clone(), tgt.clone()), close = pos.distanceTo(tgt) < 7, dT = pos.distanceTo(tgt);
+    for (const c of crowds) for (const a of c.agents) { const x = a.x; x.root.visible = true; x.head.getWorldPosition(hp); const d = pos.distanceTo(hp);
+      seg.closestPointToPoint(hp, true, tmp); const onLine = close && tmp.distanceTo(hp) < line && pos.distanceTo(tmp) < dT - .35;
+      if ((close && d < near) || onLine) { x.root.visible = false; x.blob.visible = false; } } };
 }
 export { setupScene, V };

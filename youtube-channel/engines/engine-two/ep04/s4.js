@@ -1,6 +1,6 @@
 // Ep4 scene 4 — KITCHEN, evening. Nev walks in; Mom (at the stove) tells him the school called: his project was handed in by
 // "a boy named Rex", and they think he moved away. Nev's inner voice works out what happened and what he needs: proof.
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines } from './ep.js';
 import { STAND, G, withArms, walkPose, makeWalk, turnSteps, lerpPose, smooth, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 const D = await loadScene('4'), { L, W, TL } = D;
@@ -51,4 +51,4 @@ window.frame = (t, q) => {
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

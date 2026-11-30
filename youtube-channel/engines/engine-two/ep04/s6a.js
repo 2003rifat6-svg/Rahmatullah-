@@ -1,6 +1,6 @@
 // Ep4 scene 6a — SCHOOLYARD (front plaza), next morning. Ty spreads the ghost rumour (Gus quit); Jake: "a ghost that only walks past
 // Mr. Park's room? Weird ghost." Students stream into school behind them; a few listeners lean in.
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines, clearView } from './ep.js';
 import { STAND, G, withArms, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 import { lightOutdoorDay } from '../env_schoolyard.js';
@@ -28,6 +28,7 @@ const SH = [
 ];
 const shotAt = t => SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
 window.checks = [];
+clearView(S, [S.crowd]);
 window.frame = (t, q) => {
   perform(C.ty, A.ty, t, { pos: TP, yaw: TY, look: lookT(t), gaze: lookT(t), expr: exprTrack(E.ty, t) });
   perform(C.jake, A.jake, t, { pos: JP, yaw: JY, look: lookJ(t), gaze: lookJ(t), expr: exprTrack(E.jake, t) });
@@ -38,4 +39,4 @@ window.frame = (t, q) => {
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

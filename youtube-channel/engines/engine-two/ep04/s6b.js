@@ -1,12 +1,12 @@
 // Ep4 scene 6b — SCHOOL HALLWAY, night. The Ghost (Nev in the white mask) walks past the lockers; Jake, hiding, grabs its sleeve.
 // Mask off: "Nev?!". They decide: don't steal the box back — let it talk, Friday, in front of the whole school.
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, faceDot, auditLines, nightFace } from './ep.js';
 import { STAND, G, withArms, walkPose, makeWalk, lerpPose, smooth, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 import { ghostMask, nightMode } from '../props.js';
 const D = await loadScene('6b'), { L, W, TL } = D;
 const S = setupScene({ loc: 'hallway', cast: ['nev', 'jake'], crowd: null }); const { cast: C } = S, camera = S.st.camera;
-nightMode(S.st, S.scene, { level: 1.45 }); const mask = ghostMask(C.nev);
+nightMode(S.st, S.scene, { level: 1.45 }); nightFace(S); const mask = ghostMask(C.nev);
 const N0 = V(-5.2, 0, -1.0), N1 = V(.9, 0, -1.0), JP = V(1.85, 0, -1.2), JY = -Math.PI / 2 + .55, NY = Math.PI / 2 - .6, WY = Math.PI / 2;
 const T_WALK = [.5, 3.5], walk = makeWalk(N0, N1, T_WALK[0], T_WALK[1], { stride: .42 });
 const AUD = V(.2, 1.5, 4.2), head = p => p.clone().add(V(0, 1.55, 0));
@@ -29,13 +29,13 @@ const SH = [
   [0, 1.9, 'walkA', k => Pd(V(-1.2, 1.1, 2.6).lerp(V(-.2, 1.1, 2.6), k), V(-2.6, 1.3, -1.0).lerp(V(-.6, 1.3, -1.0), k), 40)],
   [1.9, 3.4, 'jakeHide', k => push(Pd(V(3.2, 1.45, .9), V(1.85, 1.35, -1.3), 34), Pd(V(2.8, 1.45, .7), V(1.85, 1.35, -1.3), 31), k)],
   [3.4, l32, 'grab', k => push(Pd(V(-.4, 1.4, 1.4), V(1.4, 1.3, -1.1), 36), Pd(V(.1, 1.4, 1.2), V(1.4, 1.3, -1.1), 34), k)],
-  [l32, l33 - .05, 'cuJ0', k => push(shot('closeup', C.jake, C.nev, { side: 1 }), shot('closeup', C.jake, C.nev, { side: 1, push: .1 }), k)],
-  [l33 - .05, l34, 'cuN0', k => push(shot('closeup', C.nev, C.jake, { side: 1 }), shot('closeup', C.nev, C.jake, { side: 1, push: .1 }), k)],
+  [l32, l33 - .05, 'cuJ0', k => push(shot('two', C.nev, C.jake, { side: 1, push: .6 }), shot('two', C.nev, C.jake, { side: 1, push: .9 }), k)],
+  [l33 - .05, l34, 'cuN0', k => push(shot('two', C.nev, C.jake, { side: 1, push: .8, height: .05 }), shot('two', C.nev, C.jake, { side: 1, push: 1.1, height: .05 }), k)],
   [l34, l34 + 3.2, 'two', k => push(shot('two', C.nev, C.jake, { side: 1 }), shot('two', C.nev, C.jake, { side: 1, push: .3 }), k)],
-  [l34 + 3.2, l35, 'cuJ', k => push(shot('closeup', C.jake, C.nev, { side: 1 }), shot('closeup', C.jake, C.nev, { side: 1, push: .12 }), k)],
-  [l35, l35 + 2.4, 'cuN', k => push(shot('closeup', C.nev, C.jake, { side: 1 }), shot('closeup', C.nev, C.jake, { side: 1, push: .12 }), k)],
+  [l34 + 3.2, l35, 'cuJ', k => push(shot('ots', C.jake, C.nev, { side: 1 }), shot('ots', C.jake, C.nev, { side: 1, push: .3 }), k)],
+  [l35, l35 + 2.4, 'cuN', k => push(shot('ots', C.nev, C.jake, { side: 1 }), shot('ots', C.nev, C.jake, { side: 1, push: .3 }), k)],
   [l35 + 2.4, l36, 'medN', k => push(shot('medium', C.nev, C.jake, { side: 1 }), shot('medium', C.nev, C.jake, { side: 1, push: .25 }), k)],
-  [l36, l37, 'cuJ2', k => push(shot('reaction', C.jake, C.nev, { side: 1 }), shot('reaction', C.jake, C.nev, { side: 1, push: .1 }), k)],
+  [l36, l37, 'cuJ2', k => push(shot('ots', C.jake, C.nev, { side: 1 }), shot('ots', C.jake, C.nev, { side: 1, push: .3 }), k)],
   [l37, TL.dur + 1, 'out', k => push(shot('two', C.nev, C.jake, { side: 1 }), shot('two', C.nev, C.jake, { side: 1, push: -.9, height: .35 }), k)],
 ];
 const shotAt = t => SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
@@ -46,8 +46,8 @@ window.frame = (t, q) => {
   perform(C.jake, A.jake, t, { pos: JP, yaw: jakeYaw(t), look: lookJ(t), gaze: lookJ(t), expr: exprTrack(E.jake, t), poseFn: jakePoseFn });
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a)))); S.look(cam.pos, cam.tgt, cam.fov);
   const subj = { cuJ0: [C.jake, C.nev], cuN0: [C.nev, C.jake], two: [C.nev, C.jake], cuJ: [C.jake, C.nev], cuN: [C.nev, C.jake], medN: [C.nev, C.jake], cuJ2: [C.jake, C.nev], out: [C.nev, C.jake] }[name];
-  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]) });
+  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]), fd: faceDot(subj[0], camera) });
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.__C = C; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

@@ -1,5 +1,5 @@
 // Ep4 scene 2 — CLASSROOM, afternoon. Mr. Park explains how sound is recorded; Nev shows Jake the Echo Box; Rex watches.
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, faceDot, auditLines, clearView } from './ep.js';
 import { STAND, G, withArms, smooth, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 import { echoBox } from '../props.js';
@@ -38,25 +38,26 @@ const Pd = (p, t, f) => ({ pos: p, tgt: t, fov: f }), push = (a, b, k) => blendS
 const SH = [
   [0, 2.2, 'est', k => push(Pd(V(-4.3, 2.9, 3.7), V(-.5, 1.1, -1.6), 44), Pd(V(-4.0, 2.7, 3.3), V(-.6, 1.15, -1.7), 42), k)],
   [2.2, 7.4, 'park', k => { const h = C.teacher.headCenter(); return push(Pd(V(1.0, 1.7, .2), h.clone().add(V(0, -.22, 0)), 30), Pd(V(.85, 1.7, -.15), h.clone().add(V(0, -.2, 0)), 28), k); }],
-  [7.4, 11.6, 'classwide', k => push(Pd(V(1.0, 1.45, 3.7), V(-.6, 1.25, -2.3), 38), Pd(V(.8, 1.4, 3.2), V(-.6, 1.25, -2.3), 37), k)],
+  [7.4, 11.6, 'parkL', k => { const h = C.teacher.headCenter(); return push(Pd(V(-3.2, 1.65, .3), h.clone().add(V(0, -.3, 0)), 34), Pd(V(-3.0, 1.65, .1), h.clone().add(V(0, -.28, 0)), 32), k); }],
   [11.6, L(4).start - .2, 'boxIn', k => push(Pd(BOX.clone().add(V(.55, .32, .75)), BOX.clone().add(V(0, .1, 0)), 30), Pd(BOX.clone().add(V(.45, .27, .6)), BOX.clone().add(V(0, .1, 0)), 28), k)],
   [L(4).start - .2, L(5).start, 'two', k => push(shot('two', C.nev, C.jake, { side: 1 }), shot('two', C.nev, C.jake, { side: 1, push: .3 }), k)],
   [L(5).start, L(6).start, 'otsJ', k => { const n = C.nev.headCenter(), j = C.jake.headCenter(); return push(Pd(n.clone().add(V(-.75, .08, 1.25)), j.clone().add(V(.15, -.2, 0)), 30), Pd(n.clone().add(V(-.65, .08, 1.1)), j.clone().add(V(.15, -.18, 0)), 28), k); }],
   [L(6).start, W(6, 'moves') - .1, 'medN', k => push(shot('medium', C.nev, C.jake, { side: 1 }), shot('medium', C.nev, C.jake, { side: 1, push: .2 }), k)],
-  [W(6, 'moves') - .1, W(6, 'like') + .2, 'boxWave', k => push(Pd(BOX.clone().add(V(-.2, .65, 1.5)), BOX.clone().add(V(.4, .35, 0)), 40), Pd(BOX.clone().add(V(-.1, .6, 1.25)), BOX.clone().add(V(.4, .35, 0)), 37), k)],
+  [W(6, 'moves') - .1, W(6, 'like') + .2, 'boxWave', k => push(Pd(V(-.6, 1.55, 3.3), V(-1.7, 1.1, .4), 38), Pd(V(-.7, 1.5, 3.0), V(-1.7, 1.1, .4), 36), k)],
   [W(6, 'like') + .2, L(7).start, 'two2', k => push(shot('two', C.nev, C.jake, { side: 1, push: -.2 }), shot('two', C.nev, C.jake, { side: 1, push: .1 }), k)],
-  [L(7).start, L(8).start, 'cuJ', k => push(shot('closeup', C.jake, C.nev, { side: 1 }), shot('closeup', C.jake, C.nev, { side: 1, push: .1 }), k)],
-  [L(8).start, L(9).start, 'cuN', k => push(shot('closeup', C.nev, C.jake, { side: 1 }), shot('closeup', C.nev, C.jake, { side: 1, push: .1 }), k)],
-  [L(9).start, L(10).start, 'cuJ2', k => push(shot('reaction', C.jake, C.nev, { side: 1 }), shot('reaction', C.jake, C.nev, { side: 1, push: .1 }), k)],
+  [L(7).start, L(8).start, 'cuJ', k => push(shot('closeup', C.jake, C.nev, { side: 1, push: -2.20 }), shot('closeup', C.jake, C.nev, { side: 1, push: -2.10 }), k)],
+  [L(8).start, L(9).start, 'cuN', k => push(shot('closeup', C.nev, C.jake, { side: 1, push: -2.20 }), shot('closeup', C.nev, C.jake, { side: 1, push: -2.10 }), k)],
+  [L(9).start, L(10).start, 'cuJ2', k => push(shot('reaction', C.jake, C.nev, { side: 1, push: -2.20 }), shot('reaction', C.jake, C.nev, { side: 1, push: -2.10 }), k)],
   [L(10).start, L(11).start - .3, 'park2', k => { const h = C.teacher.headCenter(); return push(Pd(V(.9, 1.75, -.2), h.clone().add(V(0, -.25, 0)), 32), Pd(V(.7, 1.75, -.5), h.clone().add(V(0, -.22, 0)), 30), k); }],
   [L(11).start - .3, L(12).start - .2, 'thought', k => { const h = C.nev.headCenter(); return push(Pd(h.clone().add(V(1.55, .05, 1.75)), h.clone().add(V(0, -.02, 0)), 28), Pd(h.clone().add(V(1.3, .05, 1.5)), h.clone().add(V(0, 0, 0)), 27), k); }],
   [L(12).start - .2, L(13).start, 'rex', k => { const h = C.rex.headCenter(); return push(Pd(h.clone().add(V(-1.9, .25, .45)), h.clone().add(V(0, -.3, 0)), 36), Pd(h.clone().add(V(-1.7, .25, .4)), h.clone().add(V(0, -.28, 0)), 34), k); }],
-  [L(13).start, L(13).speechEnd + .6, 'jakeBack', k => push(shot('reaction', C.jake, C.nev, { side: 1 }), shot('reaction', C.jake, C.nev, { side: 1, push: .1 }), k)],
+  [L(13).start, L(13).speechEnd + .6, 'jakeBack', k => push(shot('reaction', C.jake, C.nev, { side: 1, push: -2.20 }), shot('reaction', C.jake, C.nev, { side: 1, push: -2.10 }), k)],
   [L(13).speechEnd + .6, TL.dur - 1.1, 'rexStare', k => { const h = C.rex.headCenter(); return push(Pd(h.clone().add(V(-1.7, .2, .35)), h.clone().add(V(0, -.05, 0)), 34), Pd(h.clone().add(V(-1.5, .18, .3)), h.clone().add(V(0, -.04, 0)), 32), k); }],
   [TL.dur - 1.1, TL.dur + 1, 'boxEnd', k => push(Pd(BOX.clone().add(V(.5, .25, .6)), BOX.clone().add(V(0, .1, 0)), 30), Pd(BOX.clone().add(V(.35, .2, .45)), BOX.clone().add(V(0, .1, 0)), 26), k)],
 ];
 const shotAt = t => SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
 window.checks = [];
+clearView(S, [S.crowd]);
 window.frame = (t, q) => {
   perform(C.teacher, A.park, t, { pos: PP, yaw: PY, look: lookP(t), gaze: lookP(t), expr: exprTrack(E.park, t) });
   perform(C.nev, A.nev, t, { pos: NP, yaw: NY, look: lookN(t), gaze: lookN(t), expr: exprTrack(E.nev, t) });
@@ -65,8 +66,8 @@ window.frame = (t, q) => {
   box.setLed(t > W(6, 'wakes'));
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a)))); S.look(cam.pos, cam.tgt, cam.fov);
   const subj = { otsJ: [C.jake, C.nev], cuJ: [C.jake, C.nev], cuJ2: [C.jake, C.nev], jakeBack: [C.jake, C.nev], cuN: [C.nev, C.jake], medN: [C.nev, C.jake], two: [C.nev, C.jake], two2: [C.nev, C.jake], thought: [C.nev, null], park: [C.teacher, null], park2: [C.teacher, null], rex: [C.rex, null], rexStare: [C.rex, null] }[name];
-  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]) });
+  if (subj) window.checks.push({ t: +t.toFixed(2), shot: name, ...frameCheck(camera, subj[0], subj[1]), fd: faceDot(subj[0], camera) });
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.__C = C; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

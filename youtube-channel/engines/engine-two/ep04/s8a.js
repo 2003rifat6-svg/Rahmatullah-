@@ -1,6 +1,6 @@
 // Ep4 scene 8a — SCHOOLYARD at sunset. Rex asks why Nev didn't expose him sooner; Nev: "I'd rather have a rival than an enemy";
 // Jake jokes about the ghost thing and laughs (real laugh audio drives his body).
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines, clearView } from './ep.js';
 import { STAND, G, withArms, ease } from '../anim.js';
 import { shot, blendShot, frameCheck } from '../camera.js';
 import { lightOutdoorSunset } from '../env_schoolyard.js';
@@ -34,6 +34,7 @@ const SH = [
 ];
 const shotAt = t => SH.find(s => t >= s[0] && t < s[1]) || SH[SH.length - 1];
 window.checks = [];
+clearView(S, [S.crowd]);
 window.frame = (t, q) => {
   perform(C.rex, A.rex, t, { pos: RP, yaw: RY, look: lookR(t), gaze: lookR(t), expr: exprTrack(E.rex, t) });
   perform(C.nev, A.nev, t, { pos: NP, yaw: NY, look: lookN(t), gaze: lookN(t), expr: exprTrack(E.nev, t) });
@@ -45,4 +46,4 @@ window.frame = (t, q) => {
   return S.render(q, t); };
 window.shot = v => window.frame(+v); window.ready = true;
 window.checkAll = () => JSON.stringify(SH.map(([a, b, n]) => { window.frame(a + (b - a) * .5, .2); return [n, +a.toFixed(1), window.checks.at(-1)]; }));
-window.DUR = TL.dur;
+window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;

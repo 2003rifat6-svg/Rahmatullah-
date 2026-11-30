@@ -4,7 +4,10 @@
 import json, subprocess, sys, os, re, numpy as np
 SR = 48000; L = json.load(open('lines.json')); TL = json.load(open('timeline.json')); rng = np.random.default_rng(404)
 ORDER = ['1', 'card', '2', '3', '4', '5', '6a', '6b', '7', '8a', '8b', '9']
-CARD = 2.6
+CARD = 2.1
+TRIM = {'1': 1.6, '9': 2.9}          # seconds cut from the end of a scene (quiet tail before the card / static end card)
+FIN = {'9': .8}; FOUT = {'8b': .8}      # slower fades for the night -> day change (default .3 s)
+DN = lambda n, T: round((T[n]['dur'] - TRIM.get(n, 0)) * 30) / 30
 MUS = {'1': 'sneak', '2': 'play', '3': 'gossip', '4': 'kitchen', '5': 'sneak', '6a': 'play', '6b': 'sneak', '7': 'fair', '8a': 'warm', '8b': 'sting', '9': 'warm'}
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 def lp(x, k):   # O(n) moving average (cumulative sum), same length
@@ -67,12 +70,12 @@ def music(style, dur, extra=None):
     return out / max(1e-9, np.abs(out).max())
 def load(fn): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(np.float64)
 def scene_audio(n):
-    T = TL[n]; N = int(round(T['dur'] * 30)) / 30; N = int(N * SR); base = load(f'audio/s{n}_raw.wav')[:N]; base = np.pad(base, (0, N - len(base)))
+    T = TL[n]; N = int(DN(n, TL) * SR); base = load(f'audio/s{n}_raw.wav')[:N]; base = np.pad(base, (0, N - len(base)))
     extra = T['lines']['47']['speechEnd'] + .3 if n == '7' else None
     m = music(MUS[n], N / SR, extra); duck = np.ones(N)
     for k, v in T['lines'].items(): a, b = int((v['speechStart'] - .12) * SR), int((v['speechEnd'] + .25) * SR); duck[max(0, a):b] = .30
     duck = lp(duck, int(.25 * SR)); m = m * duck * .13
-    fade = int(.3 * SR); x = base + m[:N]; x[:fade] *= np.linspace(0, 1, fade); x[-fade:] *= np.linspace(1, 0, fade); return x
+    fi, fo = int(FIN.get(n, .3) * SR), int(FOUT.get(n, .3) * SR); x = base + m[:N]; x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo); return x
 def build_audio():
     parts = []
     for n in ORDER:
@@ -93,7 +96,7 @@ def build_audio():
     print('audio ok; total', round(len(x) / SR, 2), 's, gain', round(g, 2), 'dB')
 def offsets():
     off = {}; t = 0.0
-    for n in ORDER: off[n] = t; t += CARD if n == 'card' else round(TL[n]['dur'] * 30) / 30
+    for n in ORDER: off[n] = t; t += CARD if n == 'card' else DN(n, TL)
     return off, t
 def build_srt():
     off, tot = offsets(); cues = []; idx = 1
@@ -123,19 +126,19 @@ FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def build_video():
     off, tot = offsets(); inputs = []; fc = []; k = 0
     for n in ORDER:
-        d = CARD if n == 'card' else round(TL[n]['dur'] * 30) / 30
+        d = CARD if n == 'card' else DN(n, TL)
         if n == 'card': inputs += ['-f', 'lavfi', '-i', f'color=c=black:s=1920x1080:r=30:d={d}']
         else: inputs += ['-i', f'render/s{n}.mkv']
-        flt = f'[{k}:v]setpts=N/30/TB,fps=30,format=yuv420p'
+        flt = f'[{k}:v]setpts=N/30/TB,fps=30,trim=end={d:.4f},setpts=PTS-STARTPTS,format=yuv420p'
         if n == 'card': flt += f",drawtext=fontfile={FONT}:text='3 DAYS EARLIER':fontsize=96:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2:alpha='min(1,t/0.6)*min(1,({d}-t)/0.5)'"
         else:
             if n in LABELS: lab, a, b = LABELS[n]; flt += f",drawtext=fontfile={FONT}:text='{lab}':fontsize=50:fontcolor=white:x=60:y=48:box=1:boxcolor=black@0.5:boxborderw=16:enable='between(t,{a},{b})'"
             if n == '9':   # end card: guide boxes for the YouTube end-screen elements (right side), logo, labels
-                flt += (f",drawbox=x=1090:y=170:w=720:h=405:color=white@0.9:t=4:enable='gte(t,3.0)',drawbox=x=1370:y=640:w=210:h=210:color=white@0.9:t=4:enable='gte(t,3.0)'"
-                        f",drawtext=fontfile={FONT}:text='WATCH NEXT':fontsize=40:fontcolor=white:x=1090:y=118:enable='gte(t,3.0)':box=1:boxcolor=black@0.45:boxborderw=10"
-                        f",drawtext=fontfile={FONT}:text='SUBSCRIBE':fontsize=38:fontcolor=white:x=1372:y=596:enable='gte(t,3.0)':box=1:boxcolor=black@0.45:boxborderw=10"
-                        f",drawtext=fontfile={FONT}:text='BREVANE':fontsize=64:fontcolor=#ffd166:x=60:y=48:box=1:boxcolor=black@0.45:boxborderw=14:enable='gte(t,2.0)'")
-            flt += f',fade=t=in:st=0:d=0.3,fade=t=out:st={d - .3:.3f}:d=0.3'
+                flt += (f",drawbox=x=1090:y=170:w=720:h=405:color=white@0.9:t=4:enable='gte(t,2.3)',drawbox=x=1370:y=640:w=210:h=210:color=white@0.9:t=4:enable='gte(t,2.3)'"
+                        f",drawtext=fontfile={FONT}:text='WATCH NEXT':fontsize=40:fontcolor=white:x=1090:y=118:enable='gte(t,2.3)':box=1:boxcolor=black@0.45:boxborderw=10"
+                        f",drawtext=fontfile={FONT}:text='SUBSCRIBE':fontsize=38:fontcolor=white:x=1372:y=596:enable='gte(t,2.3)':box=1:boxcolor=black@0.45:boxborderw=10"
+                        f",drawtext=fontfile={FONT}:text='BREVANE':fontsize=64:fontcolor=#ffd166:x=60:y=48:box=1:boxcolor=black@0.45:boxborderw=14:enable='gte(t,1.5)'")
+            flt += f',fade=t=in:st=0:d={FIN.get(n, .3)},fade=t=out:st={d - FOUT.get(n, .3):.3f}:d={FOUT.get(n, .3)}'
         fc.append(flt + f'[v{k}]'); k += 1
     fc.append(''.join(f'[v{i}]' for i in range(k)) + f'concat=n={k}:v=1:a=0[v]')
     cmd = ['ffmpeg', '-nostdin', '-y', '-v', 'error', *inputs, '-i', 'audio/ep4_final.wav', '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', f'{k}:a', '-r', '30', '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'Brevane_04_Ghost.mp4']

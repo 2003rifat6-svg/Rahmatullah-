@@ -1,12 +1,12 @@
 // Ep4 scene 5 — CLASSROOM at night. Nev, in the white mask, sneaks in to check on the Echo Box (its red LED is still on). Gus's flashlight
 // sweeps the door window: "Hello? I can hear you breathing!" Nev freezes. All Nev lines are his inner voice (no lip movement).
-import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V } from './ep.js';
+import { loadScene, actor, perform, exprTrack, lookTrack, setupScene, EXPR, V, auditLines, nightFace } from './ep.js';
 import { STAND, G, withArms, walkPose, makeWalk, turnSteps, lerpPose, smooth, ease } from '../anim.js';
 import { shot, blendShot } from '../camera.js';
 import { echoBox, ghostMask, flashlight, nightMode } from '../props.js';
 const D = await loadScene('5'), { L, TL } = D;
 const S = setupScene({ loc: 'classroom', cast: ['nev', 'gus'], crowd: null }); const { cast: C } = S;
-nightMode(S.st, S.scene, { level: 1.3 }); const mask = ghostMask(C.nev); mask.setOn(false); const fl = flashlight(S.scene, { intensity: 50, angle: .28 });
+nightMode(S.st, S.scene, { level: 1.3 }); nightFace(S); const mask = ghostMask(C.nev); mask.setOn(false); const fl = flashlight(S.scene, { intensity: 50, angle: .28 });
 const box = echoBox(); box.position.set(-2.15, .78, .55); box.rotation.y = .5; S.scene.add(box);
 const N0 = V(4.2, 0, -1.6), N1 = V(-.6, 0, .0), NY = Math.PI / 2 + .2, GP = V(4.65, 0, -1.7), GY = -Math.PI / 2 + .25;
 const tPut = L(25).start + .5, tDoor = L(28).start - .5;
@@ -40,4 +40,4 @@ window.frame = (t, q) => {
   perform(C.gus, A.gus, t, { pos: GP, yaw: GY, look: lookG(t), gaze: lookG(t), expr: exprTrack(E.gus, t), poseFn: gusPoseFn });
   const hand = C.gus.B.handR.getWorldPosition(V(0, 0, 0)); fl.visible = t > tDoor - .9; fl.aim(hand.clone().add(V(0, .03, -.06)), V(1.5 + Math.sin(t * 1.7) * 2.2, .9, -.2 + Math.cos(t * 1.3) * 1.4));
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a)))); S.look(cam.pos, cam.tgt, cam.fov); return S.render(q, t); };
-window.shot = v => window.frame(+v); window.ready = true; window.DUR = TL.dur;
+window.shot = v => window.frame(+v); window.ready = true; window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame)); window.DUR = TL.dur;
