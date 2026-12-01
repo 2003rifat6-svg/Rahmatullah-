@@ -81,7 +81,8 @@ window.frame = (t, q) => { const T = tau(t);
   confetti(t); crowd.update(t, { heroes: [] });
   const fp = C.nev.root.position; S.st.key.position.copy(fp).add(V(-14, 22, 16)); S.st.key.target.position.copy(fp);
   const [a, b, name, fn] = shotAt(t), cam = fn(Math.min(1, Math.max(0, (t - a) / (b - a))), t); S.look(cam.pos, cam.tgt, cam.fov);
+  if (window.THUMB) { const s0 = st('nev', t); S.look(loc(s0, .9, .55, 3.6), loc(s0, -.45, 1.35, 0), 44); }   // thumbnail framing: low, heads in the lower 2/3
   return S.render(q, t); };
-window.shot = v => window.frame(+v); window.ready = true; window.DUR = TL.dur;
+window.shot = v => { if (String(v).startsWith('th')) { window.THUMB = 1; return window.frame(+String(v).slice(2), .95); } return window.frame(+v); }; window.ready = true; window.DUR = TL.dur;
 window.dbg = () => JSON.stringify({ NS0, T_CROSS, T_GO, s: [0, 5, 10, 13.4, 15, 20, 22.5].map(t => [t, +TR.nev(t).s.toFixed(1), +TR.kai(t).s.toFixed(1), +TR.brock(t).s.toFixed(1)]) });
 window.audit = () => JSON.stringify(auditLines(D, C, S.st.camera, window.frame));
