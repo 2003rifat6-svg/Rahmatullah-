@@ -7,7 +7,7 @@ const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c
 export const POND = V(0, 0, 14), PR = 7.2;
 export const H = (x, z) => 3.8 * Math.exp(-(((x + 3) ** 2) / 90 + ((z + 11) ** 2) / 55));
 export function lightWinter(st, scene, focus, storm = 0) {
-  st.key.color.set('#e3ecff'); st.key.intensity = 2.7 - 1.2 * storm; st.key.position.copy(focus).add(V(-12, 20, 14)); st.key.target.position.copy(focus); scene.add(st.key.target);
+  st.key.color.set('#e3ecff'); st.key.intensity = 2.1 - 1.0 * storm; st.key.position.copy(focus).add(V(-12, 20, 14)); st.key.target.position.copy(focus); scene.add(st.key.target);
   Object.assign(st.key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 70 }); st.key.shadow.camera.updateProjectionMatrix(); st.key.shadow.bias = -.0006;
   st.lights.r1.color.set('#b8d0ff'); st.lights.r1.intensity = 1.0; st.lights.r1.position.copy(focus).add(V(12, 8, -10));
   st.lights.r2.color.set('#dbe8ff'); st.lights.r2.intensity = .5; st.lights.r2.position.copy(focus).add(V(0, -4, 6));
@@ -21,7 +21,7 @@ export function snowWorld(scene) {
   const dome = new THREE.Mesh(new THREE.SphereGeometry(170, 32, 16), new THREE.MeshBasicMaterial({ map: sky, side: THREE.BackSide, fog: false, toneMapped: false })); dome.position.y = -20; g.add(dome);
   const snowT = tex(512, 512, (c, w, h) => { c.fillStyle = '#9db4d6'; c.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { c.fillStyle = `rgba(${rnd() < .5 ? '235,243,255' : '120,145,185'},${.12 + rnd() * .2})`; c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 2); } }, [50, 50]);
   const gg = new THREE.PlaneGeometry(260, 260, 220, 220); gg.rotateX(-Math.PI / 2); { const a = gg.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, H(a.getX(i), a.getZ(i))); gg.computeVertexNormals(); }
-  add(gg, std('#ffffff', 1, { map: snowT }), 0, 0, 0, false);
+  add(gg, std('#c4cfe0', 1, { map: snowT }), 0, 0, 0, false);
   const ice = add(new THREE.CircleGeometry(PR, 64), new THREE.MeshPhysicalMaterial({ color: '#8fd0f0', roughness: .12, clearcoat: 1 }), POND.x, .05, POND.z, false); ice.rotation.x = -Math.PI / 2;
   const rim = add(new THREE.RingGeometry(PR, PR + .5, 64), std('#6f93bd', .9), POND.x, .045, POND.z, false); rim.rotation.x = -Math.PI / 2;
   for (let i = 0; i < 9; i++) { const a = rnd() * 6.28, r = rnd() * PR * .8, ln = add(new THREE.PlaneGeometry(.04, 1.2 + rnd() * 2), std('#e6f6ff', .3), POND.x + Math.cos(a) * r, .06, POND.z + Math.sin(a) * r, false); ln.rotation.x = -Math.PI / 2; ln.rotation.z = rnd() * 3; }

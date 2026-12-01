@@ -16,12 +16,12 @@ for (const n of NAMES) { const r = C[n], m = new THREE.MeshStandardMaterial({ co
   const p = new THREE.Mesh(new THREE.SphereGeometry(.085, 16, 12), new THREE.MeshStandardMaterial({ color: '#ffffff' })); p.position.set(0, .405, 0); r.head.add(p);
   const s = new THREE.Mesh(new THREE.TorusGeometry(.2, .075, 12, 28), new THREE.MeshStandardMaterial({ color: n === 'mia' ? '#c0392b' : '#f2f2f2', roughness: .95 })); s.rotation.x = Math.PI / 2; s.position.set(0, 0, .02); r.B.neck.add(s); [b, p, s].forEach(o => o.castShadow = true); }
 const T = k => L(k).speechStart, E = k => L(k).speechEnd, S0 = k => L(k).start;
-const IG = V(4.6, 0, 1.6), FP = V(3.2, 0, 5.2), PE = V(.4, 0, 12.4), SB0 = V(-.9, 0, 3.4), SP0 = V(-3.5, 0, -9.5), SHORE = V(0, 0, 5.4);
+const IG = V(4.6, 0, 1.6), FP = V(3.6, 0, 6.5), PE = V(.4, 0, 12.4), SB0 = V(-.9, 0, 3.4), SP0 = V(-3.5, 0, -9.5), SHORE = V(0, 0, 5.4);
 const tS0 = E(1) + .15, tS1 = S0(2) - .2, tSn0 = E(2) + .1, tSn1 = T(3) - .2, tB0 = E(4) + .05, tB1 = tB0 + .9, tStorm = S0(5) - 2, tSL0 = T(6) + .8, tSL1 = S0(8) - .05;
 const tRun0 = S0(9) - .3, tPull0 = T(15), tPull1 = S0(17) - .3, tBuild0 = T(18), tBuild1 = E(19), tSit = S0(21) - .2, tEnd = E(23) + .3, tSafe = E(17);
-const P0 = { nev: V(-1.2, 0, 3.6), jake: V(-2.9, 0, 3.2), mia: V(-2.0, 0, 4.6), rex: V(1.2, 0, 2.4) }, EDGE = V(.3, 0, 5.9);
+const P0 = { jake: V(-3.0, 0, 3.6), mia: V(-1.4, 0, 3.6), nev: V(.2, 0, 3.6), rex: V(1.8, 0, 3.6) }, EDGE = V(.3, 0, 5.9);
 const F = { nev: V(-1.5, 0, 4.3), jake: V(-.5, 0, 4.2), mia: V(.6, 0, 4.3), rex: V(1.7, 0, 4.2) };
-const BP = { nev: V(2.2, 0, 3.4), mia: V(3.6, 0, 4.7), jake: V(6.0, 0, 3.2), rex: V(5.4, 0, .9) }, SIT_P = { nev: V(2.0, 0, 5.1), jake: V(4.5, 0, 5.4), mia: V(3.2, 0, 6.3), rex: V(3.4, 0, 4.2) };
+const BP = { nev: V(2.2, 0, 3.4), mia: V(3.6, 0, 4.7), jake: V(6.0, 0, 3.2), rex: V(5.4, 0, .9) }, SIT_P = { nev: V(1.8, 0, 5.1), mia: V(3.0, 0, 5.1), rex: V(4.2, 0, 5.1), jake: V(5.4, 0, 5.1) };
 const mover = (init, segs) => { const ws = segs.map(([a, b, f, to]) => ({ a, b, f, to, w: makeWalk(f, to, a, b, { stride: .42 }) }));
   return t => { let pos = init.clone(), yaw = null, walking = false, w = null; for (const s of ws) { if (t >= s.b) pos = s.to.clone(); else if (t >= s.a) { w = s.w(t); pos = w.pos; yaw = w.yaw; walking = w.k > 0 && w.k < 1; break; } } return { pos, yaw, walking, w }; }; };
 const MV = { nev: mover(P0.nev, [[E(8) + .2, S0(9), P0.nev, V(-.9, 0, 4.4)], [E(11) + .1, S0(13) - .1, V(-.9, 0, 4.4), F.nev], [E(17) + .2, S0(18) + .6, F.nev, BP.nev], [E(20) + .1, S0(21) - .3, BP.nev, SIT_P.nev]]),
@@ -30,7 +30,7 @@ const MV = { nev: mover(P0.nev, [[E(8) + .2, S0(9), P0.nev, V(-.9, 0, 4.4)], [E(
   rex: mover(P0.rex, [[E(11) + .1, S0(13) - .1, P0.rex, F.rex], [E(17) + .2, S0(18) + .6, F.rex, BP.rex], [E(20) + .1, S0(21) - .3, BP.rex, SIT_P.rex]]) };
 const speaker = t => { const k = D.ids.find(k => t >= S0(k) - .1 && t <= E(k) + .25); return k ? { NEV: 'nev', JAKE: 'jake', MIA: 'mia', REX: 'rex' }[D.LN[k].who] : null; };
 const posNow = n => C[n].root.position;
-const focus = (n, t) => { const sp = speaker(t); if (t > tSit) return FP; if (t > S0(17) && t < tBuild1 + 1) return IG; if (t > S0(13) - .3 && t < S0(17)) return V(0, 0, 13); if (t > tSL0 && t < tSL1 + 1) return sledPos(t);
+const pos0x = 3.6; const focus = (n, t) => { const sp = speaker(t); if (t > tSit) return V(pos0x, 0, 9); if (t > S0(17) && t < tBuild1 + 1) return IG; if (t > S0(13) - .3 && t < S0(17)) return V(0, 0, 13); if (t > tSL0 && t < tSL1 + 1) return sledPos(t);
   if (sp && sp !== n) return posNow(sp); return n === 'jake' ? posNow('nev') : posNow('mia'); };
 function sledPos(t) { if (t < tS0) return SP0; if (t < tS1) { const u = smooth((t - tS0) / (tS1 - tS0)); return SP0.clone().lerp(SB0, Math.pow(u, 1.25)); } if (t < tSL0) return SB0;
   if (t < tSL1) { const k = (t - tSL0) / (tSL1 - tSL0); return SB0.clone().lerp(PE, k * k); } if (t < tPull0) return PE;
@@ -48,13 +48,13 @@ const EX = { nev: [[0, EXPR.happy], [tStorm + 1, EXPR.worried], [tSafe, EXPR.hap
   mia: [[0, EXPR.happy], [T(3), EXPR.worried], [S0(10), EXPR.angry], [S0(13), EXPR.think], [tSafe, EXPR.happy]], rex: [[0, EXPR.smug], [tStorm + 1, EXPR.worried], [S0(14), EXPR.happy], [tSafe, EXPR.happy]] };
 const LKT = Object.fromEntries(NAMES.map(n => [n, lookTrack(t => { if (t > tB0 - .6 && t < tB1 + .3 && n !== 'jake') return posNow('jake').clone().add(V(0, 1.5, 0)); return focus(n, t).clone().add(V(0, speaker(t) ? 1.3 : 1.0, 0)); })]));
 const hd = n => C[n].headCenter();
-const cu = (n, dx = .7, d = 2.5, up = .02) => k => { const y = C[n].root.rotation.y, f = V(Math.sin(y), 0, Math.cos(y)), sd = V(f.z, 0, -f.x), h = hd(n);
-  return blendShot({ pos: h.clone().addScaledVector(f, d).addScaledVector(sd, dx).add(V(0, up, 0)), tgt: h.clone().add(V(0, -.1, 0)), fov: 27 }, { pos: h.clone().addScaledVector(f, d * .86).addScaledVector(sd, dx * .85).add(V(0, up, 0)), tgt: h.clone().add(V(0, -.08, 0)), fov: 26 }, ease(k)); };
+const cu = (n, dx = .7, d = 4.4, up = 0) => k => { const h = hd(n), sg = dx >= 0 ? 1 : -1, tg = h.clone().add(V(0, -.1, 0));   // camera always on the +z side (the way everyone half-faces), long lens
+  return blendShot({ pos: h.clone().add(V(-sg * 1.1, up + .1, 4.4)), tgt: tg, fov: 20 }, { pos: h.clone().add(V(-sg * .9, up + .1, 3.8)), tgt: tg, fov: 19 }, ease(k)); };
 const Pd = (pos, tgt, fov) => ({ pos, tgt, fov }), push = (a, b, k) => blendShot(a, b, ease(k)), GC = () => V(0, 0, 0).add(posNow('nev')).add(posNow('jake')).add(posNow('mia')).add(posNow('rex')).multiplyScalar(.25);
 const SH = [
   [0, T(0), k => push(Pd(V(-6.5, 2.6, 10.5), V(-1.8, 1.1, 3.4), 44), Pd(V(-5.5, 2.3, 9.2), V(-1.8, 1.1, 3.4), 42), k)], [T(0), S0(1) - .1, cu('jake')], [S0(1) - .1, tS0 - .2, cu('nev')],
   [tS0 - .2, tS1 + .6, k => { const s = sledPos(tS0 + k * (tS1 - tS0)); return Pd(V(2.6, 1.5, -2.2), s.clone().add(V(0, .9, 0)), 40); }],
-  [tS1 + .6, S0(2) - .05, k => Pd(V(2.5, 1.3, 7), V(-1, 1, 3.5), 40)], [S0(2) - .05, tSn0 + .3, cu('rex', -.7)], [tSn0 + .3, S0(3) - .1, k => Pd(V(4.5, 1.6, 6.4), V(1.4, 1.2, 2.4), 40)],
+  [tS1 + .6, S0(2) - .05, k => Pd(V(2.5, 1.3, 7), V(-1, 1, 3.5), 40)], [S0(2) - .05, tSn0 + .3, cu('rex', -.7)], [tSn0 + .3, S0(3) - .1, k => Pd(V(5.5, 1.6, 7.4), V(2.6, 1.2, 2.8), 40)],
   [S0(3) - .1, S0(4) - .1, cu('mia', .5)], [S0(4) - .1, E(4) + .1, cu('jake')], [E(4) + .1, S0(5) - .1, k => { const m = posNow('jake').clone().lerp(posNow('nev'), .5); return Pd(V(m.x + .5, 1.6, m.z + 5.8), m.clone().add(V(0, 1.4, 0)), 36); }],
   [S0(5) - .1, S0(6) - .1, cu('nev')], [S0(6) - .1, tSL0 + 1.2, cu('mia', -.6)], [tSL0 + 1.2, S0(7) - .05, k => Pd(V(-2.5, 1.9, 2.4), sledPos(tSL0 + 1.5 + k).clone().add(V(0, .6, 0)), 38)],
   [S0(7) - .05, S0(8) - .05, cu('jake')], [S0(8) - .05, S0(9) - .05, k => Pd(V(-5, 1.8, 5.2), V(0, .5, 12), 40)], [S0(9) - .05, tRun0 + 1.5, cu('jake', .6, 2.9, .3)], [tRun0 + 1.5, S0(10) - .05, k => Pd(V(-2.6, 1.4, 2.8), EDGE.clone().add(V(0, 1.3, 0)), 36)],
@@ -69,11 +69,11 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), new THREE.Mes
 window.frame = (t, q) => {
   const sj = t >= tS0 && t < tS1, stormK = smooth((t - tStorm) / 4) * (t > tSafe ? 1 - .55 * smooth((t - tSafe) / 5) : 1);
   for (const n of NAMES) { const m = MV[n](t); let pos = m.pos.clone(), yaw; if (n === 'jake' && sj) { pos = sledPos(t).clone(); yaw = 0; }
-    pos.y = H(pos.x, pos.z) + (n === 'jake' && sj ? .05 : 0); const f = focus(n, t); yaw = yaw ?? (m.walking ? m.yaw : Math.atan2(f.x - pos.x, f.z - pos.z));
+    pos.y = H(pos.x, pos.z) + (n === 'jake' && sj ? .05 : 0); const f = focus(n, t); yaw = yaw ?? (m.walking ? m.yaw : (t > tSit ? 0 : Math.atan2(f.x - pos.x, f.z - pos.z) * .22));
     const lk = LKT[n](t); if (n === 'jake' && sj) { pos.y += 0; }
     perform(C[n], A[n], t, { pos, yaw, look: lk, gaze: lk, expr: exprTrack(EX[n], t), poseFn: n === 'jake' && sj ? (() => { const s = SIT(.16); s.arms = { L: { t: V(.38, 1.5, .1), pole: V(1, .5, -.2), f: V(0, 1, 0), b: V(0, 0, -1), shape: 'open' }, R: { t: V(-.38, 1.5, .1), pole: V(-1, .5, -.2), f: V(0, 1, 0), b: V(0, 0, -1), shape: 'open' } }; return s; }) : PF[n] }); }
   const sp = sledPos(t); W.sled.position.set(sp.x, H(sp.x, sp.z) + (sp.z > 6.8 ? .05 : .02), sp.z); W.sled.rotation.y = t > tSL0 && t < tSL1 ? .6 * ((t - tSL0) / (tSL1 - tSL0)) ** 2 : 0; W.basket.visible = t > tS1;
-  const sk = smooth((t - tSn0 + 3.4) / (tSn1 - tSn0 + 3.4)); W.snowman.position.set(2.2, H(2.2, 1.2), 1.2); W.snowman.scale.setScalar(Math.max(.001, t < S0(2) + .3 ? .001 : sk)); W.snowman.visible = t > S0(2) + .3;
+  const sk = smooth((t - tSn0 + 3.4) / (tSn1 - tSn0 + 3.4)); W.snowman.position.set(3.6, H(3.6, 2.2), 2.2); W.snowman.scale.setScalar(Math.max(.001, t < S0(2) + .3 ? .001 : sk)); W.snowman.visible = t > S0(2) + .3;
   const ik = smooth((t - tBuild0) / (tBuild1 - tBuild0)); W.igloo.position.copy(IG).setY(H(IG.x, IG.z)); W.igloo.scale.setScalar(Math.max(.001, ik)); W.igloo.visible = t > tBuild0;
   W.fire.position.copy(FP).setY(H(FP.x, FP.z)); const fo = t > tBuild1 + .3; W.fire.visible = fo; W.fireLight.intensity = fo ? 6 + Math.sin(t * 17) * 1.2 + Math.sin(t * 29) * .8 : 0; W.flame.scale.set(1 + Math.sin(t * 13) * .08, 1 + Math.sin(t * 21) * .15, 1);
   const hb = t > S0(14) + .5 && t < S0(18) + .3, a = V(0, 0, 0).add(posNow('jake')).add(posNow('mia')).multiplyScalar(.5).add(V(0, 1.0, .5)), b = sp.clone().add(V(0, .15, -.6)), dir = b.clone().sub(a);

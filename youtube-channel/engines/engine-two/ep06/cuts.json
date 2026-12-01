@@ -1,0 +1,146 @@
+{
+ "1": {
+  "file": "lines/L01.wav",
+  "who": "NEV",
+  "dur": 5.11,
+  "verified": true
+ },
+ "5": {
+  "file": "lines/L05.wav",
+  "who": "NEV",
+  "dur": 4.19,
+  "verified": true
+ },
+ "8": {
+  "file": "lines/L08.wav",
+  "who": "NEV",
+  "dur": 2.885,
+  "verified": true
+ },
+ "12": {
+  "file": "lines/L12.wav",
+  "who": "NEV",
+  "dur": 3.895,
+  "verified": true
+ },
+ "16": {
+  "file": "lines/L16.wav",
+  "who": "NEV",
+  "dur": 2.195,
+  "verified": true
+ },
+ "19": {
+  "file": "lines/L19.wav",
+  "who": "NEV",
+  "dur": 7.445,
+  "verified": true
+ },
+ "23": {
+  "file": "lines/L23.wav",
+  "who": "NEV",
+  "dur": 3.29,
+  "verified": true
+ },
+ "0": {
+  "file": "lines/L00.wav",
+  "who": "JAKE",
+  "dur": 6.1,
+  "verified": true
+ },
+ "4": {
+  "file": "lines/L04.wav",
+  "who": "JAKE",
+  "dur": 2.615,
+  "verified": true
+ },
+ "7": {
+  "file": "lines/L07.wav",
+  "who": "JAKE",
+  "dur": 3.41,
+  "verified": true
+ },
+ "9": {
+  "file": "lines/L09.wav",
+  "who": "JAKE",
+  "dur": 2.055,
+  "verified": true
+ },
+ "11": {
+  "file": "lines/L11.wav",
+  "who": "JAKE",
+  "dur": 1.985,
+  "verified": true
+ },
+ "15": {
+  "file": "lines/L15.wav",
+  "who": "JAKE",
+  "dur": 5.035,
+  "verified": true
+ },
+ "20": {
+  "file": "lines/L20.wav",
+  "who": "JAKE",
+  "dur": 5.12,
+  "verified": true
+ },
+ "3": {
+  "file": "lines/L03.wav",
+  "who": "MIA",
+  "dur": 4.795,
+  "verified": true
+ },
+ "6": {
+  "file": "lines/L06.wav",
+  "who": "MIA",
+  "dur": 2.79,
+  "verified": true
+ },
+ "10": {
+  "file": "lines/L10.wav",
+  "who": "MIA",
+  "dur": 4.87,
+  "verified": true
+ },
+ "13": {
+  "file": "lines/L13.wav",
+  "who": "MIA",
+  "dur": 5.63,
+  "verified": true
+ },
+ "17": {
+  "file": "lines/L17.wav",
+  "who": "MIA",
+  "dur": 5.805,
+  "verified": true
+ },
+ "21": {
+  "file": "lines/L21.wav",
+  "who": "MIA",
+  "dur": 2.83,
+  "verified": true
+ },
+ "2": {
+  "file": "lines/L02.wav",
+  "who": "REX",
+  "dur": 4.5,
+  "verified": true
+ },
+ "14": {
+  "file": "lines/L14.wav",
+  "who": "REX",
+  "dur": 5.19,
+  "verified": true
+ },
+ "18": {
+  "file": "lines/L18.wav",
+  "who": "REX",
+  "dur": 3.33,
+  "verified": true
+ },
+ "22": {
+  "file": "lines/L22.wav",
+  "who": "REX",
+  "dur": 3.31,
+  "verified": true
+ }
+}

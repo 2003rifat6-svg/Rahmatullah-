@@ -6,4 +6,4 @@ def norm(t):
     t = re.sub(r'\d+', lambda m: ' '+num2words(int(m.group()))+' ', t)
     t = re.sub(r"[^a-zA-Z' ]", ' ', t.replace('-', ' ')).lower()
     return [w.strip("'") for w in t.split() if w.strip("'")]
-PR={'llamo':'Y AA M OW','snoozed':'S N UW Z D','snoozes':'S N UW Z IH Z','hahaha':'HH AA HH AA HH AA','kiddo':'K IH D OW','licious':'L IH SH AH S','nev':'N EH V','nevster':'N EH V S T ER','nevvy':'N EH V IY','mia':'M IY AH','kai':'K AY','zoe':'Z OW IY','brock':'B R AA K'}
+PR={'llamo':'Y AA M OW','snoozed':'S N UW Z D','snoozes':'S N UW Z IH Z','hahaha':'HH AA HH AA HH AA','kiddo':'K IH D OW','licious':'L IH SH AH S','nev':'N EH V','nevster':'N EH V S T ER','nevvy':'N EH V IY','mia':'M IY AH','kai':'K AY','zoe':'Z OW IY','brock':'B R AA K',"mia's":'M IY AH Z'}
