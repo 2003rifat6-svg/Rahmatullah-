@@ -117,3 +117,11 @@ Kept (logical):
 - **Night twist → day outro:** 0.8–1 s fade (or dip) plus a soft sound, never a hard cut from a night cliffhanger to a bright day scene.
 - What worked, keep using: night-flashlight + held-breath + heartbeat tension beats; cold-open mystery in the first 12 s.
 Not taken (conflicts with rules): trimming the end card to 4–5 s — YouTube End Screen needs 5–20 s, so keep 12–15 s, but give it gentle motion and soft music so it never feels like a dead hold.
+
+## YouTube AI review of Ep5 (2026-12-01) — lessons for every new video
+Checked against the real video; kept only what was true:
+- **Science / rules explanations ≤ 15 s** in a row (Ep5 gears ≈ 19 s of talk + inserts felt slow). Split longer ones with action or a joke, or cut lines in the script stage.
+- **End card: the boxes appear only after the camera has reached its final wide framing** with the characters on the LEFT half (Ep5: boxes came in during the pull-back and covered Jake's face). Check 3 frames inside the end card before delivery. The logo must not sit on other on-screen text (Ep5: BREVANE over the arch banner).
+- **Thumbnails need strong emotion** (shock, determination, panic) and the key object (e.g. the shiny prize), and the text must ADD curiosity, not repeat the title. Set the faces for the thumbnail still on purpose (expression override), never take a neutral mid-scene frame.
+- **Upload checklist (owner):** upload our English .srt (YouTube auto-captions made errors like "Noodle Eggs"), and paste the full description + hashtags from UPLOAD.md. Remind the owner every time.
+Not taken: the review mixed up characters (said Brock was rescued; it was Rex) — no change needed.
