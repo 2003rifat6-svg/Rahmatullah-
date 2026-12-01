@@ -107,7 +107,8 @@ def music(style, dur, extra=None):
     return out / max(1e-9, np.abs(out).max())
 
 # scene-specific music cues
-_l = lambda n, k: TL[n]['lines'][str(k)]
+_SCR = json.load(open('script.json')); _AN = {x['anchor']: x['i'] for x in _SCR if x.get('anchor') is not None}
+_l = lambda n, k: TL[n]['lines'][str(_AN[k])]
 EXTRA = {'1': (_l('1', 5)['start'] - 2, _l('1', 17)['speechEnd'])}
 EC_START = _l('1', 23)['speechEnd'] + 3.6
 def load(fn): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(np.float64)
@@ -171,7 +172,7 @@ def build_video():
         d = CARD if n == 'card' else DN(n, TL)
         if n == 'card': inputs += ['-f', 'lavfi', '-i', f'color=c=black:s=1920x1080:r=30:d={d}']
         else: inputs += ['-i', f'render/s{n}.mkv']
-        flt = f'[{k}:v]setpts=N/30/TB,fps=30,trim=end={d:.4f},setpts=PTS-STARTPTS,format=yuv420p'
+        flt = f'[{k}:v]setpts=N/30/TB,fps=30,trim=end={d:.4f},setpts=PTS-STARTPTS,format=yuv420p,eq=saturation=1.28:contrast=1.05'
         if n == 'card': flt += f",drawtext=fontfile={FONT}:text='3 DAYS EARLIER':fontsize=96:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2:alpha='min(1,t/0.6)*min(1,({d}-t)/0.5)'"
         else:
             for lab, a, b in LABELS.get(n, []): flt += f",drawtext=fontfile={FONT}:text='{lab}':fontsize=50:fontcolor=white:x=60:y=48:box=1:boxcolor=black@0.5:boxborderw=16:enable='between(t,{a},{b})'"

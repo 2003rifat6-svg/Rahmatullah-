@@ -5,190 +5,826 @@
   "text": "First day of winter break, and we're having a picnic in the snow! Best idea ever.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 0
  },
  {
   "i": 1,
-  "who": "NEV",
-  "text": "Hot cocoa, marshmallows, and Grandpa's old sled. What could go wrong?",
+  "who": "MIA",
+  "text": "Okay, checklist. Blanket, sandwiches, cocoa, marshmallows. Everything is here.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 2,
-  "who": "REX",
-  "text": "Watch this. I'm going to build the biggest snowman in the whole park.",
+  "who": "JAKE",
+  "text": "Mia, it's a picnic, not a space mission.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 3,
   "who": "MIA",
-  "text": "Guys, look at the sky. That cloud is getting really dark.",
+  "text": "Good planning is how you survive winter, Jake.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 4,
-  "who": "JAKE",
-  "text": "Snowball fight! Incoming!",
+  "who": "REX",
+  "text": "Said the girl who packed four thermoses.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 5,
-  "who": "NEV",
-  "text": "Whoa! The wind is picking up. Here comes the storm!",
-  "scene": 1,
-  "thought": false,
-  "recording": false
- },
- {
-  "i": 6,
   "who": "MIA",
-  "text": "Quick, grab the picnic basket!",
+  "text": "Hot cocoa is a serious matter.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
-  "i": 7,
-  "who": "JAKE",
-  "text": "The sled! It slid away with all our food!",
-  "scene": 1,
-  "thought": false,
-  "recording": false
- },
- {
-  "i": 8,
   "who": "NEV",
-  "text": "It's stuck in the middle of the frozen pond.",
+  "text": "Okay, everyone, listen. Winter break rule number one: no homework talk.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null,
+  "i": 6
  },
  {
-  "i": 9,
   "who": "JAKE",
-  "text": "I'll get it! I'm fast!",
+  "text": "Finally, a rule I can follow.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null,
+  "i": 7
+ },
+ {
+  "who": "MIA",
+  "text": "Rule number two: we stay together, no matter what.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 8
+ },
+ {
+  "who": "REX",
+  "text": "Fine. But rule number three: I'm the snowman champion.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 9
  },
  {
   "i": 10,
-  "who": "MIA",
-  "text": "Jake, stop! We don't know how thick that ice is!",
+  "who": "NEV",
+  "text": "Hot cocoa, marshmallows, and Grandpa's old sled. What could go wrong?",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 1
  },
  {
   "i": 11,
   "who": "JAKE",
-  "text": "Okay. Okay. Thanks, Mia.",
+  "text": "Woohoo! Did you see that? Ten out of ten!",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 12,
   "who": "NEV",
-  "text": "Mia's right. We stay off the ice. We need a plan.",
+  "text": "Grandpa always said this sled has never lost a race.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 13,
-  "who": "MIA",
-  "text": "Rope and scarves! Tie them together, and we pull the sled in from the shore.",
+  "who": "REX",
+  "text": "Watch this. I'm going to build the biggest snowman in the whole park.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 2
  },
  {
   "i": 14,
-  "who": "REX",
-  "text": "My scarf is the longest. Finally, something I'm good at.",
+  "who": "JAKE",
+  "text": "Biggest? I bet I can build a bigger one.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 15,
-  "who": "JAKE",
-  "text": "Heave! One, two, three!",
+  "who": "REX",
+  "text": "Bet you can't. Loser carries the picnic basket home.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 16,
   "who": "NEV",
-  "text": "It's moving! Keep pulling!",
+  "text": "Okay, snowman contest! Mia, you be the judge.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": null
  },
  {
   "i": 17,
   "who": "MIA",
+  "text": "Fine. But I'm judging by teamwork, not by size.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "who": "JAKE",
+  "text": "Look at my snowman's arms. They're made of real branches!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 18
+ },
+ {
+  "who": "REX",
+  "text": "Mine has a carrot nose and a top hat. Style matters.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 19
+ },
+ {
+  "who": "NEV",
+  "text": "Mine is more of a snow bunny, honestly.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 20
+ },
+ {
+  "who": "MIA",
+  "text": "Hmm. So far, nobody is working as a team.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 21
+ },
+ {
+  "i": 22,
+  "who": "MIA",
+  "text": "Guys, look at the sky. That cloud is getting really dark.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 3
+ },
+ {
+  "i": 23,
+  "who": "REX",
+  "text": "It's just a cloud. Clouds are always dark in winter.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 24,
+  "who": "NEV",
+  "text": "Actually, dark clouds can mean snow is coming. Lots of it.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 25,
+  "who": "JAKE",
+  "text": "Snowball fight! Incoming!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 4
+ },
+ {
+  "i": 26,
+  "who": "NEV",
+  "text": "Whoa! The wind is picking up. Here comes the storm!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 5
+ },
+ {
+  "i": 27,
+  "who": "MIA",
+  "text": "Everyone stay close together!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 28,
+  "who": "MIA",
+  "text": "Quick, grab the picnic basket!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 6
+ },
+ {
+  "i": 29,
+  "who": "JAKE",
+  "text": "The sled! It slid away with all our food!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 7
+ },
+ {
+  "i": 30,
+  "who": "NEV",
+  "text": "It's stuck in the middle of the frozen pond.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 8
+ },
+ {
+  "i": 31,
+  "who": "REX",
+  "text": "Our sandwiches! Our marshmallows! Everything is out there!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 32,
+  "who": "JAKE",
+  "text": "I'll get it! I'm fast!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 9
+ },
+ {
+  "i": 33,
+  "who": "MIA",
+  "text": "Jake, stop! We don't know how thick that ice is!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 10
+ },
+ {
+  "i": 34,
+  "who": "JAKE",
+  "text": "Okay. Okay. Thanks, Mia.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 11
+ },
+ {
+  "i": 35,
+  "who": "MIA",
+  "text": "Ice can look strong and still be thin. Never walk on it, unless a grown-up says it's safe.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "who": "NEV",
+  "text": "Grandpa used to say, ice is only safe when a grown-up checks it first.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 36
+ },
+ {
+  "who": "JAKE",
+  "text": "My legs wanted to run. My brain finally caught up.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 37
+ },
+ {
+  "i": 38,
+  "who": "REX",
+  "text": "Then how do we get our food back? My stomach is already growling.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 39,
+  "who": "NEV",
+  "text": "Mia's right. We stay off the ice. We need a plan.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 12
+ },
+ {
+  "i": 40,
+  "who": "REX",
+  "text": "We could build a bridge out of snow!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 41,
+  "who": "MIA",
+  "text": "Snow bridges break. We need something that reaches from the shore without anyone stepping on the ice.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 42,
+  "who": "NEV",
+  "text": "Like a long rope!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "who": "MIA",
+  "text": "Wait. I packed a rope in my backpack, just in case.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 43
+ },
+ {
+  "who": "JAKE",
+  "text": "Of course you did.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 44
+ },
+ {
+  "i": 45,
+  "who": "MIA",
+  "text": "Rope and scarves! Tie them together, and we pull the sled in from the shore.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 13
+ },
+ {
+  "i": 46,
+  "who": "REX",
+  "text": "My scarf is the longest. Finally, something I'm good at.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 14
+ },
+ {
+  "i": 47,
+  "who": "JAKE",
+  "text": "Mine has stripes. Stripes are stronger. That's a scientific fact.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 48,
+  "who": "MIA",
+  "text": "That is not a scientific fact. But tie it on anyway.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 49,
+  "who": "NEV",
+  "text": "Use a double knot, like Grandpa taught me.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 50,
+  "who": "REX",
+  "text": "Okay, throwing it now! One, two, three!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 51,
+  "who": "JAKE",
+  "text": "It fell short. The rope isn't long enough.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 52,
+  "who": "MIA",
+  "text": "Then we add more. Everyone, give me your scarves!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 53,
+  "who": "JAKE",
+  "text": "But it's freezing out here!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 54,
+  "who": "NEV",
+  "text": "A little cold is better than a cold dinner. Come on.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 55,
+  "who": "JAKE",
+  "text": "Heave! One, two, three!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 15
+ },
+ {
+  "i": 56,
+  "who": "REX",
+  "text": "Pull together, everyone!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 57,
+  "who": "NEV",
+  "text": "It's moving! Keep pulling!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": 16
+ },
+ {
+  "i": 58,
+  "who": "MIA",
+  "text": "Slow and steady. If it jerks, the rope might slip.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 59,
+  "who": "MIA",
   "text": "Got it! The basket is safe. But the storm is getting worse.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 17
  },
  {
-  "i": 18,
+  "who": "NEV",
+  "text": "Great job, team. Mia's rope saved the day.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 60
+ },
+ {
+  "i": 61,
+  "who": "JAKE",
+  "text": "Hooray! The basket is saved. Now, can we eat?",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 62,
+  "who": "NEV",
+  "text": "Not yet. The wind is too strong out here. We need shelter.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 63,
   "who": "REX",
   "text": "I know! Let's build a snow shelter!",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 18
  },
  {
-  "i": 19,
+  "i": 64,
+  "who": "JAKE",
+  "text": "A snow shelter? Like an igloo?",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 65,
+  "who": "MIA",
+  "text": "Exactly. Snow blocks, stacked in a dome. Let's work as a team.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 66,
+  "who": "NEV",
+  "text": "I'll cut the blocks. Jake, you carry. Mia, you stack. Rex, you pack the gaps.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 67,
+  "who": "JAKE",
+  "text": "Carrying is my favorite job!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 68,
+  "who": "MIA",
+  "text": "Pack the snow tight, so the wind can't sneak in.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 69,
+  "who": "REX",
+  "text": "This is the biggest thing I've ever built!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 70,
   "who": "NEV",
   "text": "Snow traps tiny pockets of air, and trapped air keeps the heat in. That's why a snow shelter stays warm inside.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 19
  },
  {
-  "i": 20,
+  "i": 71,
   "who": "JAKE",
   "text": "Science plus snow equals cozy. I love it.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 20
  },
  {
-  "i": 21,
+  "i": 72,
   "who": "MIA",
   "text": "Everybody inside. Cocoa time!",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 21
  },
  {
-  "i": 22,
+  "i": 73,
+  "who": "JAKE",
+  "text": "Mmm. The best cocoa I've ever tasted.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "who": "NEV",
+  "text": "You know, Grandpa told me a story about this sled.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 74
+ },
+ {
+  "who": "JAKE",
+  "text": "Is it a scary story? Because I already had one scary day.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 75
+ },
+ {
+  "who": "NEV",
+  "text": "No. It's about a winter when his whole neighborhood got snowed in, and everyone shared their food.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 76
+ },
+ {
+  "who": "MIA",
+  "text": "So that's why he gave you the sled. To remember sharing.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 77
+ },
+ {
+  "who": "REX",
+  "text": "Sharing. Even marshmallows?",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 78
+ },
+ {
+  "who": "JAKE",
+  "text": "Especially marshmallows.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 79
+ },
+ {
+  "i": 80,
+  "who": "NEV",
+  "text": "Everything tastes better after a team adventure.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 81,
+  "who": "REX",
+  "text": "Jake, your snowman lost the contest. You carry the basket home.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 82,
+  "who": "JAKE",
+  "text": "Fine. But I want a rematch tomorrow.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 83,
+  "who": "MIA",
+  "text": "The real winner is our shelter. It beat both snowmen.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 84,
   "who": "REX",
   "text": "Thanks, Mia. Good thing we listened to you.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 22
  },
  {
-  "i": 23,
+  "i": 85,
+  "who": "MIA",
+  "text": "Good thing we listened to each other.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "who": "MIA",
+  "text": "Look, the snow is stopping. The storm is passing.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 86
+ },
+ {
+  "who": "NEV",
+  "text": "Same time next winter?",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 87
+ },
+ {
+  "who": "JAKE",
+  "text": "Same time next winter!",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null,
+  "i": 88
+ },
+ {
+  "i": 89,
+  "who": "NEV",
+  "text": "Three lessons today. Stay off the ice. Listen to your friends. And always pack extra scarves.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 90,
+  "who": "JAKE",
+  "text": "And never go on a picnic without a plan.",
+  "scene": 1,
+  "thought": false,
+  "recording": false,
+  "anchor": null
+ },
+ {
+  "i": 91,
   "who": "NEV",
   "text": "What would you do in a snowstorm? Tell us in the comments.",
   "scene": 1,
   "thought": false,
-  "recording": false
+  "recording": false,
+  "anchor": 23
  }
 ]

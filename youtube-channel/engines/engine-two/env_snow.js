@@ -7,11 +7,11 @@ const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c
 export const POND = V(0, 0, 14), PR = 7.2;
 export const H = (x, z) => 3.8 * Math.exp(-(((x + 3) ** 2) / 90 + ((z + 11) ** 2) / 55));
 export function lightWinter(st, scene, focus, storm = 0) {
-  st.key.color.set('#e3ecff'); st.key.intensity = 2.1 - 1.0 * storm; st.key.position.copy(focus).add(V(-12, 20, 14)); st.key.target.position.copy(focus); scene.add(st.key.target);
+  st.key.color.set('#fff2de'); st.key.intensity = 3.2 - 1.3 * storm; st.key.position.copy(focus).add(V(-12, 20, 14)); st.key.target.position.copy(focus); scene.add(st.key.target);
   Object.assign(st.key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 70 }); st.key.shadow.camera.updateProjectionMatrix(); st.key.shadow.bias = -.0006;
-  st.lights.r1.color.set('#b8d0ff'); st.lights.r1.intensity = 1.0; st.lights.r1.position.copy(focus).add(V(12, 8, -10));
-  st.lights.r2.color.set('#dbe8ff'); st.lights.r2.intensity = .5; st.lights.r2.position.copy(focus).add(V(0, -4, 6));
-  st.lights.fl.intensity = 0; scene.environmentIntensity = .85 - .35 * storm; st.renderer.toneMappingExposure = 1.0 - .1 * storm;
+  st.lights.r1.color.set('#b8d0ff'); st.lights.r1.intensity = .9; st.lights.r1.position.copy(focus).add(V(12, 8, -10));
+  st.lights.r2.color.set('#ffffff'); st.lights.r2.intensity = .2; st.lights.r2.position.copy(focus).add(V(0, -4, 6));
+  st.lights.fl.intensity = 0; scene.environmentIntensity = .5 - .15 * storm; st.renderer.toneMappingExposure = .95;
 }
 export function snowWorld(scene) {
   seed = 11; const g = new THREE.Group(); scene.add(g);

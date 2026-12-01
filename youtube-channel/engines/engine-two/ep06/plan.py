@@ -6,7 +6,14 @@ sp = lambda k: [w for w in L[k]['words'] if w[0] not in ('<s>', '</s>', '<sil>')
 ss = lambda k: sp(k)[0][1] if sp(k) else 0.0
 se = lambda k: sp(k)[-1][2] if sp(k) else L[k]['dur']
 # scene: intro, [line, gap before], outro, room tone, sfx
-SC = {'1': {'intro': 2.5, 'lines': [[0, 0], [1, .5], [2, 3.4], [3, 3.2], [4, 1.0], [5, 3.2], [6, .5], [7, 1.2], [8, .5], [9, .9], [10, .3], [11, .5], [12, .4], [13, .5], [14, .4], [15, 2.2], [16, 3.6], [17, 3.4], [18, .6], [19, 3.0], [20, .5], [21, 1.0], [22, .8], [23, .9]], 'outro': 14.0, 'room': 'winter'}}
+SCR = json.load(open('script.json')); AN = {x['anchor']: x['i'] for x in SCR if x.get('anchor') is not None}
+GAPB = {19: 1.4, 2: .9, 5: 3.2, 7: 1.2, 9: .9, 10: .3, 16: 2.5, 17: 2.5}; _ls = []
+for x in SCR:
+    g = 0 if x['i'] == 0 else .85
+    if x.get('anchor') in GAPB: g = GAPB[x['anchor']]
+    if x['i'] > 0 and SCR[x['i'] - 1].get('anchor') == 1: g = 3.4
+    _ls.append([x['i'], g])
+SC = {'1': {'intro': 6.0, 'lines': _ls, 'outro': 14.0, 'room': 'winter'}}
 def build(n):
     s = SC[n]; t = s['intro']; starts = {}; prev = None
     for k, gap in s['lines']:
@@ -39,8 +46,8 @@ def mix(n, T):
         m = int((a1 - a0) * SR); e = np.minimum(1, np.arange(m) / (.5 * SR)) * np.clip((m - np.arange(m)) / (.6 * SR), 0, 1); put(lp(rng.normal(0, 1, m), 4) * g * .5 * e, a0)
         for at in np.arange(a0, a1, 1 / rate): k = min(1, (at - a0) / .5, (a1 - at) / .6); put(tone(rng.uniform(3000, 3800), .01, 300) * g * 2.2 * max(0, k), at)
     def click(at, g=.18): put(tone(2200, .02, 250) * g, at); put(tone(1400, .02, 250) * g * .8, at + .05)
-    S0 = lambda k: ln[str(k)]['start']; T0 = lambda k: ln[str(k)]['speechStart']; E0 = lambda k: ln[str(k)]['speechEnd']
-    tS0, tS1 = E0(1) + .15, S0(2) - .2; tB0 = E0(4) + .05; tStorm = S0(5) - 2; tSL0, tSL1 = T0(6) + .8, S0(8) - .05; tP0, tP1 = T0(15), S0(17) - .3; tB, tB1 = T0(18), E0(19); tSafe = E0(17)
+    S0 = lambda k: ln[str(AN[k])]['start']; T0 = lambda k: ln[str(AN[k])]['speechStart']; E0 = lambda k: ln[str(AN[k])]['speechEnd']
+    tS0 = E0(1) + .15; tS1 = tS0 + 3.0; tB0 = E0(4) + .05; tStorm = S0(5) - 2; tSL0 = T0(6) + .8; tSL1 = tSL0 + 4.4; tP0, tP1 = T0(15), S0(17) - .3; tB, tB1 = T0(18), E0(19); tSafe = E0(17)
     wind = lp(rng.normal(0, 1, N), 60); k = np.clip((t - tStorm) / 4, 0, 1); k = k * np.where(t > tSafe, 1 - .55 * np.clip((t - tSafe) / 5, 0, 1), 1)
     out += wind * (.006 + .05 * k)                                                   # wind bed: calm -> storm -> softer
     for at in np.cumsum(rng.uniform(1.0, 3.0, 30)):
