@@ -1,0 +1,72 @@
+{
+ "lines": {
+  "D00": {
+   "start": 3.12,
+   "who": "JAKE",
+   "speechStart": 3.4,
+   "speechEnd": 8.82
+  },
+  "D01": {
+   "start": 9.21,
+   "who": "NEV",
+   "speechStart": 9.27,
+   "speechEnd": 12.09
+  },
+  "D02": {
+   "start": 12.49,
+   "who": "JAKE",
+   "speechStart": 12.49,
+   "speechEnd": 15.35
+  },
+  "D03": {
+   "start": 15.85,
+   "who": "NEV",
+   "speechStart": 15.85,
+   "speechEnd": 19.25
+  },
+  "D04": {
+   "start": 19.7,
+   "who": "JAKE",
+   "speechStart": 19.7,
+   "speechEnd": 24.76
+  },
+  "D05": {
+   "start": 24.92,
+   "who": "NEV",
+   "speechStart": 25.26,
+   "speechEnd": 28.33
+  },
+  "D06": {
+   "start": 29.28,
+   "who": "JAKE",
+   "speechStart": 29.28,
+   "speechEnd": 30.29
+  },
+  "D07": {
+   "start": 33.89,
+   "who": "JAKE",
+   "speechStart": 33.89,
+   "speechEnd": 36.99
+  },
+  "D08": {
+   "start": 37.44,
+   "who": "NEV",
+   "speechStart": 37.44,
+   "speechEnd": 40.52
+  },
+  "D09": {
+   "start": 40.25,
+   "who": "JAKE",
+   "speechStart": 40.97,
+   "speechEnd": 45.18
+  }
+ },
+ "A_END": 31.69,
+ "B0": 31.69,
+ "SHAKE": 43.21,
+ "ERUPT": 45.78,
+ "LAUGH": 46.53,
+ "LAUGH_SRC": 3.1,
+ "CATCH": 49.43,
+ "END": 53.03
+}

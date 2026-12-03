@@ -1,0 +1,463 @@
+{
+ "2": {
+  "dur": 57.27,
+  "lines": {
+   "3": {
+    "start": 2.2,
+    "who": "PARK",
+    "thought": false,
+    "speechStart": 2.2,
+    "speechEnd": 15.63
+   },
+   "4": {
+    "start": 16.33,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 16.33,
+    "speechEnd": 19.9
+   },
+   "5": {
+    "start": 20.35,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 20.35,
+    "speechEnd": 23.69
+   },
+   "6": {
+    "start": 23.13,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 24.09,
+    "speechEnd": 32.37
+   },
+   "7": {
+    "start": 32.63,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 32.82,
+    "speechEnd": 34.28
+   },
+   "8": {
+    "start": 34.11,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 34.63,
+    "speechEnd": 35.56
+   },
+   "9": {
+    "start": 35.78,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 35.96,
+    "speechEnd": 40.1
+   },
+   "10": {
+    "start": 40.25,
+    "who": "PARK",
+    "thought": false,
+    "speechStart": 40.9,
+    "speechEnd": 43.63
+   },
+   "11": {
+    "start": 43.6,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 44.23,
+    "speechEnd": 47.49
+   },
+   "12": {
+    "start": 48.39,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 48.39,
+    "speechEnd": 52.64
+   },
+   "13": {
+    "start": 52.68,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 52.99,
+    "speechEnd": 54.47
+   }
+  },
+  "room": "class",
+  "sfx": []
+ },
+ "3": {
+  "dur": 27.26,
+  "lines": {
+   "14": {
+    "start": 2.4,
+    "who": "TY",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 6.83
+   },
+   "15": {
+    "start": 7.03,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 7.23,
+    "speechEnd": 10.39
+   },
+   "16": {
+    "start": 10.11,
+    "who": "TY",
+    "thought": false,
+    "speechStart": 10.79,
+    "speechEnd": 13.35
+   },
+   "17": {
+    "start": 13.48,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 13.9,
+    "speechEnd": 18.07
+   },
+   "18": {
+    "start": 18.31,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 18.57,
+    "speechEnd": 20.78
+   },
+   "19": {
+    "start": 20.84,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 21.23,
+    "speechEnd": 24.06
+   }
+  },
+  "room": "cafeteria",
+  "sfx": []
+ },
+ "4": {
+  "dur": 35.09,
+  "lines": {
+   "20": {
+    "start": 2.48,
+    "who": "MOM",
+    "thought": false,
+    "speechStart": 2.6,
+    "speechEnd": 10.66
+   },
+   "21": {
+    "start": 10.29,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 11.11,
+    "speechEnd": 14.42
+   },
+   "22": {
+    "start": 14.58,
+    "who": "MOM",
+    "thought": false,
+    "speechStart": 14.92,
+    "speechEnd": 18.99
+   },
+   "23": {
+    "start": 19.52,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 20.09,
+    "speechEnd": 27.27
+   },
+   "24": {
+    "start": 27.76,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 28.17,
+    "speechEnd": 32.09
+   }
+  },
+  "room": "kitchen",
+  "sfx": []
+ },
+ "6a": {
+  "dur": 13.57,
+  "lines": {
+   "30": {
+    "start": 1.72,
+    "who": "TY",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 5.85
+   },
+   "31": {
+    "start": 6.02,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 6.45,
+    "speechEnd": 11.57
+   }
+  },
+  "room": "yard",
+  "sfx": []
+ },
+ "6b": {
+  "dur": 25.88,
+  "lines": {
+   "32": {
+    "start": 4.01,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 4.4,
+    "speechEnd": 4.91
+   },
+   "33": {
+    "start": 4.67,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 5.41,
+    "speechEnd": 6.91
+   },
+   "34": {
+    "start": 7.06,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 7.31,
+    "speechEnd": 14.15
+   },
+   "35": {
+    "start": 14.01,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 14.65,
+    "speechEnd": 18.03
+   },
+   "36": {
+    "start": 18.1,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 18.48,
+    "speechEnd": 21.15
+   },
+   "37": {
+    "start": 21.07,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 21.65,
+    "speechEnd": 23.48
+   }
+  },
+  "room": "night",
+  "sfx": [
+   "steps6b",
+   "grab6b"
+  ]
+ },
+ "7": {
+  "dur": 51.74,
+  "lines": {
+   "38": {
+    "start": 3.2,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 3.2,
+    "speechEnd": 8.86
+   },
+   "39": {
+    "start": 11.09,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 11.46,
+    "speechEnd": 15.43
+   },
+   "40": {
+    "start": 15.77,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 15.93,
+    "speechEnd": 18.74
+   },
+   "41": {
+    "start": 18.95,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 19.24,
+    "speechEnd": 21.48
+   },
+   "42": {
+    "start": 20.69,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 21.88,
+    "speechEnd": 23.74
+   },
+   "43": {
+    "start": 24.29,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 24.64,
+    "speechEnd": 28.35
+   },
+   "44": {
+    "start": 29.81,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 30.65,
+    "speechEnd": 32.64
+   },
+   "45": {
+    "start": 32.49,
+    "who": "PARK",
+    "thought": false,
+    "speechStart": 33.34,
+    "speechEnd": 36.56
+   },
+   "46": {
+    "start": 36.65,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 37.06,
+    "speechEnd": 40.83
+   },
+   "47": {
+    "start": 40.13,
+    "who": "LANE",
+    "thought": false,
+    "speechStart": 41.43,
+    "speechEnd": 47.74
+   }
+  },
+  "room": "fair",
+  "sfx": [
+   "applause7",
+   "gasp7",
+   "applause7b"
+  ]
+ },
+ "8a": {
+  "dur": 19.66,
+  "lines": {
+   "48": {
+    "start": 1.97,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 2.4,
+    "speechEnd": 5.16
+   },
+   "49": {
+    "start": 5.41,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 5.76,
+    "speechEnd": 12.77
+   },
+   "50": {
+    "start": 13.27,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 13.27,
+    "speechEnd": 17.66
+   }
+  },
+  "room": "sunset",
+  "sfx": []
+ },
+ "8b": {
+  "dur": 7.68,
+  "lines": {
+   "51": {
+    "start": 2.94,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 3.6,
+    "speechEnd": 5.08
+   }
+  },
+  "room": "night",
+  "sfx": [
+   "click8b"
+  ]
+ },
+ "9": {
+  "dur": 17.37,
+  "lines": {
+   "52": {
+    "start": 0.17,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 1.4,
+    "speechEnd": 4.37
+   }
+  },
+  "room": "sunset",
+  "sfx": []
+ },
+ "1": {
+  "dur": 14.96,
+  "lines": {
+   "0": {
+    "start": 2.6,
+    "who": "GUS",
+    "thought": false,
+    "speechStart": 2.6,
+    "speechEnd": 6.24
+   },
+   "1": {
+    "start": 6.16,
+    "who": "GUS",
+    "thought": false,
+    "speechStart": 6.84,
+    "speechEnd": 9.27
+   },
+   "2": {
+    "start": 9.73,
+    "who": "GUS",
+    "thought": false,
+    "speechStart": 10.17,
+    "speechEnd": 11.56
+   }
+  },
+  "room": "night",
+  "sfx": [
+   "steps1"
+  ]
+ },
+ "5": {
+  "dur": 27.59,
+  "lines": {
+   "25": {
+    "start": 2.57,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 3.2,
+    "speechEnd": 7.16
+   },
+   "26": {
+    "start": 7.01,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 7.86,
+    "speechEnd": 12.43
+   },
+   "27": {
+    "start": 12.59,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 13.23,
+    "speechEnd": 18.76
+   },
+   "28": {
+    "start": 19.52,
+    "who": "GUS",
+    "thought": false,
+    "speechStart": 19.76,
+    "speechEnd": 22.11
+   },
+   "29": {
+    "start": 22.3,
+    "who": "NEV",
+    "thought": true,
+    "speechStart": 22.91,
+    "speechEnd": 24.59
+   }
+  },
+  "room": "night",
+  "sfx": [
+   "steps5"
+  ]
+ }
+}

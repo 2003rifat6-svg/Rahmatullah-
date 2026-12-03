@@ -1,0 +1,653 @@
+{
+ "1": {
+  "dur": 367.09,
+  "lines": {
+   "0": {
+    "start": 6.0,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 6.0,
+    "speechEnd": 10.89
+   },
+   "1": {
+    "start": 11.74,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 11.74,
+    "speechEnd": 18.77
+   },
+   "2": {
+    "start": 18.93,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 19.62,
+    "speechEnd": 22.33
+   },
+   "3": {
+    "start": 22.54,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 23.18,
+    "speechEnd": 25.55
+   },
+   "4": {
+    "start": 26.4,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 26.4,
+    "speechEnd": 28.47
+   },
+   "5": {
+    "start": 28.68,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 29.32,
+    "speechEnd": 31.42
+   },
+   "6": {
+    "start": 32.27,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 32.27,
+    "speechEnd": 37.17
+   },
+   "7": {
+    "start": 37.47,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 38.02,
+    "speechEnd": 40.31
+   },
+   "8": {
+    "start": 40.7,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 41.16,
+    "speechEnd": 44.49
+   },
+   "9": {
+    "start": 44.91,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 45.34,
+    "speechEnd": 49.04
+   },
+   "10": {
+    "start": 49.45,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 49.89,
+    "speechEnd": 54.64
+   },
+   "11": {
+    "start": 57.51,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 58.04,
+    "speechEnd": 60.78
+   },
+   "12": {
+    "start": 61.14,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 61.63,
+    "speechEnd": 64.45
+   },
+   "13": {
+    "start": 64.91,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 65.35,
+    "speechEnd": 68.73
+   },
+   "14": {
+    "start": 69.06,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 69.58,
+    "speechEnd": 71.74
+   },
+   "15": {
+    "start": 71.99,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 72.59,
+    "speechEnd": 75.52
+   },
+   "16": {
+    "start": 75.95,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 76.37,
+    "speechEnd": 79.44
+   },
+   "17": {
+    "start": 79.83,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 80.29,
+    "speechEnd": 83.12
+   },
+   "18": {
+    "start": 83.52,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 83.97,
+    "speechEnd": 87.01
+   },
+   "19": {
+    "start": 87.53,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 87.86,
+    "speechEnd": 91.51
+   },
+   "20": {
+    "start": 91.91,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 92.36,
+    "speechEnd": 95.02
+   },
+   "21": {
+    "start": 95.35,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 95.87,
+    "speechEnd": 99.17
+   },
+   "22": {
+    "start": 99.48,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 100.02,
+    "speechEnd": 104.14
+   },
+   "23": {
+    "start": 104.49,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 104.99,
+    "speechEnd": 107.76
+   },
+   "24": {
+    "start": 108.19,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 108.61,
+    "speechEnd": 112.1
+   },
+   "25": {
+    "start": 112.58,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 112.95,
+    "speechEnd": 114.64
+   },
+   "26": {
+    "start": 117.47,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 117.84,
+    "speechEnd": 120.24
+   },
+   "27": {
+    "start": 120.61,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 121.09,
+    "speechEnd": 122.66
+   },
+   "28": {
+    "start": 123.06,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 123.51,
+    "speechEnd": 125.01
+   },
+   "29": {
+    "start": 125.7,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 126.21,
+    "speechEnd": 128.65
+   },
+   "30": {
+    "start": 129.11,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 129.5,
+    "speechEnd": 131.47
+   },
+   "31": {
+    "start": 131.93,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 132.32,
+    "speechEnd": 136.16
+   },
+   "32": {
+    "start": 136.58,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 137.06,
+    "speechEnd": 138.12
+   },
+   "33": {
+    "start": 138.03,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 138.42,
+    "speechEnd": 140.83
+   },
+   "34": {
+    "start": 141.15,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 141.68,
+    "speechEnd": 143.8
+   },
+   "35": {
+    "start": 144.26,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 144.65,
+    "speechEnd": 149.37
+   },
+   "36": {
+    "start": 149.95,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 150.22,
+    "speechEnd": 153.98
+   },
+   "37": {
+    "start": 154.39,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 154.83,
+    "speechEnd": 157.63
+   },
+   "38": {
+    "start": 158.18,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 158.48,
+    "speechEnd": 162.27
+   },
+   "39": {
+    "start": 162.77,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 163.12,
+    "speechEnd": 165.67
+   },
+   "40": {
+    "start": 166.04,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 166.52,
+    "speechEnd": 168.04
+   },
+   "41": {
+    "start": 168.46,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 168.89,
+    "speechEnd": 173.28
+   },
+   "42": {
+    "start": 173.79,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 174.13,
+    "speechEnd": 175.03
+   },
+   "43": {
+    "start": 175.42,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 175.88,
+    "speechEnd": 178.51
+   },
+   "44": {
+    "start": 178.91,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 179.36,
+    "speechEnd": 180.43
+   },
+   "45": {
+    "start": 180.84,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 181.28,
+    "speechEnd": 184.91
+   },
+   "46": {
+    "start": 185.28,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 185.76,
+    "speechEnd": 188.98
+   },
+   "47": {
+    "start": 189.26,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 189.83,
+    "speechEnd": 193.47
+   },
+   "48": {
+    "start": 193.95,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 194.32,
+    "speechEnd": 197.57
+   },
+   "49": {
+    "start": 198.2,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 198.42,
+    "speechEnd": 200.13
+   },
+   "50": {
+    "start": 200.46,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 200.98,
+    "speechEnd": 205.22
+   },
+   "51": {
+    "start": 205.6,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 206.07,
+    "speechEnd": 208.74
+   },
+   "52": {
+    "start": 209.27,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 209.59,
+    "speechEnd": 212.19
+   },
+   "53": {
+    "start": 213.04,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 213.04,
+    "speechEnd": 214.77
+   },
+   "54": {
+    "start": 215.4,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 215.62,
+    "speechEnd": 217.9
+   },
+   "55": {
+    "start": 218.41,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 218.75,
+    "speechEnd": 221.25
+   },
+   "56": {
+    "start": 221.68,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 222.1,
+    "speechEnd": 223.26
+   },
+   "57": {
+    "start": 225.34,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 225.76,
+    "speechEnd": 227.25
+   },
+   "58": {
+    "start": 227.82,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 228.1,
+    "speechEnd": 231.4
+   },
+   "59": {
+    "start": 233.64,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 233.9,
+    "speechEnd": 237.4
+   },
+   "60": {
+    "start": 237.79,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 238.25,
+    "speechEnd": 240.85
+   },
+   "61": {
+    "start": 241.36,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 241.7,
+    "speechEnd": 245.58
+   },
+   "62": {
+    "start": 246.25,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 246.43,
+    "speechEnd": 250.14
+   },
+   "63": {
+    "start": 250.43,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 250.99,
+    "speechEnd": 253.03
+   },
+   "64": {
+    "start": 253.55,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 253.88,
+    "speechEnd": 256.01
+   },
+   "65": {
+    "start": 256.6,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 256.86,
+    "speechEnd": 260.54
+   },
+   "66": {
+    "start": 261.13,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 261.39,
+    "speechEnd": 265.98
+   },
+   "67": {
+    "start": 266.58,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 266.83,
+    "speechEnd": 268.22
+   },
+   "68": {
+    "start": 268.75,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 269.07,
+    "speechEnd": 271.26
+   },
+   "69": {
+    "start": 271.65,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 272.11,
+    "speechEnd": 274.03
+   },
+   "70": {
+    "start": 274.99,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 275.43,
+    "speechEnd": 281.52
+   },
+   "71": {
+    "start": 282.02,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 282.37,
+    "speechEnd": 285.05
+   },
+   "72": {
+    "start": 285.47,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 285.9,
+    "speechEnd": 287.73
+   },
+   "73": {
+    "start": 288.0,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 288.58,
+    "speechEnd": 290.68
+   },
+   "74": {
+    "start": 291.15,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 291.53,
+    "speechEnd": 293.6
+   },
+   "75": {
+    "start": 294.18,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 294.45,
+    "speechEnd": 297.7
+   },
+   "76": {
+    "start": 298.12,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 298.55,
+    "speechEnd": 303.75
+   },
+   "77": {
+    "start": 304.2,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 304.6,
+    "speechEnd": 307.9
+   },
+   "78": {
+    "start": 308.39,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 308.75,
+    "speechEnd": 311.03
+   },
+   "79": {
+    "start": 311.36,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 311.88,
+    "speechEnd": 313.11
+   },
+   "80": {
+    "start": 313.66,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 313.96,
+    "speechEnd": 316.04
+   },
+   "81": {
+    "start": 316.38,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 316.89,
+    "speechEnd": 320.44
+   },
+   "82": {
+    "start": 320.85,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 321.29,
+    "speechEnd": 323.42
+   },
+   "83": {
+    "start": 323.87,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 324.27,
+    "speechEnd": 327.64
+   },
+   "84": {
+    "start": 328.09,
+    "who": "REX",
+    "thought": false,
+    "speechStart": 328.49,
+    "speechEnd": 330.69
+   },
+   "85": {
+    "start": 331.37,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 331.54,
+    "speechEnd": 332.92
+   },
+   "86": {
+    "start": 333.35,
+    "who": "MIA",
+    "thought": false,
+    "speechStart": 333.77,
+    "speechEnd": 336.77
+   },
+   "87": {
+    "start": 337.19,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 337.62,
+    "speechEnd": 338.58
+   },
+   "88": {
+    "start": 338.96,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 339.43,
+    "speechEnd": 340.82
+   },
+   "89": {
+    "start": 341.4,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 341.67,
+    "speechEnd": 347.09
+   },
+   "90": {
+    "start": 347.72,
+    "who": "JAKE",
+    "thought": false,
+    "speechStart": 347.94,
+    "speechEnd": 349.81
+   },
+   "91": {
+    "start": 350.44,
+    "who": "NEV",
+    "thought": false,
+    "speechStart": 350.66,
+    "speechEnd": 353.09
+   }
+  },
+  "room": "winter",
+  "sfx": []
+ }
+}

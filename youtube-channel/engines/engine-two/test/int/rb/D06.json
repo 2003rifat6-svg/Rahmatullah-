@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/Rahmatullah-/youtube-channel/engines/engine-two/test/int/lines/D06.wav",
+    "duration": 1.27
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "X" },
+    { "start": 0.03, "end": 0.20, "value": "C" },
+    { "start": 0.20, "end": 0.34, "value": "B" },
+    { "start": 0.34, "end": 0.48, "value": "C" },
+    { "start": 0.48, "end": 0.56, "value": "A" },
+    { "start": 0.56, "end": 0.62, "value": "F" },
+    { "start": 0.62, "end": 0.75, "value": "B" },
+    { "start": 0.75, "end": 0.83, "value": "A" },
+    { "start": 0.83, "end": 0.95, "value": "B" },
+    { "start": 0.95, "end": 1.27, "value": "X" }
+  ]
+}

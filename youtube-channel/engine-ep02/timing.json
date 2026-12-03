@@ -1,0 +1,770 @@
+[
+{
+"id": 0,
+"start": 0.5,
+"end": 2.822,
+"who": "N",
+"text": "Seven-oh-two a.m. Your phone buzzes.",
+"file": "../hook2/vt/n0.wav"
+},
+{
+"id": 1,
+"start": 3.462,
+"end": 8.387,
+"who": "N",
+"text": "Plus one dollar. Sender: unknown. Memo... your name.",
+"file": "../hook2/vt/n1.wav"
+},
+{
+"id": 2,
+"start": 9.027,
+"end": 11.27,
+"who": "MOM",
+"text": "Nev! Breakfast!",
+"file": "../hook2/vt/mom.wav"
+},
+{
+"id": 3,
+"start": 11.77,
+"end": 13.016,
+"who": "N",
+"text": "Ding. Another dollar.",
+"file": "../hook2/vt/n2.wav"
+},
+{
+"id": 4,
+"start": 13.656,
+"end": 14.349,
+"who": "TEACH",
+"text": "Nev?",
+"file": "../hook2/vt/teacher.wav"
+},
+{
+"id": 5,
+"start": 14.849,
+"end": 17.749,
+"who": "KIDS",
+"text": "Nev! Nev! Nev! Nev!",
+"file": "../hook2/vt/kids.wav"
+},
+{
+"id": 6,
+"start": 18.249,
+"end": 22.116,
+"who": "N",
+"text": "So what if you earned one dollar... every time someone said your name?",
+"file": "../hook2/vt/n3.wav"
+},
+{
+"id": 7,
+"start": 23.656,
+"end": 25.049,
+"who": "N",
+"text": "Okay. First, you test it.",
+"file": "lines/L07.wav"
+},
+{
+"id": 8,
+"start": 25.689,
+"end": 29.841,
+"who": "NEV",
+"text": "Nev. Nev... Nev!",
+"file": "lines/L08.wav"
+},
+{
+"id": 9,
+"start": 30.341,
+"end": 33.258,
+"who": "N",
+"text": "Nothing. Your own voice doesn't count.",
+"file": "lines/L09.wav"
+},
+{
+"id": 10,
+"start": 33.898,
+"end": 38.749,
+"who": "N",
+"text": "Texting it doesn't count either. It has to be said out loud. By someone else.",
+"file": "lines/L10.wav"
+},
+{
+"id": 11,
+"start": 39.389,
+"end": 42.763,
+"who": "N",
+"text": "So you call the one person who will do anything for free food.",
+"file": "lines/L11.wav"
+},
+{
+"id": 12,
+"start": 43.403,
+"end": 51.291,
+"who": "JAKE",
+"text": "Wait. You'll buy me tacos if I just say your name? Nev. Nev. Nev! Nev, Nev, Nev!",
+"file": "lines/L12.wav"
+},
+{
+"id": 13,
+"start": 51.791,
+"end": 52.297,
+"who": "N",
+"text": "Six dollars.",
+"file": "lines/L13.wav"
+},
+{
+"id": 14,
+"start": 52.937,
+"end": 57.753,
+"who": "JAKE",
+"text": "Bro, this is the easiest job I've ever had! Nev! Nev-Nev-Nev! Hahaha!",
+"file": "lines/L14.wav"
+},
+{
+"id": 15,
+"start": 58.253,
+"end": 64.224,
+"who": "N",
+"text": "By lunch, Jake has said your name two hundred and forty times. You buy him three tacos. You're still up two hundred and thirty bucks.",
+"file": "lines/L15.wav"
+},
+{
+"id": "e1",
+"start": 65.564,
+"end": 67.445,
+"who": "N",
+"text": "After school, you test a few loopholes.",
+"file": "lines/L16.wav"
+},
+{
+"id": "e2",
+"start": 68.085,
+"end": 72.224,
+"who": "N",
+"text": "Loophole one: Jake's parrot, Captain. He knows exactly one word.",
+"file": "lines/L17.wav"
+},
+{
+"id": "e3",
+"start": 72.864,
+"end": 76.649,
+"who": "JAKE",
+"text": "Come on, Captain. Say it. Say it! Who's a good boy?",
+"file": "lines/L18.wav"
+},
+{
+"id": "e4",
+"start": 77.149,
+"end": 80.091,
+"who": "PAR",
+"text": "Nev! Nev! Nev! Nev!",
+"file": "lines/L19.wav"
+},
+{
+"id": "e5",
+"start": 80.591,
+"end": 84.09,
+"who": "N",
+"text": "Plus one. Plus one. Plus one. Birds count!",
+"file": "lines/L20.wav"
+},
+{
+"id": "e6",
+"start": 84.73,
+"end": 88.677,
+"who": "N",
+"text": "By dinner, Captain has made you eighty-seven dollars... and he wants a cut.",
+"file": "lines/L21.wav"
+},
+{
+"id": "e7",
+"start": 89.317,
+"end": 94.285,
+"who": "JAKE",
+"text": "Premium crackers, bro. He says it's in his contract. Hahaha!",
+"file": "lines/L22.wav"
+},
+{
+"id": "e8",
+"start": 95.285,
+"end": 98.393,
+"who": "N",
+"text": "Loophole two: you scream your own name in the empty school gym.",
+"file": "lines/L23.wav"
+},
+{
+"id": "e9",
+"start": 99.033,
+"end": 104.807,
+"who": "NEV",
+"text": "Neeeev!",
+"file": "lines/L24.wav"
+},
+{
+"id": "e10",
+"start": 105.307,
+"end": 108.421,
+"who": "N",
+"text": "The echo screams it back. Nev... Nev... Nev...",
+"file": "lines/L25.wav"
+},
+{
+"id": "e11",
+"start": 109.061,
+"end": 112.949,
+"who": "N",
+"text": "Zero dollars. An echo is just your own voice... bouncing off a wall.",
+"file": "lines/L26.wav"
+},
+{
+"id": "e12",
+"start": 114.089,
+"end": 117.957,
+"who": "N",
+"text": "Loophole three: that night, you sleep-talk your own name for six straight hours.",
+"file": "lines/L27.wav"
+},
+{
+"id": "e13",
+"start": 118.597,
+"end": 122.781,
+"who": "N",
+"text": "Six hours. Zero dollars. Your own voice still doesn't count.",
+"file": "lines/L28.wav"
+},
+{
+"id": "a1",
+"start": 124.021,
+"end": 125.496,
+"who": "N",
+"text": "Then you learn the fine print.",
+"file": "lines/L29.wav"
+},
+{
+"id": "a2",
+"start": 126.136,
+"end": 129.372,
+"who": "N",
+"text": "Whispers count. Even a whisper is a full dollar.",
+"file": "lines/L30.wav"
+},
+{
+"id": "a3",
+"start": 130.012,
+"end": 137.14,
+"who": "JAKE",
+"text": "Nevvy? Nevster? Nev-a-licious? Hahaha!",
+"file": "lines/L31.wav"
+},
+{
+"id": "a4",
+"start": 137.64,
+"end": 141.803,
+"who": "N",
+"text": "Nicknames don't count. Only the real thing. N, E, V.",
+"file": "lines/L32.wav"
+},
+{
+"id": "a5",
+"start": 142.443,
+"end": 147.834,
+"who": "N",
+"text": "And recordings don't count. A video of someone saying your name, played a million times, pays you zero.",
+"file": "lines/L33.wav"
+},
+{
+"id": "a6",
+"start": 148.474,
+"end": 150.653,
+"who": "N",
+"text": "But a million people... saying it themselves?",
+"file": "lines/L34.wav"
+},
+{
+"id": 16,
+"start": 152.193,
+"end": 154.331,
+"who": "N",
+"text": "Day three. You figure out the real trick.",
+"file": "lines/L35.wav"
+},
+{
+"id": 17,
+"start": 154.971,
+"end": 156.222,
+"who": "N",
+"text": "Names spread.",
+"file": "lines/L36.wav"
+},
+{
+"id": 18,
+"start": 156.862,
+"end": 160.719,
+"who": "N",
+"text": "You sign up for the school talent show. Your act? You just... stand there.",
+"file": "lines/L37.wav"
+},
+{
+"id": 19,
+"start": 161.359,
+"end": 162.958,
+"who": "N",
+"text": "And the whole gym chants.",
+"file": "lines/L38.wav"
+},
+{
+"id": 20,
+"start": 163.598,
+"end": 166.498,
+"who": "KIDS",
+"text": "Nev! Nev! Nev! Nev!",
+"file": "../hook2/vt/kids.wav"
+},
+{
+"id": 21,
+"start": 166.998,
+"end": 172.026,
+"who": "N",
+"text": "Four hundred kids. Ninety seconds. Plus... eleven thousand dollars.",
+"file": "lines/L40.wav"
+},
+{
+"id": 22,
+"start": 172.666,
+"end": 174.654,
+"who": "N",
+"text": "Somebody films it. By Friday, it's a trend.",
+"file": "lines/L41.wav"
+},
+{
+"id": 23,
+"start": 175.294,
+"end": 178.648,
+"who": "N",
+"text": "Hashtag Say Nev. Fourteen million views.",
+"file": "lines/L42.wav"
+},
+{
+"id": 24,
+"start": 179.288,
+"end": 182.934,
+"who": "N",
+"text": "Kids in Ohio. A grandma in Texas. A guy on a fishing boat in Alaska.",
+"file": "lines/L43.wav"
+},
+{
+"id": 25,
+"start": 183.574,
+"end": 184.567,
+"who": "N",
+"text": "Everybody is saying your name.",
+"file": "lines/L44.wav"
+},
+{
+"id": 26,
+"start": 185.207,
+"end": 187.009,
+"who": "N",
+"text": "And your phone... never stops buzzing.",
+"file": "lines/L45.wav"
+},
+{
+"id": 27,
+"start": 187.649,
+"end": 191.588,
+"who": "N",
+"text": "Day nine. One million, two hundred eighty-four thousand dollars.",
+"file": "lines/L46.wav"
+},
+{
+"id": 28,
+"start": 192.228,
+"end": 195.212,
+"who": "N",
+"text": "You buy your mom a new car. You buy Jake a lifetime supply of tacos.",
+"file": "lines/L47.wav"
+},
+{
+"id": 29,
+"start": 195.852,
+"end": 197.723,
+"who": "JAKE",
+"text": "I'm not crying. You're crying! Hahaha.",
+"file": "lines/L48.wav"
+},
+{
+"id": "b1",
+"start": 198.823,
+"end": 199.987,
+"who": "N",
+"text": "Then you start spending.",
+"file": "lines/L49.wav"
+},
+{
+"id": "b2",
+"start": 200.627,
+"end": 203.758,
+"who": "N",
+"text": "You pay off the house. Mom cries in the kitchen for twenty minutes.",
+"file": "lines/L50.wav"
+},
+{
+"id": "b3",
+"start": 204.398,
+"end": 208.352,
+"who": "N",
+"text": "You buy a gaming PC so big it needs its own fan... for its fan.",
+"file": "lines/L51.wav"
+},
+{
+"id": "b4",
+"start": 208.992,
+"end": 213.387,
+"who": "N",
+"text": "You tip a waitress one thousand dollars. She says, thank you, Nev. Plus one.",
+"file": "lines/L52.wav"
+},
+{
+"id": "b5",
+"start": 214.027,
+"end": 218.949,
+"who": "JAKE",
+"text": "Bro, we should start a business. I'll be the manager. You'll be... the name.",
+"file": "lines/L53.wav"
+},
+{
+"id": "b6",
+"start": 219.449,
+"end": 227.089,
+"who": "N",
+"text": "Jake prints T-shirts that just say NEV. He sells nine thousand of them. Everybody who reads one out loud... pays you.",
+"file": "lines/L54.wav"
+},
+{
+"id": 30,
+"start": 228.929,
+"end": 232.978,
+"who": "N",
+"text": "Then, Monday morning... Jake doesn't laugh.",
+"file": "lines/L55.wav"
+},
+{
+"id": 31,
+"start": 233.618,
+"end": 242.004,
+"who": "JAKE",
+"text": "Bro... my bank account. It's empty. Like, zero. I had two hundred and forty dollars yesterday.",
+"file": "lines/L56.wav"
+},
+{
+"id": 32,
+"start": 242.504,
+"end": 244.363,
+"who": "N",
+"text": "Two hundred and forty dollars.",
+"file": "lines/L57.wav"
+},
+{
+"id": 33,
+"start": 245.003,
+"end": 247.279,
+"who": "N",
+"text": "The exact number of times he said your name.",
+"file": "lines/L58.wav"
+},
+{
+"id": 34,
+"start": 247.919,
+"end": 253.37,
+"who": "N",
+"text": "You check the transfers. Every single one has a sender. They're not coming from nowhere.",
+"file": "lines/L59.wav"
+},
+{
+"id": 35,
+"start": 254.01,
+"end": 258.676,
+"who": "N",
+"text": "Every time someone says your name... the dollar comes out of their pocket.",
+"file": "lines/L60.wav"
+},
+{
+"id": 36,
+"start": 259.316,
+"end": 263.954,
+"who": "MOM",
+"text": "Honey, my card got declined at the grocery store. That's weird, right?",
+"file": "lines/L61.wav"
+},
+{
+"id": 37,
+"start": 264.454,
+"end": 268.11,
+"who": "N",
+"text": "She said your name eleven times this week. Calling you for dinner.",
+"file": "lines/L62.wav"
+},
+{
+"id": 38,
+"start": 268.75,
+"end": 277.149,
+"who": "N",
+"text": "Fourteen million people said Nev. Fourteen million people are one dollar poorer. And they're starting to notice.",
+"file": "lines/L63.wav"
+},
+{
+"id": "c1",
+"start": 278.389,
+"end": 280.622,
+"who": "N",
+"text": "A bus driver in Ohio can't fill up his tank.",
+"file": "lines/L64.wav"
+},
+{
+"id": "c2",
+"start": 281.262,
+"end": 287.446,
+"who": "N",
+"text": "A grandma in Texas finds forty dollars missing from her pension. She said your name forty times. She thought it was cute.",
+"file": "lines/L65.wav"
+},
+{
+"id": "c3",
+"start": 288.086,
+"end": 293.17,
+"who": "N",
+"text": "People stop saying it. They point. They write it on paper. They call you, that kid.",
+"file": "lines/L66.wav"
+},
+{
+"id": "c4",
+"start": 293.81,
+"end": 298.679,
+"who": "JAKE",
+"text": "Bro, my mom grounded me for saying your name at dinner. She thinks I'm in a gang.",
+"file": "lines/L67.wav"
+},
+{
+"id": 39,
+"start": 299.179,
+"end": 306.891,
+"who": "ANCHOR",
+"text": "Breaking news. Thousands of Americans report a mysterious one-dollar charge... every time they say one name.",
+"file": "lines/L68.wav"
+},
+{
+"id": 40,
+"start": 308.091,
+"end": 311.217,
+"who": "N",
+"text": "By Wednesday... nobody says your name anymore.",
+"file": "lines/L69.wav"
+},
+{
+"id": 41,
+"start": 311.857,
+"end": 314.795,
+"who": "TEACH",
+"text": "Student fourteen. Present?",
+"file": "lines/L70.wav"
+},
+{
+"id": 42,
+"start": 315.295,
+"end": 318.706,
+"who": "JAKE",
+"text": "Hey... dude. Hey, you. Uh... buddy.",
+"file": "lines/L71.wav"
+},
+{
+"id": 43,
+"start": 319.206,
+"end": 320.732,
+"who": "N",
+"text": "Your best friend won't say your name.",
+"file": "lines/L72.wav"
+},
+{
+"id": 44,
+"start": 321.372,
+"end": 327.851,
+"who": "N",
+"text": "Your mom calls you sweetheart now. Kiddo. Champ. Anything but Nev.",
+"file": "lines/L73.wav"
+},
+{
+"id": 45,
+"start": 328.491,
+"end": 329.316,
+"who": "N",
+"text": "The counter stops.",
+"file": "lines/L74.wav"
+},
+{
+"id": 46,
+"start": 329.956,
+"end": 334.313,
+"who": "N",
+"text": "And for the first time in your life... you realize how good it felt to just hear it.",
+"file": "lines/L75.wav"
+},
+{
+"id": "d1",
+"start": 335.753,
+"end": 336.613,
+"who": "N",
+"text": "You try to make it stop.",
+"file": "lines/L76.wav"
+},
+{
+"id": "d2",
+"start": 337.253,
+"end": 342.669,
+"who": "N",
+"text": "You change your name. Online forms, a judge, the whole thing. Your new name is Steve.",
+"file": "lines/L77.wav"
+},
+{
+"id": "d3",
+"start": 343.309,
+"end": 349.792,
+"who": "N",
+"text": "Nothing changes. People still know you as Nev. And the money follows the name people say... not the name on the paper.",
+"file": "lines/L78.wav"
+},
+{
+"id": "d4",
+"start": 350.432,
+"end": 356.375,
+"who": "JAKE",
+"text": "Steve? Bro, you don't look like a Steve. You look like... yeah, I'm not saying it.",
+"file": "lines/L79.wav"
+},
+{
+"id": 47,
+"start": 357.975,
+"end": 363.355,
+"who": "N",
+"text": "So you open the bank app. Fourteen million, two hundred thousand transfers.",
+"file": "lines/L80.wav"
+},
+{
+"id": 48,
+"start": 363.995,
+"end": 366.317,
+"who": "N",
+"text": "There's a button you never noticed. Return all.",
+"file": "lines/L81.wav"
+},
+{
+"id": 49,
+"start": 366.957,
+"end": 367.907,
+"who": "N",
+"text": "Your thumb shakes.",
+"file": "lines/L82.wav"
+},
+{
+"id": 50,
+"start": 368.547,
+"end": 369.944,
+"who": "N",
+"text": "It's every dollar you have.",
+"file": "lines/L83.wav"
+},
+{
+"id": 51,
+"start": 370.584,
+"end": 371.038,
+"who": "N",
+"text": "You press it.",
+"file": "lines/L84.wav"
+},
+{
+"id": 52,
+"start": 371.678,
+"end": 377.862,
+"who": "N",
+"text": "Across America, fourteen million phones buzz at once. Plus one dollar. Memo: sorry.",
+"file": "lines/L85.wav"
+},
+{
+"id": 53,
+"start": 378.502,
+"end": 378.869,
+"who": "MOM",
+"text": "Nev?",
+"file": "lines/L86.wav"
+},
+{
+"id": 54,
+"start": 379.369,
+"end": 381.041,
+"who": "N",
+"text": "It's the first time in a week anyone has said it.",
+"file": "lines/L87.wav"
+},
+{
+"id": 55,
+"start": 381.681,
+"end": 385.109,
+"who": "N",
+"text": "Your phone doesn't buzz. Plus nothing. Minus nothing.",
+"file": "lines/L88.wav"
+},
+{
+"id": 56,
+"start": 385.749,
+"end": 386.783,
+"who": "N",
+"text": "It's just your name again.",
+"file": "lines/L89.wav"
+},
+{
+"id": 57,
+"start": 387.423,
+"end": 389.988,
+"who": "MOM",
+"text": "Nev! Dinner! Love you, kiddo.",
+"file": "lines/L90.wav"
+},
+{
+"id": 58,
+"start": 390.488,
+"end": 396.001,
+"who": "JAKE",
+"text": "Nev! Nev! Nev! Bro, it's free now! I'm gonna say it all day! Hahaha!",
+"file": "lines/L91.wav"
+},
+{
+"id": 59,
+"start": 397.701,
+"end": 401.653,
+"who": "N",
+"text": "That night, at three thirty-three a.m., your phone lights up one last time.",
+"file": "lines/L92.wav"
+},
+{
+"id": 60,
+"start": 402.293,
+"end": 406.806,
+"who": "N",
+"text": "Plus one dollar. Sender: unknown. Memo... Jake.",
+"file": "lines/L93.wav"
+},
+{
+"id": 61,
+"start": 407.446,
+"end": 409.669,
+"who": "JAKE",
+"text": "Wait. Why did I just get a dollar?",
+"file": "lines/L94.wav"
+},
+{
+"id": 62,
+"start": 410.969,
+"end": 413.792,
+"who": "N",
+"text": "Whose name would YOU want to get paid for? Tell us in the comments.",
+"file": "lines/L95.wav"
+}
+]
