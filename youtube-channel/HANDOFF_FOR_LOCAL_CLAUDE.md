@@ -35,3 +35,12 @@ node test/shot.js <module> t1,t2 (stills), test/render_clip.js (clip), ep0N/rend
 ## First task for you now
 1. Read this file + CLAUDE.md + engines/engine-two/README.md; tell the owner in 5 short Bengali bullets what you understood and your first step. Wait for "yes".
 2. Then do the plan under "Current goal" (head/eyes/hoodie look for Nev first → attach new hands/shoes to the rig → 30 s sample next to an Ep5 clip).
+
+## Voices are now in the repo (2026-12-03)
+Cut voice lines for Ep5 (64 lines) and Ep6 (92 lines) were force-added: engines/engine-two/ep05/lines/*.wav and ep06/lines/*.wav (+ lines.json, timeline.json, script.json already there). `git pull` gives you everything needed to re-render and re-assemble Ep5/Ep6 on this PC. New voices still need the Gemini TTS key (owner's environment secret only; never ask for it in chat).
+
+## OWNER DECISION (2026-12-03): start video work now
+Do BOTH in this order, report in short Bengali after each:
+ A) (≈1 day) finish Nev's new look and make it ANIMATE: attach the new hands/sleeves/shoes/pockets to the rig; test with a 6 s clip (walk, wave, talk). Then give the same look to Jake, Rex, Mia (colour/hair/cap differences only).
+ B) Rebuild Ep6 "What If Your Winter Picnic Got Snowed In?" PROPERLY with the new look: reuse ep06 voices (92 lines, 6:07), env_snow.js world; split into 8–12 scenes with hand-planned shot lists (wide / two-shot / over-shoulder / tracking / close-up), more visible action every 5–8 s (sledding, snowball fight, rope pull, igloo building), no back-of-head shots, vivid warm colours; QA stills at 3 points per scene before rendering; render with GPU on this PC; assemble with ep06/assemble.py; verify (frames, LUFS −14, no black gaps, contact sheet); thumbnail with strong emotion; UPLOAD.md. Show the owner a 30 s sample first.
+Keep deliverables under C:\Users\USER\Brevane and tell the owner the exact Windows path. Commit + push after each milestone.
