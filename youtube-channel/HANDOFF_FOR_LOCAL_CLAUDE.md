@@ -20,3 +20,18 @@ Make the characters look like the owner's reference (AI-made) image: big glossy 
 
 ## Render/QA workflow
 node test/shot.js <module> t1,t2 (stills), test/render_clip.js (clip), ep0N/render_scene.sh (5 parallel parts), assemble.py. On this PC use GPU Chromium args (ANGLE D3D11) instead of SwiftShader. After any render look at contact sheets before delivering.
+
+
+## ROLES (decided 2026-12-03) — you (local Claude on the owner's PC) are now the MAIN worker
+- The cloud chat ("USA-targeted animated YouTube channel strategy") has little memory left; it only advises when the owner gets stuck or asks for review of a picture/video. Do the real work yourself: engine upgrades, rendering, assembling, QA stills, delivering files to the owner (give full Windows paths so the owner can open them; keep deliverables inside C:\Users\USER\Brevane).
+- Always keep this repo in sync: commit + push to branch claude/youtube-channel-strategy-usa-tjpqof after each milestone, so the cloud chat can read your progress.
+- Output language to the owner: short simple Bengali. One question at a time. Never ask the owner to paste API keys.
+
+## Episode history (short, for context)
+- Ep1–3 (Engine One, phone/alarm stories, 2025-11). Ep4 "Ghost" (night school mystery; corrected after owner/YouTube review). Ep5 "What If the Whole School Raced for One Brand-New Bike?" (5:44, good: 11 scenes, bikes, hill/woods/pond park, music, SRT, thumbnail). Ep6 "Winter Picnic" 6:07 (owner: bad; see rules above). Channel has 4 subscribers; owner considered a new channel — advised NOT to; plan = 1 much better video/week.
+- YouTube AI-review lessons (kept in CLAUDE.md): no black gaps >1 s; no dead air after last line; fade SFX tails; science explanations ≤15 s; end card boxes appear only after the final framing and never cover faces; strong-emotion thumbnails; upload our .srt + full description.
+- Owner's reference image of the target look: 4 hoodie characters (orange/red/green/blue), huge glossy white round heads, big glossy eyes with highlights, pink cheeks, chunky wool-like hoodies, cargo pants, laced sneakers, neon blurred background. Ask the owner to re-send it if you need it.
+
+## First task for you now
+1. Read this file + CLAUDE.md + engines/engine-two/README.md; tell the owner in 5 short Bengali bullets what you understood and your first step. Wait for "yes".
+2. Then do the plan under "Current goal" (head/eyes/hoodie look for Nev first → attach new hands/shoes to the rig → 30 s sample next to an Ep5 clip).
