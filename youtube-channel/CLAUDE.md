@@ -125,3 +125,8 @@ Checked against the real video; kept only what was true:
 - **Thumbnails need strong emotion** (shock, determination, panic) and the key object (e.g. the shiny prize), and the text must ADD curiosity, not repeat the title. Set the faces for the thumbnail still on purpose (expression override), never take a neutral mid-scene frame.
 - **Upload checklist (owner):** upload our English .srt (YouTube auto-captions made errors like "Noodle Eggs"), and paste the full description + hashtags from UPLOAD.md. Remind the owner every time.
 Not taken: the review mixed up characters (said Brock was rescued; it was Rex) — no change needed.
+
+## Ep6 failure (owner: "জঘন্য", 2026-12-02) — never repeat
+- Ep6 was rushed into ONE continuous scene with one auto camera rule: same close-up everywhere, back-of-head shots, little action, story padded with extra dialogue instead of events. The owner rejected it.
+- Rules: (1) always split an episode into 8–12 scenes like Ep5, each with its own hand-planned shot list (wide / two-shot / over-shoulder / tracking / close-up); (2) every 5–8 s something visibly HAPPENS (action beat), dialogue alone is never the filler; (3) QA a still at 3 points of every scene before rendering, no back-of-head, speaker's face visible; (4) 6+ min comes from more story events, not more talk; (5) keep colours as vivid as Ep5 (warm key light, no cool washed look); (6) a thumbnail must show faces with emotion.
+- Ep6 source stays in engines/engine-two/ep06 (voices + snow world env_snow.js are reusable for a proper rebuild).
